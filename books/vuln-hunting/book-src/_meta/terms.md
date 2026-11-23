@@ -1,6 +1,6 @@
 # 規範術語集（Canonical Terms）
 
-本文件記錄《邊界失守：從架構盲區到 0-day 獵捕的軟體安全工程》全書 30 個已撰寫章節的核心方法論概念、攻擊模型、防禦架構與專門術語。各章寫作契約要求：每個核心概念由其擁有章節首次正式定義並展開，後續章節若需引用，皆以「（見 ChNN）」標記自然回扣，不重複定義，以維持全書概念體系之一致與嚴密。
+本文件記錄《邊界失守：從架構盲區到 0-day 獵捕的軟體安全工程》全書 37 個章節的核心方法論概念、攻擊模型、防禦架構與專門術語。各章寫作契約要求：每個核心概念由其擁有章節首次正式定義並展開，後續章節若需引用，皆以「（見 ChNN）」標記自然回扣，不重複定義，以維持全書概念體系之一致與嚴密。
 
 ---
 
@@ -70,3 +70,20 @@
 | 60 | 可達性分析<br>(Reachability Analysis) | ch34 | 結合靜態呼叫圖與執行期分析，確認依賴套件中之 CVE 是否能被應用程式進入點實際觸及以降低 SCA 誤報。 | ch19, ch28 |
 | 61 | 資安能力證明體系<br>(Security Proof of Work, PoW) | ch36 | 以公開可驗證的成果（如 CVE、開源 Fuzzer、研究白皮書與技術專欄）替代履歷主觀宣稱的實力展示體系。 | ch32, ch37 |
 | 62 | 實戰操作型認證<br>(Hands-on Performance Certification) | ch37 | 以真機靶場渗透與限時提權報告代替選擇題記憶背誦的高信噪比專業證照評測體系（如 OSCP、CRTP）。 | ch36 |
+| 63 | 格式字串漏洞<br>(Format String Bug) | ch22 | 外部可控字串被當成 `printf` 類函式的格式參數，`%p` 順著暫存器與堆疊洩漏 Canary 與回傳位址，`%n` 更升格成任意記憶體寫入。 | ch20, ch21 |
+| 64 | 控制流完整性硬體防線<br>(Intel CET Shadow Stack / IBT) | ch22 | CPU 以一般指令寫不到的影子堆疊比對 `ret` 回傳位址，並要求間接跳轉落點必須是 `endbr64`，不符即拋出 `#CP` 例外。 | ch21, ch26 |
+| 65 | 細粒度控制流完整性<br>(Fine-grained CFI) | ch22 | 以 `-flto -fsanitize=cfi` 在間接呼叫與 `vtable` 分派前核對目標函式的型別簽章，補上 IBT／BTI 只檢查函式開頭的粗粒度盲區。 | ch24, ch26 |
+| 66 | 釋放後使用<br>(Use-After-Free, UAF) | ch23 | 區塊釋放後仍被懸垂指標讀寫：讀取洩漏堆積或 `libc` 位址，同尺寸重配置後寫入則與新物件形成類型混淆。 | ch24, ch25, ch27, ch29 |
+| 67 | 安全鏈結<br>(Safe-Linking) | ch23 | `glibc 2.32+` 以 `(pos >> 12) ^ ptr` 混淆 `tcache` 與 `fastbin` 的單向串列指標並強制 `16-byte` 對齊檢查，逼攻擊者先取得堆積位址洩漏。 | ch24, ch25 |
+| 68 | `tcache key` 雙重釋放檢查<br>(tcache Double-Free Key) | ch23 | 區塊進入 `tcache` 時於 `+0x18` 寫入行程隨機 `tcache_key`，再次釋放時比對並巡檢串列，抓出直接的 Double Free。 | ch24 |
+| 69 | 重疊區塊<br>(Overlapping Chunks) | ch24 | 利用 `tcache` 滿載後進入 `unsorted bin` 合併、殘留舊 `size` 標頭等狀態轉換，讓配置器把同一段記憶體同時發給兩個業務指標。 | ch23, ch25 |
+| 70 | 帶外中繼資料安全配置器<br>(Out-of-Band Metadata Hardened Allocator) | ch24 | 將配置器標頭與使用者資料分開存放，並以防護頁、加密空閒串列與隨機重用拉高堆積利用成本（如 `mimalloc` `MI_SECURE=4`、`scudo`）。 | ch23, ch25 |
+| 71 | JIT 範圍分析類型混淆<br>(JIT Range-Analysis Type Confusion) | ch26 | 最佳化編譯器推算的值域與執行期實際值不一致，錯誤消除邊界檢查，形成越界讀寫並進一步組出 `addrof`／`fakeobj` 原語。 | ch23, ch27 |
+| 72 | V8 沙箱<br>(V8 Sandbox / Ubercage) | ch26 | 在 `1 TiB` 虛擬位址空間內以 `32-bit` 壓縮指標（`4 GiB` 子籠）、`40-bit` `SandboxedPtr` 偏移與籠外指標表取代裸指標，把堆積損毀關在籠內。 | ch13, ch25, ch27 |
+| 73 | 核心權限憑證模型<br>(Kernel `cred` Model) | ch27 | 每個 `task_struct` 以不可變的 `struct cred` 記錄 `uid`／`euid` 與 Capability，核心提權的最終目標就是替換或改寫它。 | ch17, ch18 |
+| 74 | SLUB 跨快取攻擊<br>(SLUB Cross-Cache Attack) | ch27 | 讓 UAF 物件所在的 Slab 分頁整頁退還 Buddy System，再被其他快取（如 `cred_jar`）領走重切，使懸垂指標跨過快取池隔離指向 `struct cred` 等敏感物件。 | ch17, ch23 |
+| 75 | eBPF Verifier 值域追蹤破口<br>(eBPF Verifier Bounds-Tracking Flaw) | ch27 | Verifier 靜態推算的 32/64 位元上下界與 `tnum` 跟 JIT 實際執行值不符，誤放行指標算術，取得 Ring 0 越界讀寫。 | ch26 |
+| 76 | 漏洞揭露安全港<br>(Safe Harbor) | ch33 | VDP／Bug Bounty 承諾研究員只要遵守授權範圍與規則就不追訴；越出 Scope、過度撈資料、要脅廠商或打掛服務即當場失效。 | ch34, ch37 |
+| 77 | 影響優先漏洞報告<br>(Impact-first Report) | ch33 | 以「標題與業務影響、CVSS v4.0 向量、根因、3 分鐘可重現 PoC、修補建議」五段結構撰寫，讓分流人員快速受理。 | ch32, ch36, ch37 |
+| 78 | 分階段修補計畫<br>(Staged Remediation: Containment / Root Cause / Paved Road) | ch35 | 將跨層破口拆成 `24 小時` 緊急止血、`7 天` 根因修復與季度架構防線三段，止血不能當作結案。 | ch33, ch34 |
+| 79 | 偵測工程<br>(Detection Engineering) | ch35 | 把紅隊打破不變量的攔截點轉成結構化告警規則（如密集 `affected_rows = 0`、出站私有位址、解析錯誤率突增），與 CI 回歸測試互補。 | ch34, ch36 |

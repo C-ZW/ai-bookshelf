@@ -74,7 +74,7 @@ NexusPay 本地實驗環境位於專案目錄 `books/vuln-hunting/labs/`，由 `
 | x86_64 記憶體對齊與 ASLR | 指標 `8 bytes`；Stack / `ptmalloc2` chunk 對齊 `16 bytes`；最小 chunk `32 bytes`（`0x20`）；ASLR `28 bits` 熵（頁大小 `4 KiB`） | ELF 解剖、ROP 對齊、堆積利用與資訊洩漏（Ch20, Ch22, Ch23, Ch24, Ch25, Ch27） |
 | `ptmalloc2` tcache 與 Safe-Linking | 每條 tcache bin 上限 `7` 個 chunk（`0x20`–`0x410` 共 `64` bins）；掩碼 `(pos >> 12) ^ ptr` | 現代 glibc 堆積 UAF、House of Botcake（Ch23, Ch24, Ch25） |
 | `libnexus-parse` TLV 封包規格 | 檔頭固定 `8 bytes`（`magic: 2B`, `type: 2B`, `len: 4B` uint32）；合法 payload 上限 `65,536 bytes`（`64 KiB`） | 逆向工程、Rust/C FFI 溢位、AFL++ 與 Z3/angr 求解（Ch20, Ch21, Ch25, Ch28, Ch29, Ch30） |
-| V8 Sandbox（Ubercage）與核心 SLUB | V8 沙箱保留 `1 TiB` 位址空間、`32 bits` 壓縮偏移；核心頁 `4 KiB`、SLUB `kmalloc-32` 至 `kmalloc-4096` | 執行時期沙箱邊界與核心堆積隔離（Ch13, Ch17, Ch26, Ch27） |
+| V8 Sandbox（Ubercage）與核心 SLUB | V8 沙箱保留 `1 TiB` 位址空間，`4 GiB` 指標壓縮子籠用 `32 bits` 壓縮指標、`ArrayBuffer` 用 `40 bits` `SandboxedPtr` 偏移；核心頁 `4 KiB`、SLUB `kmalloc-32` 至 `kmalloc-4096` | 執行時期沙箱邊界與核心堆積隔離（Ch13, Ch17, Ch26, Ch27） |
 | AES-GCM 與密碼學基準 | 區塊 `128 bits`（`16 bytes`）；標準 Nonce `96 bits`（`12 bytes`） | Padding Oracle、Nonce 重用洩漏 GHASH 金鑰 `H`（Ch04, Ch15） |
 | AFL++ 覆蓋率位圖與吞吐 | 邊緣位圖 `65,536 bytes`（`64 KiB`）；單核 Persistent Mode 基準吞吐 `5,000 exec/s` | 灰箱 Fuzzing 吞吐量與碰撞率分析（Ch29, Ch30, Ch31） |
 | 漏洞分流與修復 SLA | 嚴重 SLA `24 小時`、高危 SLA `7 天`；CVSS v4.0 搭配 EPSS `≥ 0.1` 或列入 CISA KEV 立即處置 | 漏洞報告、SDLC 閘門治理與白板面試（Ch33, Ch34, Ch35, Ch36） |
@@ -162,7 +162,7 @@ curl -s http://127.0.0.1:8080/v1/accounts | jq .
 | **Ch23** 堆積管理器解剖與基礎記憶體損毀原語 | 已完稿 | 進階／60 分鐘 | 於 `nexus-bin` 透過 `gdb` 觀察 `ptmalloc2` `0x20` chunk、tcache（上限 `7` 個）與 UAF，實算 Safe-Linking `(pos >> 12) ^ ptr` 解碼與任意寫入原語 | **pwn.college**：*Program Security* -> *Dynamic Allocator Misuse* |
 | **Ch24** 現代堆積進階利用與分配器對照 | 已完稿 | 挑戰／75 分鐘 | 於現代 glibc（無 `__free_hook`、Full RELRO）容器環境演練 House of Botcake 重疊 chunk 與 FSOP 控制流劫持，對比 hardened allocator 防禦效果 | **pwn.college**：*Software Exploitation* -> 進階堆積與 `_IO_FILE` 利用模組 |
 | **Ch25** Rust、`unsafe` 與 C FFI 邊界漏洞 | 已完稿 | 進階／50 分鐘 | 在 `nexus-bin` 編譯 Rust + C FFI 版 `libnexus-parse`，重現 `len = 0xFFFF_FFF8` 加 `8` 之 32 位元溢位回繞、`u32 → i32` 符號轉型與跨邊界生命週期 UAF；以 `cargo miri`、ASan/UBSan 偵測並改用 `checked_add` 與安全切片重構 | **pwn.college**：*Program Security* -> *Memory Errors*（有號／無號整數溢位與 `malloc(0)` 邊界關卡） |
-| **Ch26** JS 引擎 JIT 類型混淆與 V8 Ubercage 沙箱架構 | 已完稿 | 挑戰／75 分鐘 | 本地容器以 `--allow-natives-syntax` 與 `--trace-turbo` 觀察 V8 Map / Elements Kind 與範圍分析錯誤，驗證 `1 TiB` Ubercage `32-bit` 壓縮指標隔離邊界 | 本地 V8 教學容器（對照公開 Chromium V8 歷史 CVE 最小化 PoC 分析） |
+| **Ch26** JS 引擎 JIT 類型混淆與 V8 Ubercage 沙箱架構 | 已完稿 | 挑戰／75 分鐘 | 本地容器以 `--allow-natives-syntax` 與 `--trace-turbo` 觀察 V8 Map / Elements Kind 與範圍分析錯誤，驗證 `4 GiB` 指標壓縮子籠 `32-bit` 壓縮指標與 `1 TiB` Ubercage `40-bit` `SandboxedPtr` 偏移的隔離邊界 | 本地 V8 教學容器（對照公開 Chromium V8 歷史 CVE 最小化 PoC 分析） |
 | **Ch27** Linux 核心漏洞利用實戰 | 已完稿 | 挑戰／90 分鐘 | 本地 QEMU + Buildroot Linux Kernel VM 掛載漏洞驅動，以 GDB 遠端除錯 SLUB `kmalloc-*` UAF 完成提權，並驗證 SMEP/SMAP/KASLR 與 `sysctl` 限制 `io_uring`/eBPF 之防護 | **pwn.college**：*System Security* -> *Kernel Security* |
 
 ### Part V — 規模化自動化挖掘與真實開源 0-day 實戰（Ch28–Ch32）

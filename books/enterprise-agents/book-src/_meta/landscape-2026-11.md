@@ -22,9 +22,10 @@ Standard global routing list prices (per 1M tokens = `MTok`):
 
 - Controlled via `cache_control: { "type": "ephemeral" }` (default 5-minute TTL) or `{ "type": "ephemeral", "ttl": "1h" }`.
 - **Minimum cacheable prefix thresholds** (silent no-op if below threshold — returns `0` cache_creation_input_tokens without error):
-  - 512 tokens on newer Claude 5 / 5.5 flagship models (`claude-opus-5-5`);
-  - 1,024 tokens on standard Sonnet tiers (`claude-sonnet-5` / prior Sonnet 4.5/4.6);
+  - 512 tokens on all Claude 5.5 tiers used in this book (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`), also Opus 5 / Fable 5.x;
+  - 1,024 tokens on prior-generation Sonnet (`claude-sonnet-5`, Sonnet 4.6 / 4.5) and Opus 4.8;
   - 4,096 tokens on older Haiku 4.5 / Opus 4.5/4.6 (`⚠️` verify per-model threshold in docs before deployment).
+  - Source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching (Cache limitations; verified 2026-11-23).
 - **Break-even math**:
   - 5m TTL write surcharge = `+0.25×` base input; each read saves `0.90×` (at 0.1× read) or `0.95×` (at 0.05× read) → breaks even after **1 cache read**.
   - 1h TTL write surcharge = `+1.00×` base input; each read saves `0.90×`–`0.95×` → breaks even after **2 cache reads**.

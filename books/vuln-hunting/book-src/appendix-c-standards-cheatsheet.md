@@ -1,6 +1,6 @@
 # 附錄 C：CWE Top 25 / OWASP Top 10:2025 / OWASP API Top 10:2023 / CVSS v4.0 與本書章節速查對照表
 
-本附錄將業界四大主流安全分類與嚴重度量化標準——**OWASP Top 10:2025**、**OWASP API Security Top 10:2023**、**MITRE CWE Top 25**（2025–2026 基準版）以及 **FIRST CVSS v4.0 + EPSS + CISA KEV**——與《邊界失守》全書 37 章（含 30 個已完稿章節與 7 個標註 `[尚未完稿預留章節]` 之架構槽位）及 **NexusPay** 系統模型完整對齊（外部基準截至 2026-11，對齊 `_meta/landscape-2026-11.md`）。
+本附錄將業界四大主流安全分類與嚴重度量化標準——**OWASP Top 10:2025**、**OWASP API Security Top 10:2023**、**MITRE CWE Top 25**（2025–2026 基準版）以及 **FIRST CVSS v4.0 + EPSS + CISA KEV**——與《邊界失守》全書 37 個已完稿章節及 **NexusPay** 系統模型完整對齊（外部基準截至 2026-11，對齊 `_meta/landscape-2026-11.md`）。
 
 無論你在撰寫漏洞揭露報告（GHSA / Bug Bounty）、設計企業 SDLC 安全閘門，或準備 Product Security / AppSec 面試，皆可透過本表在 30 秒內完成「標準編號 ↔ 底層機制章節 ↔ 結構性防禦（Paved Road）」的雙向查找。
 
@@ -20,8 +20,8 @@ OWASP Top 10:2025（2025 年底釋出、2026 年初正式定版）延續以資�
 | **A06:2025 — Insecure Design** | 缺乏威脅建模與業務邏輯不變量保護、高併發 TOCTOU 雙花、多步驟狀態機跳步、過度授權的 AI Agent 架構 | **Ch01**, **Ch12**, **Ch16**, **Ch34**, **Ch36** | HTTP/2 單封包同步送達 `20` 個提領請求（抖動 `< 1 ms`），於 `READ COMMITTED` 下擊穿 `$100.00`（`10,000` 分）餘額上限 | 30 分鐘輕量威脅建模、單條條件式原子 `UPDATE ... WHERE balance >= $1`＋DB `CHECK` 約束、唯一 `Idempotency-Key` |
 | **A07:2025 — Authentication Failures** | JWT `alg: none` 與 `RS256 → HS256` 混淆、`kid` 路徑注入、OAuth `redirect_uri` 劫持、SAML XSW 與註解截斷、WebAuthn/MFA 繞過 | **Ch04**, **Ch05** | 以公開 JWKS RSA 公鑰偽造 `HS256` 管理員 Token；於 SAML Assertion 插入未簽章節點（XSW #3）或 `<!-- -->` 截斷冒充商戶管理員 | 強制鎖定驗簽演算法白名單、SAML 僅從已驗簽 Reference 子樹提取 `NameID`、Refresh Token 原子輪換與 Family 異常撤銷 |
 | **A08:2025 — Software or Data Integrity Failures** | 不安全反序列化、Prototype Pollution、未驗證外部 Webhook / 建置產物完整性、客戶端狀態未驗章信任 | **Ch13**, **Ch19**, **Ch25** | `deepMerge` 未攔截 `__proto__` 污染 `Object.prototype` 並觸發 `child_process` RCE Gadget | `Object.create(null)`、`--disable-proto=throw`、Schema 嚴格驗證（Zod）、Sigstore/Cosign 映像檔簽章 |
-| **A09:2025 — Security Logging and Alerting Failures** | 缺乏對安全不變量破壞（如帳本負餘額、高頻重試、內網 IP 探測、FFI 子行程 SIGSEGV）的高訊號即時告警，或告警噪音過高導致麻痺 | **Ch34**, **Ch36**, `ch35 [尚未完稿預留章節]` | 攻擊者發動單封包雙花或 SSRF 探測 IMDS 時無專屬對帳／出口連線告警，或真實告警被 30% SAST/WAF 誤報淹沒 | 非同步帳本不變量巡檢告警、容器出口連線異常即告警、將 CI 阻斷規則誤報率控制在 `< 3%`–`< 5%` |
-| **A10:2025 — Mishandling of Exceptional Conditions** | 錯誤處理路徑提前釋放記憶體卻未清零指標（UAF）、整數溢位回繞、Rust Panic 跨越 FFI 邊界、例外發生時 Fail-Open 放行權限、ReDoS 耗盡事件迴圈 | **Ch01**, **Ch13**, **Ch20**, **Ch25**, **Ch29**, `ch23–ch24 [尚未完稿預留章節]` | `libnexus-parse` 在錯誤分支提前 `free()` 或 `len + 8` 32 位元溢位回繞為 `0` 導致堆積損毀；驗證中介層捕捉超時例外後未 `return` 而繼續執行後續路由 | 錯誤路徑嚴格 Fail-Closed、`checked_add` 防溢位、`catch_unwind` 保護 FFI 邊界、AFL++ 搭配 ASan/UBSan 覆蓋異常分支 |
+| **A09:2025 — Security Logging and Alerting Failures** | 缺乏對安全不變量破壞（如帳本負餘額、高頻重試、內網 IP 探測、FFI 子行程 SIGSEGV）的高訊號即時告警，或告警噪音過高導致麻痺 | **Ch34**, **Ch35**, **Ch36** | 攻擊者發動單封包雙花或 SSRF 探測 IMDS 時無專屬對帳／出口連線告警，或真實告警被 30% SAST/WAF 誤報淹沒 | 非同步帳本不變量巡檢告警、容器出口連線異常即告警、將 CI 阻斷規則誤報率控制在 `< 3%`–`< 5%` |
+| **A10:2025 — Mishandling of Exceptional Conditions** | 錯誤處理路徑提前釋放記憶體卻未清零指標（UAF）、整數溢位回繞、Rust Panic 跨越 FFI 邊界、例外發生時 Fail-Open 放行權限、ReDoS 耗盡事件迴圈 | **Ch01**, **Ch13**, **Ch20**, **Ch23**, **Ch24**, **Ch25**, **Ch29** | `libnexus-parse` 在錯誤分支提前 `free()` 或 `len + 8` 32 位元溢位回繞為 `0` 導致堆積損毀；驗證中介層捕捉超時例外後未 `return` 而繼續執行後續路由 | 錯誤路徑嚴格 Fail-Closed、`checked_add` 防溢位、`catch_unwind` 保護 FFI 邊界、AFL++ 搭配 ASan/UBSan 覆蓋異常分支 |
 
 ---
 
@@ -54,9 +54,9 @@ OWASP Top 10:2025（2025 年底釋出、2026 年初正式定版）延續以資�
 | **CWE-89** | SQL Injection（SQL 注入） | **Ch02**, **Ch08**, **Ch28**, **Ch34** | 字串插值拼接 SQL、ORM `orderBy` / `$queryRawUnsafe` 殘留面；以 CodeQL `TaintTracking` 追蹤 Request Source 至 SQL Sink |
 | **CWE-352** | Cross-Site Request Forgery（CSRF，跨站請求偽造） | **Ch07**, **Ch10** | 狀態變更請求僅依賴自動攜帶之 Cookie（含 `SameSite=Lax` 頂層導航例外與 WebSocket CSWSH）；強制 Anti-CSRF Token / `Origin` 驗證 |
 | **CWE-862** | Missing Authorization（缺少授權檢查） | **Ch06**, **Ch07**, **Ch16**, **Ch34** | 新增路由、GraphQL Resolver 或 AI Agent 工具忘記掛載權限檢查（BFLA / BOLA）；以全域 Fail-Closed 中介層與啟動期路由斷言根治 |
-| **CWE-787** | Out-of-bounds Write（記憶體越界寫入） | **Ch20**, **Ch21**, **Ch25**, **Ch29**, **Ch30**, `ch22–ch24, ch26–ch27 [尚未完稿預留章節]` | 堆疊／堆積緩衝區溢位、FFI 長度算術回繞後 `memcpy`；以 AFL++ / `cargo-fuzz` 搭配 AddressSanitizer（ASan）自動化捕捉 |
+| **CWE-787** | Out-of-bounds Write（記憶體越界寫入） | **Ch20**, **Ch21**, **Ch22**, **Ch23**, **Ch24**, **Ch25**, **Ch26**, **Ch27**, **Ch29**, **Ch30** | 堆疊／堆積緩衝區溢位、FFI 長度算術回繞後 `memcpy`；以 AFL++ / `cargo-fuzz` 搭配 AddressSanitizer（ASan）自動化捕捉 |
 | **CWE-22** | Path Traversal（路徑穿越） | **Ch04**, **Ch09**, **Ch10** | `../` 序列未正規化、`startsWith` 漏尾斜線、Zip Slip 歸檔路徑逃逸、JWT `kid` 檔案路徑注入與客戶端 CSPT |
-| **CWE-416** | Use After Free（UAF，釋放後重用） | **Ch25**, **Ch29**, `ch23, ch24, ch27 [尚未完稿預留章節]` | 錯誤分支提前 `free()` 未清空指標、Rust FFI / Node.js N-API 跨界記憶體與 GC 生命週期競爭；以 ASan 與 Miri 偵測 |
+| **CWE-416** | Use After Free（UAF，釋放後重用） | **Ch23**, **Ch24**, **Ch25**, **Ch27**, **Ch29** | 錯誤分支提前 `free()` 未清空指標、Rust FFI / Node.js N-API 跨界記憶體與 GC 生命週期競爭；以 ASan 與 Miri 偵測 |
 | **CWE-78** | OS Command Injection（作業系統命令注入） | **Ch08**, **Ch13**, **Ch19** | 呼叫 `exec`/`system` 拼接字串、Prototype Pollution 污染 `child_process` 的 `shell`/`NODE_OPTIONS`，或 GitHub Actions `run:` 插值注入 |
 | **CWE-94** | Code Injection（程式碼注入 / SSTI） | **Ch08**, **Ch13**, **Ch19** | 伺服器端模板注入（SSTI）、動態 `eval`/`Function`、CI/CD 腳本注入 |
 | **CWE-20** | Improper Input Validation（輸入驗證不當） | **Ch01**, **Ch03**, **Ch07**, **Ch14**, **Ch25** | 未校驗協定欄位不變量、Protobuf/TLV 長度與型別邊界，或僅依賴前端／WAF 表層過濾 |
@@ -66,7 +66,7 @@ OWASP Top 10:2025（2025 年底釋出、2026 年初正式定版）延續以資�
 | **CWE-502** | Deserialization of Untrusted Data（不安全反序列化） | **Ch13** | 反序列化不可信 JSON/YAML/二進位物件觸發 Gadget Chain，或透過 `__proto__` 污染原型鏈達成 RCE |
 | **CWE-863** | Incorrect Authorization（授權邏輯錯誤） | **Ch06**, **Ch07**, **Ch17**, **Ch18** | 有做權限檢查但邏輯有誤（如只驗 `jwt.tid == param.tid` 卻未驗目標資源歸屬該 `tid`、K8s RBAC 賦予 `pods/create`、IAM `PassRole` 萬用資源） |
 | **CWE-918** | Server-Side Request Forgery（SSRF，伺服器端請求偽造） | **Ch11**, **Ch18**, **Ch34** | URL 解析器差異、替代 IP 表示法、302 重導向與 DNS Rebinding 繞過黑名單，存取內網與雲端 IMDS |
-| **CWE-119** | Improper Restriction of Operations within Memory Buffer（記憶體緩衝區邊界限制不當） | **Ch20**, **Ch21**, **Ch25**, **Ch29**, `ch22–ch24 [尚未完稿預留章節]` | C/C++ 與 Rust `unsafe` 指標算術越界、未檢查陣列索引上限 |
+| **CWE-119** | Improper Restriction of Operations within Memory Buffer（記憶體緩衝區邊界限制不當） | **Ch20**, **Ch21**, **Ch22**, **Ch23**, **Ch24**, **Ch25**, **Ch29** | C/C++ 與 Rust `unsafe` 指標算術越界、未檢查陣列索引上限 |
 | **CWE-476** | NULL Pointer Dereference（空指標解參考） | **Ch25**, **Ch29**, **Ch31** | `malloc` 失敗回傳 `NULL` 未檢查，或傳入 `null` 指標給 `slice::from_raw_parts` 引發 UB 與服務崩潰（DoS） |
 | **CWE-798** | Use of Hard-coded Credentials（寫死金鑰與憑證） | **Ch04**, **Ch15**, **Ch19**, **Ch34** | 原始碼或容器映像檔內嵌靜態 JWT Secret、API Key 或長效雲端金鑰；以 Pre-commit / PR Secret Scanning 與自動撤銷防禦 |
 | **CWE-190** | Integer Overflow or Wraparound（整數溢位或回繞） | **Ch21**, **Ch25**, **Ch29**, **Ch30** | `uint32` 長度 `len + 8` 或 `count * size` 溢位回繞為極小值，繞過上限檢查並配置過小堆積空間；強制使用 `checked_add` / `checked_mul` |
@@ -80,7 +80,7 @@ OWASP Top 10:2025（2025 年底釋出、2026 年初正式定版）延續以資�
 
 ## 四、CVSS v4.0 + EPSS + CISA KEV 嚴重度量化與 SLA 分流速查表
 
-FIRST 於 2023-11 正式發布 **CVSS v4.0**（對齊 `_meta/landscape-2026-11.md` 與 `ch33 [尚未完稿預留章節]`、`ch34`、`ch36`）。相較於舊版 v3.1，CVSS v4.0 廢除了籠統的 `Scope (S:U/C)`，改為：
+FIRST 於 2023-11 正式發布 **CVSS v4.0**（對齊 `_meta/landscape-2026-11.md` 與 `ch33`、`ch34`、`ch36`）。相較於舊版 v3.1，CVSS v4.0 廢除了籠統的 `Scope (S:U/C)`，改為：
 1. 新增 **Attack Requirements（`AT:N/P`）**：精確區分「無額外前置條件（`AT:N`）」與「依賴目標端特定部署配置或微秒級競爭條件視窗（`AT:P`）」。
 2. 將影響面明確拆分為 **Vulnerable System（受漏洞影響系統本身：`VC` / `VI` / `VA`）** 與 **Subsequent System（跨邊界受牽連之下游系統：`SC` / `SI` / `SA`）**。
 

@@ -1,6 +1,6 @@
 # 附錄 B：開源專案 0-day 審計與黑箱 Bug Bounty 實戰 Checklist
 
-本附錄從《邊界失守》已完稿之 30 個章節（`ch01`–`ch21`, `ch25`, `ch28`–`ch32`, `ch34`, `ch36`, `ch37`）萃取出一套可直接用於**開源專案白箱 0-day 審計**與**黑箱／灰箱 Bug Bounty 實戰**的可勾選檢查清單（Checklist）。
+本附錄從《邊界失守》全書 37 個章節（`ch01`–`ch37`）萃取出一套可直接用於**開源專案白箱 0-day 審計**與**黑箱／灰箱 Bug Bounty 實戰**的可勾選檢查清單（Checklist）。
 
 每項檢核點均標註對應章節、攻擊者尋找的破口原語（Source / Sink / Invariant Violation）以及結構性防禦基線（Paved Road）。建議在審計新目標時將本頁複製至個人審計筆記中逐項勾選。
 
@@ -143,9 +143,7 @@
 
 ---
 
-## 六、無原始碼逆向、二進位記憶體與 Rust / C FFI 邊界（Ch20, Ch21, Ch25）
-
-> 註：進階堆疊 ROP（`ch22`）、`ptmalloc2` 堆積原語（`ch23`）、現代 FSOP / House of Botcake（`ch24`）、V8 Ubercage（`ch26`）與 Linux 核心利用（`ch27`）為本書預留章節，此處聚焦已完稿之 ELF 解剖、無原始碼逆向與 Rust/C FFI 實戰清單。
+## 六、無原始碼逆向、二進位記憶體、堆積利用與 Rust / C FFI 邊界（Ch20–Ch25）
 
 ### 1. ELF 緩解盤點與無原始碼逆向（Ch20, Ch21）
 - [ ] **二進位保護基線檢核（`checksec` / `readelf`）**：拿到目標執行檔或共用函式庫（`.so` / `.node`）時，立即確認四大緩解是否全數啟用：
@@ -156,7 +154,25 @@
 - [ ] **Ghidra 危險 Sink 逆向追蹤（XREF-first）**：面對 `strip -s` 無符號二進位檔，先在 Symbol Tree 鎖定匯入之外部高危函式（`memcpy`、`memmove`、`strcpy`、`snprintf`、`malloc`、`realloc`、`free`、`system`），利用交叉引用（XREF）逆推呼叫者。
 - [ ] **結構體偏移與整數算術還原**：在反編譯視窗觀察基底指標加固定偏移（如 `[rdi + 0x0]`, `[rdi + 0x2]`, `[rdi + 0x4]`）與陣列索引位移（如 `shl eax, 3` 代表乘上 `8 bytes`），手動建立對應的 C `struct` 定義套回參數型別，檢查 `count * sizeof(item)` 是否在傳入 `malloc` 前發生 32 位元截斷或溢位。
 
-### 2. Rust、`unsafe` 與 C FFI / N-API 跨界審計（Ch25）
+### 2. 堆疊溢位、格式字串與控制流緩解（Ch22）
+- [ ] **堆疊幀距離實算**：對每個堆疊上的固定長度緩衝區，從反組譯的 `sub rsp, N` 與 `[rbp - off]` 推出 `buf[0]` 到 Canary（`[rbp - 0x08]`）與 `Saved RIP`（`[rbp + 0x08]`）的位元組距離（如 `buf[64]` 位於 `[rbp - 0x48]` 時，到 `Saved RIP` 為 `0x50 = 80 bytes`），再回頭核對所有寫入該緩衝區的長度欄位（如 `hdr->len`）是否在拷貝前檢查 `len <= sizeof(buf)`。
+- [ ] **格式字串 Sink 掃描**：搜出所有 `printf`／`fprintf`／`snprintf`／`syslog` 呼叫，確認第一個參數永遠是寫死的格式字串常數，絕不是外部可控變數（`fprintf(stderr, user_tag)` 能用 `%p` 洩漏 Canary 與 `Saved RIP`，用 `%n` 升格成任意寫入）。建置參數強制加上 `-Wformat -Wformat-security -Werror=format-security`。
+- [ ] **索引越界與 Canary 盲區**：Canary 只在函式返回前檢查 `[rbp - 0x08]` 這一格。特別盯住 `arr[user_idx] = val` 這類非線性寫入（可跳過 Canary 直接改 `Saved RIP`），以及同一函式內是否另有讀取原語能先洩漏 Canary 再原值填回。
+- [ ] **硬化編譯旗標全套盤點**：確認建置設定同時含 `-O2 -D_FORTIFY_SOURCE=3`（跨編譯單元算不出目的大小時會退化回普通 `memcpy`）、`-fstack-protector-strong`、`-fcf-protection=full`（Intel CET Shadow Stack 守 `ret`、IBT `endbr64` 守間接跳轉）；ARM64 加上 `-mbranch-protection=standard`（PAC + BTI）。用 `objdump -d` 確認 `__memcpy_chk`、`__stack_chk_fail` 與 `endbr64` 實際出現在產物裡。
+- [ ] **前向邊緣粗粒度盲區**：IBT／BTI 只要求落點是合法函式開頭，攔不住把 `int (*log_fn)(const char *)` 改成同樣以 `endbr64` 開頭的 `system()`。高價值函式指標與 C++ `vtable` 分派所在模組，評估加上 `-flto -fsanitize=cfi` 細粒度型別簽章檢查。
+
+### 3. `ptmalloc2` 堆積原語、現代 `glibc` 緩解與安全配置器（Ch23, Ch24）
+- [ ] **錯誤分支提早 `free()` 與懸垂指標**：逐一檢查每個 `if (err) { free(buf); return -1; }` 分支，確認外層結構（如 `ctx->payload`）沒有留下指向已釋放區塊的舊位址，後續清理函式或錯誤日誌不會再讀寫或釋放它。修補基線為單一 `goto cleanup;` 出口加上釋放後立即置空的 `NEXUS_SAFE_FREE` 巨集。
+- [ ] **UAF 讀取即資訊洩漏**：評估 UAF 影響時，不要只看寫入。讀到空 `tcache` 首個節點的前 `8 bytes` 就直接拿到 `pos >> 12`（堆積分頁隨機基底）；讀到 `unsorted bin` 唯一大區塊的 `fd`／`bk`（`+0x10`／`+0x18`）則洩漏 `main_arena` 所在的 `libc` 位址，足以算穿 Safe-Linking 的 `(pos >> 12) ^ ptr`。
+- [ ] **同尺寸重配置的類型混淆**：釋放後被同尺寸 `malloc` 撿回的區塊（`tcache` 後進先出），舊指標與新物件指向同一實體位址。審計時列出每個尺寸級距內有哪些業務物件會共用同一個 bin（如 `0x20` chunk 的 `tlv_ctx_t` 與含 `token*`／`role` 欄位的物件）。
+- [ ] **相鄰區塊溢位不驚動配置器**：堆積溢位改到下一塊的業務欄位（帳本金額、租戶 ID、函式指標）時，`ptmalloc2` 完全不會察覺；只有改到 `mchunk_size`／`prev_size` 時才可能觸發 `corrupted size vs. prev_size` 中止。不要把配置器的 `abort()` 當作安全邊界，它只是把損毀變成阻斷服務。
+- [ ] **`tcache` 滿載＋`unsorted bin` 合併的雙重釋放繞過**：第一次釋放時若 `tcache` 已滿 `7/7`，區塊會進 `unsorted bin` 並與相鄰空閒塊合併，`+0x18` 從未寫入 `tcache_key`；等 `tcache` 騰出空位後的第二次 `free()` 就能成功塞進 `tcache`，再由兩次正常 `malloc()` 發出重疊區塊。凡是懸垂指標可能被二次釋放的路徑，都不能以「新版 `glibc` 有 `tcache key`」為由降級處理。
+- [ ] **`glibc 2.34+` 不等於免疫**：確認團隊沒有因為 `__free_hook`／`__malloc_hook` 已移除、`_IO_vtable_check` 收緊就砍掉原生模組審查。`IO_validate_vtable` 只檢查 `vtable` 是否落在 `__libc_IO_vtables` 唯讀區段範圍內，不核對是否為該型別對應的那張表。
+- [ ] **CI 偵測與生產期配置器選型**：解析外部輸入的原生元件必須在 CI 與 Fuzzing 開啟 ASan + UBSan（Redzone `0xfa`、Quarantine `0xfd`，約 `2×` 開銷，不上生產）；生產期評估帶外中繼資料配置器（`mimalloc` `MI_SECURE=4`、`jemalloc`、`scudo`），或對請求範圍內的大量小物件改用 Arena／Region 配置器。
+- [ ] **`MI_SECURE=4` 上線前的 VMA 上限**：防護頁讓 VMA 數量快速成長，先在壓測觀察 `/proc/<pid>/maps | wc -l` 峰值，必要時將 `vm.max_map_count` 從預設 `65530` 調高（如 `262144`），避免 `mmap()` 回傳 `ENOMEM`。
+- [ ] **跨配置器 `free()`**：確認沒有 `.so` 外掛靜態連結 `jemalloc`／`mimalloc` 配出緩衝區，卻由主程式的 `glibc` `free()` 釋放（`ptmalloc2` 會去讀 `mem - 0x08` 找不存在的帶內標頭）。全行程統一配置器符號，或嚴守「誰配置、誰釋放」。
+
+### 4. Rust、`unsafe` 與 C FFI / N-API 跨界審計（Ch25）
 - [ ] **FFI 長度算術溢位與回繞（Integer Wrap-around）**：審計所有類似 `libnexus-parse`（`8 bytes` 檔頭、`len: uint32`、上限 `65,536 bytes`）的解析邊界。確認程式絕未在檢查 `len <= 65536` 前先計算 `total = len + 8`（當 `len = 0xFFFF_FFF8` 時，32 位元無號加法回繞為 `0`，導致配置 `0` 或最小 `0x20` chunk 卻隨後拷貝巨量資料）。一律強制使用 `len.checked_add(HEADER_SIZE)`。
 - [ ] **有號／無號整數隱式轉型（`u32` ↔ `i32` / `size_t`）**：檢查 Rust `as` 轉型與 C 函式簽章（如將 `u32` 轉為 `i32` 後以 `if (len < 65536)` 檢查，攻擊者傳入 `0x8000_0000` 在有號比較為負數通過檢查，隨後傳給接受 `size_t` 的 `memcpy` 被轉回巨額無號數）。建議啟用 Clippy 規則 `#![deny(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_possible_wrap)]`。
 - [ ] **Rust `unsafe` Soundness 不變量**：
@@ -169,7 +185,26 @@
 
 ---
 
-## 七、CodeQL 變體分析、灰箱／混合式 Fuzzing 與 AI 輔助 0-day 工作流（Ch28–Ch32）
+## 七、JS 引擎 JIT、V8 Ubercage 與 Linux 核心隔離邊界（Ch26, Ch27）
+
+### 1. 不信任腳本執行環境與 V8 Ubercage（Ch26）
+- [ ] **`node:vm` 不是安全沙箱**：搜出所有 `vm.runInNewContext()`／`vm.Script` 用來跑商戶規則、模板或外部腳本的地方。`node:vm` 與主行程共用同一個 V8 Isolate，`this.constructor.constructor("return process")()` 一行就能拿回宿主 `process`，直接讀到 `process.env` 與 `child_process`。
+- [ ] **同行程 Isolate 的共同陪葬面**：若改用 `isolated-vm` 在主 API 閘道或帳務 Worker 行程裡開獨立 `v8::Isolate`，盤點該行程記憶體中還有哪些機密（DB 連線、JWT 私鑰、其他租戶交易資料）。標準 Node.js 預設未開啟 V8 Sandbox，一個 JIT 0-day 就能讓整個行程失守。
+- [ ] **JIT 攻擊面是否必要**：商業規則多半是幾微秒的布林判斷。優先改用沒有 JIT 的表達式引擎（CEL／JSONLogic）或 Wasm；非跑 JS 不可時加上 `--jitless`，關掉 Maglev 與 TurboFan 的機器碼生成，從根源移除 Range Analysis 與 Check Elimination 類型的漏洞。
+- [ ] **V8 Sandbox 建置與邊界認知**：確認規則 Worker 所用執行時期是否以 `v8_enable_sandbox=true` 建置。審計時記住籠內的位元寬度邊界：一般堆積物件位於 `4 GiB` 指標壓縮子籠，以 `32-bit` 壓縮指標互相參考；`ArrayBuffer` 後備儲存以 `40-bit` `SandboxedPtr`（`raw_u64 >> 24`）定址整座 `1 TiB` 沙箱；外部 C++ 物件與程式碼分別經 `ExternalPointerTable`（含 Type Tag）與 `CodePointerTable` 的 `32-bit` Handle 間接存取。凡是籠內仍存有原始 64 位元裸指標的路徑，都是沙箱逃逸候選點。
+- [ ] **Worker 行程最小權限**：腳本 Worker 必須是無狀態獨立行程（不放金鑰、不持有 DB 連線），移除 `fs`／`net`／`http` 等內建模組，並以 Namespaces、`cgroups` 與 `seccomp-bpf` 白名單封住網路、寫檔與 `execve`；跨行程 IPC 通常只多 `< 1 ms` 延遲。
+
+### 2. Linux 核心與容器宿主節點（Ch27）
+- [ ] **KASLR 資訊洩漏管道**：核心 `.text` 隨機化只有 `9 bits` 熵（`2 MiB` 對齊），遠小於使用者空間的 `28 bits`。確認 `kernel.kptr_restrict = 2`、`kernel.dmesg_restrict = 1`，且 `/proc/kallsyms` 對非特權使用者只顯示全零。
+- [ ] **硬體與頁表緩解盤點**：檢查 `/proc/cpuinfo` 的 `smep`／`smap` 旗標與 `/sys/devices/system/cpu/vulnerabilities/meltdown`（KPTI）。記住 SMEP／SMAP 擋不住 Kernel ROP 與直接改寫 `cred` 的純資料攻擊，也擋不住先把偽造結構經 `msg_msg`／`sk_buff` 送進核心堆積的手法。
+- [ ] **SLUB Kconfig 硬化**：多租戶節點的核心需確認 `CONFIG_SLAB_FREELIST_HARDENED=y`、`CONFIG_SLAB_FREELIST_RANDOM=y`、`CONFIG_RANDOM_KMALLOC_CACHES=y`（Linux 6.6+，每個 `kmalloc-*` 級距分成 `16` 個隨機子快取）、`CONFIG_INIT_ON_FREE_DEFAULT_ON=y` 與 `CONFIG_HARDENED_USERCOPY=y`。用 `/proc/slabinfo` 核對實際物件佈局（如 `kmalloc-192`）。
+- [ ] **`io_uring` 攻擊面**：沒有依賴 `io_uring` 的節點設 `kernel.io_uring_disabled = 2`；Pod `seccompProfile` 不得為 `Unconfined`，並明確擋掉 `io_uring_setup`、`io_uring_enter`、`io_uring_register`（只擋傳統 `socket`／`openat` 的設定檔可被 `io_uring` 操作碼繞過）。
+- [ ] **非特權 eBPF**：設定 `kernel.unprivileged_bpf_disabled = 1`（單向鎖，重開機前連 `root` 都改不回 `0`）；只授權系統 DaemonSet（Cilium／Tetragon）最小 `CAP_BPF`／`CAP_PERFMON`，業務 Pod 一律禁用 `bpf()`，避免觸發 Verifier 的 32/64 位元值域追蹤漏洞。
+- [ ] **執行時期偵測與強隔離**：疊上 AppArmor／SELinux，並評估 Tetragon `TracingPolicy` 監控 `commit_creds` 的異常 `uid`／`euid` 跳升；需執行高風險外部程式碼的工作負載改用 Kata Containers 或 gVisor，切斷與宿主共享同一個 Ring 0 核心。
+
+---
+
+## 八、CodeQL 變體分析、灰箱／混合式 Fuzzing 與 AI 輔助 0-day 工作流（Ch28–Ch32）
 
 ### 1. 靜態與變體分析（Semgrep / CodeQL）（Ch28, Ch34）
 - [ ] **從單一 CVE / Bug 到變體規則（Variant Analysis）**：每當人工發現一處漏洞或閱讀近期公開 CVE Patch 時，先抽離出三元組：
@@ -194,3 +229,25 @@
 - [ ] **Day 3–4 — 受約束的程式碼切片（`< 1,000` 行）與 AI 假設生成**：將高風險呼叫鏈切為包含完整型別定義、常數上限與下游 Sink 的獨立切片，要求 AI 輔助審計器僅輸出「具備明確檔案行號、前置條件、Source-to-Sink 路徑與可證偽測試方式」的漏洞假設，嚴格禁止無根據的泛泛猜測。
 - [ ] **Day 5–6 — 本地確定性 PoC 與 Fuzzing 實證淘汰誤報**：針對每一個候選假設，親手撰寫單元測試、Python 攻擊腳本或微型 Fuzzing Harness。**沒有在本地跑出實際越權回應、帳本不變量破壞或 ASan Stack Trace 的假設一律淘汰**，絕不提交未經實證的 AI 幻覺報告。
 - [ ] **Day 7 — 影響鏈串接與協調揭露報告（CVD / GHSA）**：評估單一中低危原語能否與其他原語串接（Exploit Chaining）升級為高危影響；附上最小化可重現 PoC、CVSS v4.0 向量分析與根因修補 Patch，依專案 VDP / GHSA 管道負責任提交。
+
+---
+
+## 九、漏洞回報 SOP 與紅藍對抗修補驗收（Ch33, Ch35）
+
+### 1. 回報前管道確認與法律紅線（Ch33）
+- [ ] **依情境選對通報管道**：
+  - 開源專案：先找 `SECURITY.md`，走 GitHub `Security -> Advisories -> Report a vulnerability` 建立 GHSA 草稿或寄安全信箱；**絕不開公開 Issue 或帶修補程式碼的公開 PR**（diff 與測試案例等於公開 0-day 說明書），並與維護者約定 90 天協調揭露視窗與 CVE 申請。
+  - 外部商業服務：先查 `/.well-known/security.txt`（RFC 9116）與 HackerOne／Bugcrowd／Intigriti 上的 VDP，逐字核對 `In-Scope` 網域與禁止行為；沒有 VDP 也沒有 `security.txt` 的廠商，把最小證據交給 TWCERT/CC 或 CERT/CC 協調。
+  - 企業內部系統：走公司指定的資安通道，以 CVSS v4.0 + EPSS／KEV 初步定級並對齊 `24 小時`（嚴重）／`7 天`（高危）SLA；先止血（關 Feature Flag、吊銷 Token、閘道擋參數）再根因修補，明文 PoC 與真實 Token 只留在權限控管的工單裡。
+- [ ] **提交資料 5 項檢核**：目標座標與版本（網域、完整 API 路徑、參數；開源附版本號與 `git commit SHA`）、Impact-first 摘要（CWE、最低 `PR`／`AT` 條件、一句話業務破壞面）、3 分鐘可重現的最小步驟（含 UTC 時間戳記與自己的測試帳號 ID）、打碼脫敏的佐證、完整 CVSS v4.0 向量與根因修法。
+- [ ] **4 條紅線自查**：只用自己註冊的雙測試帳號互打且拿到最小證明即停手；零破壞性測試（不壓測、不 DDoS、不刪資料、不留後門）；CVD 期限與修補版釋出前不公開 PoC、不丟進未授權的公有 AI 聊天框；絕不以「不給獎金就公開」要脅廠商。
+- [ ] **送件前去重與 Scope 檢查**：翻過目標近兩週的 Changelog 與 GHSA 列表；確認子網域不是外包 SaaS 或列在 `Out-of-Scope`（缺 SPF/DMARC、無敏感操作的 Clickjacking、舊版 TLS 警告）；只有錯誤頁 Stack Trace 這類半成品原語時，先證明能串出實質影響再送。
+
+### 2. 紅藍對抗修補驗收與偵測工程（Ch35）
+- [ ] **三條跨層攻擊鏈逐一驗收**：
+  - Chain A（單封包雙花）：`20` 筆併發提領下，成功筆數 × 金額 ＋ 剩餘餘額必須剛好等於 `10,000` 分，且餘額 `>= 0`。
+  - Chain B（代理分歧／SSRF）：應用 Pod 連不到 `169.254.169.254`，IMDSv2 `HttpPutResponseHopLimit = 1`，Pod IAM Role 已收斂到最小權限。
+  - Chain C（畸形 TLV）：宣告 `len` 超過 `65,536 bytes`（整個封包超過 `65,544 bytes`）的輸入被安全拒絕（`PayloadTooLarge`／`InvalidLength`），Worker 行程不崩潰。
+- [ ] **止血不等於結案**：`24 小時` 內的 Redis 分散式鎖、WAF 規則與 Egress NetworkPolicy 只是緊急止血；確認 `7 天` 內已完成根因修復（單條原子條件更新 `WHERE balance >= $1` ＋ `idempotency_key` 唯一約束、預設拒絕的 `@Policy` 授權、FFI 層 `try_from` 與 `checked_add`），否則一次 Redis 主從切換就會讓雙花重現。
+- [ ] **回歸測試鎖進 CI**：把每條攻擊鏈打破不變量的條件寫成確定性整合測試（不含攻擊載荷），並將 `libnexus-parse` 接上 `cargo-fuzz` 持續 Fuzzing（ClusterFuzzLite 模式）在每個 PR 重跑回歸語料庫。
+- [ ] **偵測規則上線**：同一帳戶短時間密集出現 `affected_rows = 0`（雙花試探）、安全 HTTP Client 攔到 `169.254.0.0/16` 或 `10.0.0.0/8`（出站 SSRF）、`libnexus-parse` 的 `PayloadTooLarge` 比例突增（二進位端點 Fuzzing 探測），三者皆需有高優先級告警。

@@ -34,7 +34,7 @@
 
 ### 前綴穩定排序與 `cache_control` 斷點
 
-Claude API 的 Prompt Caching 採前綴比對（Prefix Matching），評估順序固定為 **`tools` → `system` → `messages`**（與 JSON 欄位序列化順序無關），且前綴需達模型最低門檻（依模型版本與官方文件確認，例如較新旗艦模型 `claude-opus-5-5` 為 512 tokens，標準 Sonnet 系列如 `claude-sonnet-5` 為 1,024 tokens，部分較舊模型則為 4,096 tokens；`OrderOps` 的 3,600 與 6,000 tokens 前綴均已超過上述 512 與 1,024 tokens 門檻，但各模型實際最低門檻，包括 Sonnet 5.5，仍須依官方文件另行確認）。為了最大化快取命中率，必須把靜態內容集中在前段，動態內容推到最尾端：
+Claude API 的 Prompt Caching 採前綴比對（Prefix Matching），評估順序固定為 **`tools` → `system` → `messages`**（與 JSON 欄位序列化順序無關），且前綴需達模型最低門檻（依模型版本而異：本書使用的 `claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5` 皆為 512 tokens，前一代 `claude-sonnet-5` 為 1,024 tokens，部分較舊模型如 Haiku 4.5 則為 4,096 tokens；`OrderOps` 的 3,600 與 6,000 tokens 前綴均已超過 5.5 世代的 512 tokens 門檻，換用其他模型時仍須依官方文件確認）。為了最大化快取命中率，必須把靜態內容集中在前段，動態內容推到最尾端：
 
 1. **`tools` 尾端斷點**：在最後一個工具定義加上 `cache_control: { type: "ephemeral" }`，把 `OrderOps` 的 3,600 tokens 工具面鎖進快取。
 2. **`system` 尾端斷點**：把 2,400 tokens 的靜態營運規範與 Few-shot 放在 `system`，並在最後一個 text block 加上 `cache_control: { type: "ephemeral" }`。

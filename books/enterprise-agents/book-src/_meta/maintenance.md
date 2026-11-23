@@ -28,7 +28,7 @@
 | 項目 | 2026-11 基準值 | 受影響章節 | 備註 |
 |---|---|---|---|
 | Claude 5.5 模型 ID 與牌價 | Haiku 5.5 `$0.10/$0.50`、Sonnet 5.5 `$2.00/$10.00`、Opus 5.5 `$4.00/$20.00` | ch01, ch03, ch05, ch08, ch09, ch11 | `⚠️` 每次新模型發布或調價須同步重算 `OrderOps` 帳本 |
-| Prompt Caching 最小前綴門檻與讀取倍率 | 512 / 1,024 / 4,096 tokens；讀取 0.05× / 0.10× | ch03, ch08 | `⚠️` 依各模型官方文件定期複核 |
+| Prompt Caching 最小前綴門檻與讀取倍率 | 512（Opus／Sonnet／Haiku 5.5）/ 1,024（Sonnet 5）/ 4,096（Haiku 4.5）tokens；讀取 0.05× / 0.10× | ch03, ch05, ch08 | `⚠️` 依各模型官方文件定期複核 |
 | 官方 SDK 最新穩定版 | `@anthropic-ai/sdk` v1.10.0；`anthropic` v2.11.0；Claude Agent SDK | ch01, ch02, ch05, ch12, examples/ | `⚠️` 升級主版本時須重驗 `examples/ts` 與 `examples/py` |
 | MCP Streamable HTTP & Connector 規格 | Streamable HTTP 取代 HTTP+SSE；Stateless HTTP；`mcp_servers` Connector | ch02, ch11 | `⚠️` 追蹤 `modelcontextprotocol.io` 與 Anthropic beta 標頭演進 |
 | Context Window 與 `inference_geo` 倍率 | 最高 1M tokens；`inference_geo: "us"` 1.1× | ch03, ch08, ch09, ch12 | `⚠️` 費率與區域支援可能調整 |
@@ -63,3 +63,4 @@
 ## 5. 掃描與建置日誌（Scan Log）
 
 - `2026-11-22` | `full`（初版建置）| ch01–ch12（12 章＋附錄 A＋TS/Python 雙語言完整範例）| P2（`gemini-4-hydrogen-low` + self-review + `codex gpt-6.2-sol low` review）、P3（0 errors / 0 warnings / 0 diagram findings / 14 Python 檔編譯通過）、P4（2 輪跨模型裁決 + 5 筆單家 OpenAI `incorrect` 終修、Bridging 12/12 通過、餘下 `imprecise` 經使用者確認豁免）、P4.5（Teach-test 12/12 通過）、P5 打包與無頭瀏覽器驗證完成。
+- `2026-11-23` | `targeted`（定點修正）| ch03, ch05, ch08, ch11, landscape | ch11 Batch 敘述改為「30% 工作負載轉 Batch、50% 折扣、整體 ×0.85」（數字 `$14,789.55/月` 不變）；Prompt Caching 最小前綴門檻依官方文件（platform.claude.com/docs/en/build-with-claude/prompt-caching）查證：`claude-opus-5-5`／`claude-sonnet-5-5`／`claude-haiku-5-5` 皆 512 tokens、`claude-sonnet-5` 1,024，同步 landscape 與 ch03/ch05/ch08；移除 examples 內被追蹤的 `__pycache__`。

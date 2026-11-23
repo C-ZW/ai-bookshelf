@@ -15,7 +15,7 @@
 | Linux x86_64 ASLR 熵位元數 | 使用者空間 `mmap` / 堆積典型隨機化 `28 bits`（頁大小 `4 KiB = 4,096 bytes`，`12 bits` 頁內偏移固定） | 記憶體隨機化暴力猜測成本與資訊洩漏必要性 | Ch20, Ch22, Ch23, Ch27 |
 | `ptmalloc2` tcache 容量與 Safe-Linking | 每條 tcache bin 上限 `7` 個 chunk（涵蓋 `0x20`–`0x410` 共 `64` bins）；Safe-Linking 掩碼為 `(pos >> 12) ^ ptr` | glibc 現代堆積緩解與繞過推導 | Ch23, Ch24, Ch25 |
 | `libnexus-parse` TLV 封包規格 | 檔頭固定 `8 bytes`（`magic: 2B`、`type: 2B`、`len: 4B` uint32）；合法 payload 上限 `65,536 bytes`（`64 KiB`） | Rust/C FFI 解析邊界、逆向與 Fuzzing 目標 | Ch20, Ch21, Ch25, Ch28, Ch29, Ch30 |
-| V8 Sandbox（Ubercage）位址空間 | 保留 `1 TiB` 連續虛擬位址空間；內部壓縮指標為 `32 bits` 相對偏移 | 現代執行時期記憶體隔離邊界 | Ch13, Ch26 |
+| V8 Sandbox（Ubercage）位址空間 | 保留 `1 TiB` 連續虛擬位址空間；`4 GiB` 指標壓縮子籠內用 `32 bits` 壓縮指標，`ArrayBuffer` 後備儲存以 `40 bits` `SandboxedPtr` 偏移定址整座沙箱 | 現代執行時期記憶體隔離邊界 | Ch13, Ch26 |
 | Linux 核心除錯與 SLUB 基準 | x86_64 頁大小 `4 KiB`；SLUB 常見物件快取級距 `kmalloc-32` 至 `kmalloc-4096`（2 的冪次對齊） | 核心堆積噴灑與隔離邊界 | Ch17, Ch27 |
 | AES-GCM 規格與 Nonce 限制 | 區塊大小 `128 bits`（`16 bytes`）；標準 Nonce `96 bits`（`12 bytes`）；同金鑰下 Nonce 重用立即洩漏 GHASH 驗證金鑰 `H` | 實務密碼學破口與認證加密邊界 | Ch04, Ch15 |
 | AFL++ 覆蓋率位圖規格 | 預設邊緣覆蓋率 map 大小 `65,536 bytes`（`64 KiB`）；單核 Persistent Mode 基準吞吐 `5,000 exec/s` | 灰箱 Fuzzing 覆蓋率收斂與效能瓶頸 | Ch29, Ch30, Ch31 |
@@ -59,3 +59,4 @@
 
 - `2026-11-21`：初版建置（full pipeline）。完稿 30 章（`ch01`–`ch21`、`ch25`、`ch28`–`ch32`、`ch34`、`ch36`、`ch37`）＋ 4 份附錄（A–D）；7 章標記為 `unfinished`（`ch22, ch23, ch24, ch26, ch27, ch33, ch35`）。Tier-1 lint / diagrams 0 errors；P4 完成 Round-1（`codex gpt-6.2-sol low` + `ch16` `argon-low` fallback）全 30 章裁決修復與 Bridging Review 全數 `pass`，並完成 Round-2（`codex gpt-6.2-sol medium` 30/30 全數掃描，`ch01`–`ch10`、`ch21`、`ch25`、`ch28`–`ch37` 共 20 章完成第二輪修復；`ch11`–`ch20` 保留 Round-2 報告待後續額度恢復時補修）。
 - `2026-11-21`：完整 37 章版建置。補齊並完稿 `ch22`、`ch23`、`ch24`、`ch26`、`ch27`、`ch33`（含開源／外部站點／公司內部三情境漏洞回報 SOP 與提交資料／法律紅線檢查清單）、`ch35`，同步更新附錄 A 索引。全 37 章完成 Round-2 跨模型審查（36 章 `codex gpt-6.2-sol medium`、`ch27` `agy gemini-4-argon-low` fallback）與全數裁決修復；Tier-1 `gate_book.py` 與 `check_diagrams.py` 全數通過（0 errors）。
+- `2026-11-23`：清除 37 章完稿後殘留的「未完稿／預留」描述。附錄 C 移除 7 處 `[尚未完稿預留章節]` 標記改為正常章節引用並改述為 37 章；附錄 B 改為 37 章來源，移除 `ch22`–`ch27` 預留註記，新增 Ch22（堆疊／格式字串／控制流緩解）、Ch23–Ch24（`ptmalloc2` 原語與安全配置器）、Ch26–Ch27（V8 Ubercage 與 Linux 核心節點硬化）、Ch33／Ch35（回報 SOP 與紅藍修補驗收）檢查清單；`terms.md` 改為 37 章並新增 #63–#79 共 17 個術語。修正 V8 Sandbox 描述錯誤（`ch13`、附錄 A 原稱 `1 TiB` 沙箱全用 `32 bits` 壓縮指標偏移）：依 `ch26` 改為 `4 GiB` 指標壓縮子籠用 `32-bit` 壓縮指標、`1 TiB` 沙箱以 `40-bit` `SandboxedPtr` 偏移定址，並同步 `outline.md`／`running-examples.md`／本檔第 1 節基準表。

@@ -2,13 +2,13 @@
 
 面向對世界好奇的一般讀者的「問題誕生學」敘事非虛構書（繁體中文・台灣，`form = narrative`，`reader_register = general`）。不假設專業背景，透過科學、數學、哲學、發明史上的真實探索現場，帶讀者體會：**人們原本把什麼當成理所當然、哪個微小細節刺破了常識、模糊的困惑又如何被鍛造成值得追問的問題**。
 
-全書脊椎：**「問題顯影四階」**（理所當然的背景 → 刺眼的微小細節 → 從迷霧到對焦 → 日常的回聲）。12 章 ＋ 附錄 A/B，分 4 個 Part。閱讀器 `id`：`qgen`（localStorage 命名空間，全域唯一）。
+全書脊椎：**「問題顯影四階」**（理所當然的背景 → 刺眼的微小細節 → 從迷霧到對焦 → 日常的回聲）。24 章 ＋ 附錄 A/B，分 8 個 Part（全書總結在 ch24；ch12 是 Part IV／前半部收束章）。閱讀器 `id`：`qgen`（localStorage 命名空間，全域唯一）。
 
 **本書不寫入任何作者個人經歷、不做職涯敘事、不假設讀者特定職業背景。**
 
 ## 修改 `book-src/` 內容前，必讀（依序）
 
-1. `book-src/_meta/maintenance.md` — 基準數字表（`B1`–`B10`，跨章一致鐵律，與 `outline.md`／`running-examples.md` 三方逐字相同）、**脆弱事實索引**、掃描協定與掃描日誌。
+1. `book-src/_meta/maintenance.md` — 基準數字表（`B1`–`B22`，跨章一致鐵律，與 `outline.md`／`running-examples.md` 三方逐字相同）、**脆弱事實索引**、掃描協定與掃描日誌。
 2. `book-src/_meta/style-guide.md` — 寫作契約：四階問題顯影敘事弧線、全形標點、禁止說教與禁止教科書編號標題、深度標準（每章 `≥ 4500` depth units）。
 3. `book-src/_meta/outline.md` — 各章 spec、範圍邊界、基準數字表（唯一真相）。
 4. `book-src/_meta/landscape-2026-10.md` 與 `book-src/_meta/source-evidence/` — 歷史歸屬與實驗數據事實基準（⚠️ 標記後世浪漫化傳說處，如伽利略斜塔與比薩吊燈）。
