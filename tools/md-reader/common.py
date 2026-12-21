@@ -39,18 +39,94 @@ def merge(base, extra):
     return result
 
 
-def load_config(lang="zh-TW", config=None):
-    result = read_json(HERE / "lang" / (lang + ".json"))
-    result = merge(result, read_json(config)) if config else result
-    if not isinstance(result.get("depth_min"), int) or result["depth_min"] <= 0:
-        raise ValueError("depth_min must be a positive integer")
-    if not isinstance(result.get("chapter_globs"), list) or not result["chapter_globs"]:
-        raise ValueError("chapter_globs must be a non-empty list")
-    if any(s not in {"error", "warn", "off"} for s in result.get("severity", {}).values()):
-        raise ValueError("Severity must be error, warn, or off")
+def _type_name(value):
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, int):
+        return "integer"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array"
+    if isinstance(value, dict):
+        return "object"
+    return type(value).__name__
+
+
+def validate_lint_config(cfg, source="lint.config.json"):
+    if not isinstance(cfg, dict):
+        raise ValueError(f"{source}: root expected object, got {_type_name(cfg)}")
+    depth_min = cfg.get("depth_min")
+    if isinstance(depth_min, bool) or not isinstance(depth_min, int) or depth_min <= 0:
+        raise ValueError(f"{source}: depth_min expected positive integer, got {_type_name(depth_min)}")
+    for glob_key, allow_empty in [("chapter_globs", False), ("appendix_globs", True)]:
+        globs = cfg.get(glob_key)
+        if not isinstance(globs, list) or (not allow_empty and not globs) or any(not isinstance(g, str) or not g for g in globs):
+            raise ValueError(f"{source}: {glob_key} expected {'array<string>' if allow_empty else 'non-empty array<string>'}, got {_type_name(globs)}")
+    severity = cfg.get("severity", {})
+    if not isinstance(severity, dict):
+        raise ValueError(f"{source}: severity expected object<string, error|warn|off>, got {_type_name(severity)}")
+    for k, v in severity.items():
+        if not isinstance(k, str) or v not in {"error", "warn", "off"}:
+            raise ValueError(f"{source}: severity.{k} expected error|warn|off, got {v!r}")
+    vocab_error = cfg.get("vocab_error", {})
+    if not isinstance(vocab_error, dict):
+        raise ValueError(f"{source}: vocab_error expected object<string,string>, got {_type_name(vocab_error)}")
+    for k, v in vocab_error.items():
+        if not isinstance(k, str) or not k.strip() or not isinstance(v, str):
+            raise ValueError(f"{source}: vocab_error entries must map non-empty string -> string (bad key {k!r})")
+    vocab_regex = cfg.get("vocab_regex_warn", [])
+    if not isinstance(vocab_regex, list):
+        raise ValueError(f"{source}: vocab_regex_warn expected array<object>, got {_type_name(vocab_regex)}")
+    for idx, rule in enumerate(vocab_regex):
+        if not isinstance(rule, dict):
+            raise ValueError(f"{source}: vocab_regex_warn[{idx}] expected object, got {_type_name(rule)}")
+        for field in ("pattern", "term", "replace"):
+            if not isinstance(rule.get(field), str) or not rule[field]:
+                raise ValueError(f"{source}: vocab_regex_warn[{idx}].{field} expected non-empty string")
+        try:
+            re.compile(rule["pattern"])
+        except re.error as exc:
+            raise ValueError(f"{source}: vocab_regex_warn[{idx}].pattern invalid regex ({exc})") from exc
+    slots = cfg.get("skeleton_slots", [])
+    if not isinstance(slots, list):
+        raise ValueError(f"{source}: skeleton_slots expected array, got {_type_name(slots)}")
+    for idx, slot in enumerate(slots):
+        if isinstance(slot, str):
+            if not slot:
+                raise ValueError(f"{source}: skeleton_slots[{idx}] must not be empty")
+        elif isinstance(slot, list) and slot and all(isinstance(v, str) and v for v in slot):
+            pass
+        else:
+            raise ValueError(f"{source}: skeleton_slots[{idx}] expected non-empty string or array<string>")
+    forbidden = cfg.get("forbidden_chars", "")
+    if not isinstance(forbidden, str):
+        raise ValueError(f"{source}: forbidden_chars expected string, got {_type_name(forbidden)}")
     for key in ["depth_unit_pattern", "solution_pattern", "difficulty_pattern", "time_pattern"]:
-        re.compile(result[key])
-    return result
+        pat = cfg.get(key)
+        if not isinstance(pat, str) or not pat:
+            raise ValueError(f"{source}: {key} expected regex string, got {_type_name(pat)}")
+        try:
+            re.compile(pat)
+        except re.error as exc:
+            raise ValueError(f"{source}: {key} invalid regex ({exc})") from exc
+    return cfg
+
+
+def load_config(lang="zh-TW", config=None):
+    base = read_json(HERE / "lang" / (lang + ".json"))
+    if not isinstance(base, dict):
+        raise ValueError(f"lang/{lang}.json: root expected object, got {_type_name(base)}")
+    if config:
+        extra = read_json(config)
+        if not isinstance(extra, dict):
+            raise ValueError(f"{config}: root expected object, got {_type_name(extra)}")
+        result = merge(base, extra)
+        source = Path(config).name
+    else:
+        result = base
+        source = f"lang/{lang}.json"
+    return validate_lint_config(result, source=source)
 
 
 def book_config(root, lang="zh-TW", config=None):

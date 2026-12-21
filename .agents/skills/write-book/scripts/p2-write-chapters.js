@@ -1,6 +1,6 @@
 export const meta = {
   name: 'write-book-p2-chapters',
-  description: 'write-book P2: one writer agent per planned chapter, bounded retries, structured status report',
+  description: 'write-book P2: one writer agent per planned chapter, bounded retries (<=3), structured status report',
   phases: [
     { title: 'Write', detail: 'one writer agent per planned chapter, <=3 attempts each' },
   ],
@@ -11,21 +11,20 @@ export const meta = {
 //   lang          string  — book output language code (e.g. "zh-TW")
 //   form          string  — "instructional" | "narrative" | "reference"
 //   templatePath  string  — references/templates/chapter-writer.md
-//   chapters      array   — [{ id, file, brief }] ; `file` is relative to bookSrc;
-//                           `brief` = 1-3 line pointer to the chapter's outline entry
-//                           (+ assigned bridge source / fade-out tier for instructional)
-//   maxAttempts   number? — default 3
-// returns: { total, written, results: [writer schema + attempts] }
-// The MAIN LOOP owns _meta/state.json and the reconcile asserts; this script
-// only dispatches writers and reports.
+//   chapters      array   — [{ id, file, brief }] ; `file` is relative to bookSrc
+//   maxAttempts   number? — default 3, hard-capped at 3 per spec
+// returns: { total, written, failed, results: [writer schema + attempts] }
 
-// Defensive: some harness paths deliver args as a JSON-encoded string.
 const A = typeof args === 'string' ? JSON.parse(args) : args
 if (!A || !A.skillDir || !A.bookSrc || !A.lang || !A.form || !A.templatePath ||
     !Array.isArray(A.chapters) || A.chapters.length === 0) {
   throw new Error('args must include skillDir, bookSrc, lang, form, templatePath, and a non-empty chapters array')
 }
-const MAX = A.maxAttempts || 3
+const rawMax = A.maxAttempts === undefined ? 3 : Number(A.maxAttempts)
+if (!Number.isInteger(rawMax) || rawMax < 1 || rawMax > 3) {
+  throw new Error('maxAttempts must be an integer between 1 and 3')
+}
+const MAX = rawMax
 
 const WRITER_SCHEMA = {
   type: 'object',
@@ -58,7 +57,7 @@ function writerPrompt(ch) {
 }
 
 phase('Write')
-const results = await pipeline(
+const rawResults = await pipeline(
   A.chapters,
   async (ch) => {
     let last = null
@@ -84,7 +83,22 @@ const results = await pipeline(
   },
 )
 
-const clean = results.filter(Boolean)
-const written = clean.filter((r) => r.status === 'written').length
-log(`chapters written: ${written}/${A.chapters.length}`)
-return { total: A.chapters.length, written, results: clean }
+// Guarantee 1-to-1 output per chapter (never drop missing/null entries).
+const results = A.chapters.map((ch, i) => {
+  const r = rawResults && rawResults[i]
+  if (r && (r.status === 'written' || r.status === 'failed')) return r
+  return {
+    chapter_id: ch.id,
+    status: 'failed',
+    attempts: MAX,
+    depth_units: 0,
+    terms_defined: [],
+    bridge_used: 'none',
+    notes: 'workflow returned empty result',
+  }
+})
+
+const written = results.filter((r) => r.status === 'written').length
+const failed = results.length - written
+log(`chapters written: ${written}/${A.chapters.length} (failed: ${failed})`)
+return { total: A.chapters.length, written, failed, results }

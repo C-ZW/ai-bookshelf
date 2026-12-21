@@ -89,11 +89,17 @@ relative to the config file. `output` is relative to that config. Keep IDs
 globally unique because they namespace browser-local reading preferences.
 
 Build the shelf before readers. `--registry FILE` selects another registry;
-`--output FILE` produces a preview. With `inline_images: true`, Markdown image
-paths become embedded data URLs; remote images fail an offline build. The
-reader embeds its Markdown parser and requires no server or CDN. Unicode math
-is supported; `math: true` fails explicitly because KaTeX assets are not
-bundled. Do not declare KaTeX support until the renderer and fonts are vendored.
+`--output FILE` produces a preview. `inline_images` defaults to `true`: local
+Markdown image paths inside the book directory become embedded data URLs (no-op
+when a book has no images), while remote URLs, reference-style images, and raw
+HTML `<img>` tags fail an offline build; set `"inline_images": false` only when
+a book explicitly forbids images. The reader embeds its Markdown parser and
+vendored KaTeX (`vendor/katex/`) and requires no server or CDN. `math` defaults
+to `true` (delimiters `\(...\)` and `$$...$$`, never single `$`); set
+`"math": false` to opt out for pure-Unicode books. Pass `--strict-math` to
+`lint_book.py` / `gate_book.py` to batch-verify every LaTeX expression with
+KaTeX `throwOnError: true` via Node. For quantitative/statistical charts, use
+the shared editorial style module `tools/md-reader/plot_style.py`.
 
 Generated readers and shelves are never edited by hand. Edit the source
 Markdown/config/templates and rebuild. Existing books are not reverified just

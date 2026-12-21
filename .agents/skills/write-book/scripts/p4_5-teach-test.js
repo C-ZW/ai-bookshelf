@@ -9,24 +9,23 @@ export const meta = {
 }
 // Normative spec: references/phases.md §P4.5; roles: templates/teach-test.md.
 // args contract (paths absolute):
-//   skillDir      string — write-book skill directory
-//   bookSrc       string — book source directory
-//   templatePath  string — references/templates/teach-test.md
-//   chapters      array  — [{ id, file, goal }] ; `file` relative to bookSrc,
-//                          `goal` = the chapter's outline goal line
-//   solverModel   string? — default 'haiku' (weak BY DESIGN: a strong solver
-//                           masks teaching gaps with its own knowledge)
-// returns: { total, passed, results: [{ id, passed, gaps, reason,
-//            stuck_points, problem }] }
-// The MAIN LOOP records outcomes in state.json and routes failures to the
-// rewrite queue per §P4.5; this script only measures.
+//   skillDir      string  — write-book skill directory
+//   bookSrc       string  — book source directory
+//   templatePath  string  — references/templates/teach-test.md
+//   chapters      array   — [{ id, file, goal }] ; `file` relative to bookSrc
+//   solverModel   string? — default 'haiku' (weak BY DESIGN)
+// returns: { total, passed, failed, errored, solver_model, results: [{ id, status, passed, gaps, reason, stuck_points, problem }] }
+// `status` distinguishes tool/agent failures ('error') from teaching failures ('failed') and passes ('passed').
 
 const A = typeof args === 'string' ? JSON.parse(args) : args
 if (!A || !A.skillDir || !A.bookSrc || !A.templatePath ||
     !Array.isArray(A.chapters) || A.chapters.length === 0) {
   throw new Error('args must include skillDir, bookSrc, templatePath, and a non-empty chapters array')
 }
-const SOLVER_MODEL = A.solverModel || 'haiku'
+const SOLVER_MODEL = A.solverModel === undefined ? 'haiku' : String(A.solverModel).trim()
+if (!SOLVER_MODEL) {
+  throw new Error('solverModel must be a non-empty model identifier')
+}
 
 const GEN_SCHEMA = {
   type: 'object',
@@ -92,26 +91,41 @@ function judgePrompt(ch, gen, sol) {
   ].join('\n')
 }
 
-const results = await pipeline(
+const rawResults = await pipeline(
   A.chapters,
   (ch) => agent(genPrompt(ch), {
     label: `gen:${ch.id}`, phase: 'Generate', schema: GEN_SCHEMA,
   }),
   async (gen, ch) => {
-    if (!gen) return { id: ch.id, passed: false, gaps: [], reason: 'generator errored', stuck_points: [], problem: null }
+    if (!gen) return { id: ch.id, status: 'error', passed: false, gaps: [], reason: 'generator errored', stuck_points: [], problem: null }
     const sol = await agent(solvePrompt(ch, gen), {
       label: `solve:${ch.id}`, phase: 'Solve', schema: SOLVE_SCHEMA, model: SOLVER_MODEL,
     })
-    if (!sol) return { id: ch.id, passed: false, gaps: [], reason: 'solver errored', stuck_points: [], problem: gen.problem }
+    if (!sol) return { id: ch.id, status: 'error', passed: false, gaps: [], reason: 'solver errored', stuck_points: [], problem: gen.problem }
     const verdict = await agent(judgePrompt(ch, gen, sol), {
       label: `judge:${ch.id}`, phase: 'Judge', schema: JUDGE_SCHEMA,
     })
-    if (!verdict) return { id: ch.id, passed: false, gaps: [], reason: 'judge errored', stuck_points: sol.stuck_points, problem: gen.problem }
-    return { id: ch.id, passed: verdict.passed, gaps: verdict.gaps, reason: verdict.reason, stuck_points: sol.stuck_points, problem: gen.problem }
+    if (!verdict) return { id: ch.id, status: 'error', passed: false, gaps: [], reason: 'judge errored', stuck_points: sol.stuck_points, problem: gen.problem }
+    return {
+      id: ch.id,
+      status: verdict.passed ? 'passed' : 'failed',
+      passed: verdict.passed,
+      gaps: verdict.gaps,
+      reason: verdict.reason,
+      stuck_points: sol.stuck_points,
+      problem: gen.problem,
+    }
   },
 )
 
-const clean = results.filter(Boolean)
-const passed = clean.filter((r) => r.passed).length
-log(`teach-test: ${passed}/${A.chapters.length} chapters passed`)
-return { total: A.chapters.length, passed, results: clean }
+const results = A.chapters.map((ch, i) => {
+  const r = rawResults && rawResults[i]
+  if (r && ['passed', 'failed', 'error'].includes(r.status)) return r
+  return { id: ch.id, status: 'error', passed: false, gaps: [], reason: 'workflow returned empty result', stuck_points: [], problem: null }
+})
+
+const passed = results.filter((r) => r.status === 'passed').length
+const failed = results.filter((r) => r.status === 'failed').length
+const errored = results.filter((r) => r.status === 'error').length
+log(`teach-test (${SOLVER_MODEL}): passed=${passed}, failed=${failed}, errored=${errored} / ${A.chapters.length}`)
+return { total: A.chapters.length, passed, failed, errored, solver_model: SOLVER_MODEL, results }

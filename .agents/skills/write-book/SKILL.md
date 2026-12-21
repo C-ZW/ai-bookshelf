@@ -18,11 +18,16 @@ it does not improvise.
 user. Never improvise past a gate; never soften a gate a tool enforces.**
 
 **Workflow opt-in:** these instructions direct you to call the Workflow tool
-in P2 and P4. That satisfies the Workflow tool's explicit-opt-in requirement
-("the user invoked a skill … whose instructions tell you to call Workflow").
-If the Workflow tool is unavailable, run the same prompt templates via
-parallel Agent calls with the same schemas and retry limits; if subagents are
-unavailable too, halt.
+in P2, P4, and P4.5. That satisfies the Workflow tool's explicit-opt-in
+requirement ("the user invoked a skill … whose instructions tell you to call
+Workflow"). Select the runtime script matching the host:
+- **Claude Code Workflow (JS):** `scripts/p2-write-chapters.js`,
+  `scripts/p4-adjudicate.js`, `scripts/p4_5-teach-test.js`
+- **Antigravity `run_workflow` (Python):** `scripts/p2_write_chapters.py`,
+  `scripts/p4_adjudicate.py`, `scripts/p4_5_teach_test.py`
+- **Other subagent-capable hosts:** run the same prompt templates via parallel
+  subagent calls with the same schemas and retry limits; if subagents are
+  unavailable too, halt.
 
 ## Cross-agent entry point
 
@@ -97,7 +102,10 @@ the résumé as a substitute.
    assume-known vs teach-from-zero, goals, reader register
    (specialist/general). If the directory is absent, ask instead.
 4. Subject + target capability; scope (chapter estimate); lab budget if
-   hands-on labs apply.
+   hands-on labs apply. **Editorial figures are enabled by default** via
+   `tools/md-reader/plot_style.py` (for quantitative, statistical, curve, and
+   axis-based plots where the subject benefits; no per-chapter quota, no
+   hand-coded box-and-arrow SVG/Mermaid; see `references/figures-math.md`).
 5. PII/publishing stance if the book may be shared (default conservative).
 6. Quote expected scale: ~1 writer agent per chapter, 3×chapters Tier-2 panel
    calls, adjudication agents ≈ findings, +3 agents/chapter teach-test
@@ -116,12 +124,12 @@ the résumé as a substitute.
 | Phase | Spec | Program | Gate (hard) |
 |---|---|---|---|
 | P0.5 pre-flight | phases.md §P0.5 | Bash smoke tests | every tool runnable, else HALT |
-| P1 meta files | phases.md §P1 + forms/ | — | user approves outline; recorded in state.json |
-| P2 chapters | phases.md §P2 | scripts/p2-write-chapters.js | every planned chapter `written` |
-| P2.5 reconcile | phases.md §P2.5 | Bash asserts | exactly 1 non-empty file per planned id |
-| P3 Tier-1 | phases.md §P3 | gate_book.py + check_diagrams.py | exit 0 AND linted-chapter count == outline count AND base numbers reconcile |
-| P4 Tier-2 | phases.md §P4 + adjudication.md | verify_book.py --json; scripts/p4-adjudicate.js | PASS, every WARN resolved, bridging review clear (instructional only) |
-| P4.5 teach-test | phases.md §P4.5 | scripts/p4_5-teach-test.js | every chapter passes, or user-waived (instructional only) |
+| P1 meta files | phases.md §P1 + forms/ | templates/outline-reviewer.md | independent outline review resolved + user approves outline; both recorded in state.json |
+| P2 chapters | phases.md §P2 | scripts/p2-write-chapters.js / p2_write_chapters.py | every planned chapter `written` |
+| P2.5 reconcile | phases.md §P2.5 | Bash asserts + build_figures.py | exactly 1 non-empty file per planned id; planned figures built |
+| P3 Tier-1 | phases.md §P3 | gate_book.py (--strict-math) + check_diagrams.py | exit 0 AND linted-chapter count == outline count AND base numbers reconcile |
+| P4 Tier-2 | phases.md §P4 + adjudication.md | verify_book.py --json; scripts/p4-adjudicate.{js,py} | PASS, every WARN resolved, bridging review clear (instructional only) |
+| P4.5 teach-test | phases.md §P4.5 | scripts/p4_5-teach-test.{js,py} | every chapter passes, or user-waived (instructional only) |
 | P5 package | phases.md §P5 | Bash sequence | maintenance.md + byte-identity + smoke + render + retrospective |
 
 All file paths above are relative to this skill's directory

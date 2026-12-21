@@ -20,10 +20,20 @@ source dir; `<tools>` = the configured `tools_path`.
   `verify_prompt.md` is domain-agnostic but zh-TW; a non-zh book needs a
   language-matched prompt file — if absent, halt and ask).
 - Web access works (P1 landscape research + P2 per-chapter checks need it).
-- Panel CLI smoke test: one trivial round-trip per model family
-  (`codex`, `agy`) so P4 doesn't fail hours later on an absent/unauth CLI.
-- `scripts/p2-write-chapters.js` and `scripts/p4-adjudicate.js` exist; the
-  Workflow tool is available (else note the Agent-tool fallback from SKILL.md).
+- Panel CLI smoke test: run `python3 <tools>/verify_book.py --smoke --timeout 45 --json`
+  and verify that at least 2 **non-writer** families complete cleanly for the
+  actual `writer_family` (so P4 doesn't fail hours later on an absent/unauth
+  CLI). If two families share a CLI binary (e.g. `agy`), note the shared
+  channel risk and prepare a book-local `--panel-config` if needed.
+- Figures smoke test (when editorial figures are planned — enabled by default):
+  run `python3 <tools>/plot_style.py --smoke /tmp/wb-plot-smoke.png` to confirm
+  Matplotlib, CJK fonts, and strict glyph rendering work.
+- Workflow scripts matching the active host runtime exist:
+  `scripts/p2-write-chapters.js` + `scripts/p4-adjudicate.js` (plus
+  `scripts/p4_5-teach-test.js` for `instructional`) on Claude Code, OR
+  `scripts/p2_write_chapters.py` + `scripts/p4_adjudicate.py` (plus
+  `scripts/p4_5_teach_test.py` for `instructional`) on Antigravity
+  `run_workflow` (else note the Agent-tool fallback from SKILL.md).
 - `<book-src>/` is writable.
 - Initialize `_meta/state.json` (atomic write):
   `{"form": …, "lang": …, "reader_register": …, "chapters": {}, "gates": {}}`.
@@ -45,9 +55,11 @@ Create `<book-src>/_meta/`:
   - **Notation discipline (math/technical books):** one canonical notation
     table (symbol, meaning, first-defining chapter) and the banned aliases
     (e.g. the corpus rule "E[N]/E[T], never L/W"). Enforce mechanically:
-    put each banned alias into the book's `lint.config.json` under
-    `vocab_error` with its canonical replacement — the linter then blocks
-    drift for free.
+    put multi-character banned terms into the book's `lint.config.json` under
+    `vocab_error` (an object mapping `"banned": "replacement"`, since
+    `vocab_error` uses plain substring matching); for short/single-letter
+    symbols (like `L` or `W`), use word-boundary regexes under
+    `vocab_regex_warn` so they never false-match ordinary English words.
   - **Prose contract:** for zh-TW books, the style guide includes the rules of
     `<skill>/references/zh-prose.md` (translationese bans, rhythm rules, and
     the profile-material rule: personal history is calibration only, never
@@ -66,7 +78,10 @@ Create `<book-src>/_meta/`:
   - any extra book-specific vocabulary rules.
 - **`outline.md`** — full TOC + per-chapter spec (goal, must-cover,
   must-NOT-cover with owning-chapter pointer, worked-example idea, lab idea
-  where labs apply), plus:
+  where labs apply; when choosing examples, prefer verifiable real
+  historical/industry cases as narrative anchors when available, and clean
+  constructed numerical examples — clearly marked as hypothetical — when
+  isolating a single mechanism), plus:
   - **Spine (ALL forms)** — name the book's single running thread: one
     example, object, or organizing idea the whole book keeps returning to
     (a worked system with fixed numbers, one recurring sentence analyzed
@@ -81,6 +96,15 @@ Create `<book-src>/_meta/`:
     `_meta/running-examples.md` as a verbatim copy (the Tier-2 verifier reads
     its baseline there) and NEVER hand-edit the copy. P3 and P5 assert the two
     are byte-identical.
+  - **Figure plan (when editorial figures apply; enabled by default)** — list
+    planned quantitative/statistical/curve figures (`chapter`, `filename`
+    under `book-src/figures/`, `purpose`, `data/formula source`, `caption`).
+    No per-chapter quota; skip figures for chapters with no natural plot.
+    Plan a figure only when it clarifies spatial relationships, quantitative
+    behavior, or mechanics better than prose or a table — avoid padding
+    chapters with filler charts (e.g., turning a few simple numbers into a
+    bar chart). Conceptual box-and-arrow diagrams never use hand-coded SVG or
+    Mermaid.
   - **Bridge Registry + fade-out schedule** (instructional only) — per the
     form contract: ≤1 bridge per chapter, "none" valid, any source ≤3 uses
     book-wide; fade-out caps are upper bounds (zero always allowed).
@@ -88,22 +112,38 @@ Create `<book-src>/_meta/`:
   time-sensitive facts (versions, prices, hardware, project status). A
   research agent with web access verifies each with source URLs, marks
   unconfirmed items ⚠️. Evergreen subjects skip this file.
+- **Independent outline review (mandatory before freezing `running-examples.md`
+  and before user approval):**
+  Dispatch a read-only reviewer agent using
+  `<skill>/references/templates/outline-reviewer.md` (prefer a distinct model
+  from the outline drafter, e.g., `gemini-helium-medium` when drafting with
+  `gemini-4-neon-low`). The reviewer audits the base-numbers table and chapter
+  specs for pop-science myths, unit/denominator conflations, timeline errors,
+  Part overlaps, language hygiene, and internal-code leak hazards (`B1–Bn`).
+  Verify every finding against primary facts (never apply blindly), patch
+  `outline.md`, and ONLY THEN generate `_meta/running-examples.md` as a
+  verbatim copy of the revised `outline.md`. Record in `state.json`:
+  `"outline_reviewed": {"date": …, "reviewer": …, "verdict": …, "findings_resolved": …}`.
 
-**GATE: present the outline (TOC + spine + base-numbers table + Bridge
-Registry + fade-out where applicable) to the user and STOP for approval
-before P2.**
+**GATE: complete the independent outline review, present the revised outline
+(TOC + spine + base-numbers table + Bridge Registry + fade-out where
+applicable, plus a brief summary of resolved review findings) to the user, and
+STOP for approval before P2.**
 Highest-leverage QA point; never skip. On approval, record in state.json:
 `"outline_approved": {"date": …, "chapters": [ids…]}`. P2 refuses to start if
-that field is absent.
+either `outline_reviewed` or `outline_approved` is absent.
 
 ## §P2 — Chapter fan-out (Workflow)
 
-Run `scripts/p2-write-chapters.js` via the Workflow tool. Args contract (see
-the script header): `skillDir`, `bookSrc`, `lang`, `form`, `templatePath`
+Run `scripts/p2-write-chapters.js` (Claude Code) or `scripts/p2_write_chapters.py`
+(Antigravity `run_workflow`). Args contract (see the script header): `skillDir`,
+`bookSrc`, `lang`, `form`, `templatePath`
 (= `<skill>/references/templates/chapter-writer.md`), `chapters` — one entry
 per planned chapter `{id, file, brief}` where `brief` is a 1–3-line pointer to
 the chapter's outline entry (plus its assigned bridge source or "none" and
-fade-out tier for instructional).
+fade-out tier for instructional). Writers only insert planned
+`![caption](figures/<name>.png)` references — they never generate image files
+directly (preserving the 1-file-per-writer invariant).
 
 - The script retries each chapter ≤3 attempts (re-dispatch on null/failed; no
   timer backoff — the harness retries transient API errors internally).
@@ -131,6 +171,17 @@ One sequential pass once all chapters exist:
    `_meta/terms.md`.
 3. **Cross-reference:** rewrite missed/duplicated cross-references so each
    concept is defined once and later chapters point back.
+4. **Build planned figures (when figures are planned):** write/run
+   `books/<slug>/build_figures.py` (importing `<tools>/plot_style.py`) to
+   generate every planned image into `<book-src>/figures/`, then visually
+   verify generated figures for clipped labels or overlaps.
+5. **Editorial continuity pass (scoped):** one sequential editor pass across
+   adjacent chapters inspecting only openings, endings, repeated anecdotes,
+   and recurring metaphors to trim unintentional cross-chapter repetition and
+   smooth handoffs. Preserve deliberate Spine callbacks and intentional
+   instructional recaps; never rewrite whole chapters freely or add a
+   separate gate. On P2.5 re-runs after a P3/P4 fix, re-check only the
+   touched chapters and their immediate neighbors.
 
 Set chapter statuses to `reconciled`. **Re-run this section whenever a P3/P4
 fix re-drafts a chapter**, before P5 — appendices and cross-references
@@ -141,9 +192,12 @@ compiled from pre-fix text are stale otherwise.
 Commands (from `<tools>`):
 
 ```
-python3 gate_book.py <book-src> --lang <code> --config <book-src>/_meta/lint.config.json
+python3 gate_book.py <book-src> --lang <code> --config <book-src>/_meta/lint.config.json --strict-math
 python3 check_diagrams.py <book-src>
 ```
+
+*(Omit `--strict-math` only when the book explicitly opts out of KaTeX with
+`"math": false`.)*
 
 Plus three main-loop asserts:
 
@@ -183,13 +237,19 @@ python3 verify_book.py <book-src> --json --timeout 240 \
 - **Degradation:** ≥2 families must run conclusively; with only 2 providers
   reachable proceed on those 2 and record the reduced panel; with <2, Tier-2
   cannot run — halt with an explicit "unverified" status.
-- **INCONCLUSIVE** (panelist errored/timed out): retry the failed panelists
-  once (`--no-cache --chapters <those>`); if still <2 conclusive, HALT with a
-  per-chapter quarantine report. Never hang; never auto-pass. Non-interactive
-  runs: "escalate" = exit with the report.
-- **Adjudication:** collect every ❌ `incorrect` and ⚠️ `imprecise` finding
-  and run `scripts/p4-adjudicate.js` per `references/adjudication.md`. Append
-  its records to `_meta/verify-log.md`. Apply at most 2 adjudication rounds;
+- **INCONCLUSIVE** (panelist errored/timed out): retry the failed chapters
+  once **without `--no-cache`** (`--chapters <those>` — `verify_book.py`
+  caches only successful responses, so omitting `--no-cache` avoids re-running
+  healthy providers and burning quota); if still <2 conclusive, HALT with a
+  per-chapter quarantine report (or switch to a smoke-tested book-local
+  `--panel-config` and pass the same `panelConfig` to adjudication). Never
+  hang; never auto-pass. Non-interactive runs: "escalate" = exit with the
+  report.
+- **Adjudication:** group every ❌ `incorrect` and ⚠️ `imprecise` finding per
+  claim and run `scripts/p4-adjudicate.js` (Claude Code) or
+  `scripts/p4_adjudicate.py` (Antigravity `run_workflow`) per
+  `references/adjudication.md` (forwarding `panelConfig` if used). Append its
+  records to `_meta/verify-log.md`. Apply at most 2 adjudication rounds;
   re-verify fixed chapters with `--no-cache --chapters <fixed>`; then halt
   with the quarantine report if findings remain.
 - **Bridging review** (instructional form ONLY): one reviewer agent per
@@ -223,13 +283,16 @@ discipline. Before §P4.5 (instructional) or §P5 (other forms).**
 
 Measures whether each chapter TEACHES, not just whether it is correct: a
 weak solver that has read only the chapter must solve a near-transfer
-problem. Run `scripts/p4_5-teach-test.js` via Workflow; roles are specified
-in `templates/teach-test.md`. Args: `skillDir`, `bookSrc`, `templatePath`,
+problem. Run `scripts/p4_5-teach-test.js` (Claude Code; default weak solver
+`haiku`) or `scripts/p4_5_teach_test.py` (Antigravity `run_workflow`; default
+weak solver `flash_lite`) via Workflow; roles are specified in
+`templates/teach-test.md`. Args: `skillDir`, `bookSrc`, `templatePath`,
 `chapters` = `[{id, file, goal}]` with `goal` taken from each chapter's
-outline entry; `solverModel` defaults to `haiku` — keep it weak BY DESIGN
-(a strong solver masks teaching gaps with its own pretrained knowledge; the
-generator role also anchors problems to the book's own numbers for the same
-reason).
+outline entry; keep `solverModel` weak BY DESIGN (a strong solver masks
+teaching gaps with its own pretrained knowledge; the generator role also
+anchors problems to the book's own numbers for the same reason). Tool/agent
+execution errors are reported as `status: "error"` and must NOT be confused
+with teaching failures (`status: "failed"`).
 
 - Per chapter: generator (session model) → solver (weak model, chapter-only)
   → judge (session model). The verdict judges the CHAPTER, never the solver.
@@ -261,9 +324,13 @@ phase for now; extending it needs a form-appropriate notion of "transfer".)
   `<skill>/references/pitfalls.md`.
 - **Reader config:** author the `config.json` the builder consumes — unique
   `id` across the registry, `ui_lang`, ordered chapter manifest, title;
-  `"inline_images": true` when the book has generated figures; `"math": true`
-  ONLY for a KaTeX-register book (see `references/figures-math.md` — adds
-  ~0.6 MB, opt-in).
+  `inline_images` defaults to `true` (no-op when a book has no images;
+  auto-embeds local figures inside the book directory; set `"inline_images": false`
+  only to explicitly reject images); `math` defaults to `true` (vendored
+  KaTeX, see `references/figures-math.md`; set `"math": false` only for a
+  pure-Unicode book). If `books/<slug>/build_figures.py` exists, re-run it
+  before building the reader and confirm every prose image embeds as
+  `data:image/`.
 - **Order:** register in the book registry → build shelf → build reader
   (`build_reader.py <config.json>`) → open both.
 - **Smoke:** load the built reader headless; no console 404s/errors.

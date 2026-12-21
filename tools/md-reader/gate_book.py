@@ -15,6 +15,7 @@ def main():
     parser.add_argument("book_src", type=Path)
     parser.add_argument("--lang", default="zh-TW")
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--strict-math", action="store_true", help="Batch-render all KaTeX formulas via Node (throwOnError=true)")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--writer-family", choices=["openai", "google", "anthropic"])
@@ -22,7 +23,7 @@ def main():
     parser.add_argument("--panel-config", type=Path)
     args = parser.parse_args()
     try:
-        lint_report = lint(args.book_src, book_config(args.book_src, args.lang, args.config))
+        lint_report = lint(args.book_src, book_config(args.book_src, args.lang, args.config), strict_math=args.strict_math)
         diagrams = check(args.book_src)
         report = dict(passed=lint_report["passed"] and diagrams["passed"], lint=lint_report, diagrams=diagrams)
         if args.verify and report["passed"]:

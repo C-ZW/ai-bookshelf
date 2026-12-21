@@ -38,10 +38,15 @@ in your dispatch prompt:
    - Honour the form contract (skeleton + bridging assignment for
      instructional; one-theme/zero-filler for narrative; the style guide's
      entry slots for reference).
+   - Examples: prefer verifiable real historical/industry cases to establish
+     problem motivation when available; use clean constructed numerical
+     examples (explicitly labeled as hypothetical) when isolating a single
+     mechanism.
    - Figures and math: follow `<skill_dir>/references/figures-math.md` —
      real captions in alt text, no `]` in captions, complex diagrams via a
      generation script; use the math register the style guide declares
-     (Unicode by default; `\( \)` / `$$ $$` only in a KaTeX book).
+     (KaTeX `\( \)` / `$$ $$` by default; Unicode only if the style guide
+     explicitly opts out).
 4. **Atomic write:** write the complete chapter to `<output_file>.tmp`, then
    `mv <output_file>.tmp <output_file>`. Never write the final path directly.
 5. Write exactly ONE file. Do not touch `_meta/state.json`, other chapters,

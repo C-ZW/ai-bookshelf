@@ -11,8 +11,9 @@ with a fixed skeleton the linter enforces.
   `_meta/lint.config.json` (`skeleton_slots` override) so P3 enforces exactly
   what the book uses.
 - **Depth:** ≥1 worked example with real numbers per chapter (a fenced block
-  with actual values worked end-to-end — not a name-dropped formula). Decision
-  frameworks over tool lists; no tool named without its mechanism.
+  or `$$...$$` display-math block with actual values worked end-to-end — not a
+  name-dropped formula). Decision frameworks over tool lists; no tool named
+  without its mechanism.
 - **Exercises:** every exercise section is followed by a worked-solution
   subsection, carries a difficulty marker and a time estimate (linted at
   ERROR via this form's lint fragment).

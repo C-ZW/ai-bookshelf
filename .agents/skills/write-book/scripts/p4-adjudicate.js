@@ -1,39 +1,41 @@
 export const meta = {
   name: 'write-book-p4-adjudicate',
-  description: 'write-book P4: per-finding arbiter recompute, cross-family tiebreak, fix or quarantine',
+  description: 'write-book P4: per-finding arbiter recompute, cross-family tiebreak, per-file serialized fixes or quarantine',
   phases: [
     { title: 'Arbitrate', detail: 'closed-book recompute of each verifier finding' },
-    { title: 'Resolve', detail: 'fix / cross-family tiebreak / quarantine' },
+    { title: 'Resolve', detail: 'cross-family tiebreak and per-file serialized fixes / quarantine' },
   ],
 }
 // Normative rules: references/adjudication.md. Summary implemented here:
-//   arbiter agrees the book is wrong           -> fix
-//   arbiter disagrees, flagged by >=2 families -> quarantine (no vote)
-//   arbiter disagrees, flagged by 1 family     -> tiebreak via a panel CLI whose
-//     family is neither the flagging family nor the writer family;
-//     book_wrong -> fix ; book_correct -> dismissed ; else -> quarantine
-// A `dismissed` outcome always carries the tiebreak record.
+//   arbiter agrees the book is wrong                -> queue fix
+//   arbiter disagrees, missing/invalid families     -> quarantine
+//   arbiter disagrees, flagged by >=2 families      -> quarantine (no vote)
+//   arbiter disagrees, flagged by 1 family          -> tiebreak via a panel CLI
+//     whose family is neither the flagging family nor the writer family;
+//     book_wrong + confirmed_value -> queue fix ;
+//     book_wrong without confirmed_value -> quarantine ;
+//     book_correct -> dismissed ; else -> quarantine
+// Confirmed fixes targeting the SAME chapter file run sequentially so two fix
+// agents never race on one file. Every input finding produces exactly 1 record.
 //
 // args contract (paths absolute):
-//   skillDir         string — write-book skill directory
-//   bookSrc          string — book source directory
-//   arbiterTemplate  string — references/templates/arbiter.md
-//   writerFamily     string — e.g. "anthropic"
-//   findings         array  — [{ file, claim, book_value, verifier_value,
-//                                verifier_explanation, families }]
-//                              `file` relative to bookSrc; `families` = model
-//                              families that flagged this claim
-// returns: { records: [{ file, claim, outcome, arbiter, tiebreak, fix_summary }] }
-// The MAIN LOOP writes _meta/verify-log.md from `records` and re-runs
-// verify_book on fixed chapters; this script never writes logs or state.
+//   skillDir         string  — write-book skill directory
+//   bookSrc          string  — book source directory
+//   arbiterTemplate  string  — references/templates/arbiter.md
+//   writerFamily     string  — "openai" | "google" | "anthropic"
+//   panelConfig      string? — optional book-local panel.json override
+//   findings         array   — [{ file, claim, book_value, verifier_value,
+//                                 verifier_explanation, families }]
+// returns: { records: [{ file, claim, outcome, arbiter, tiebreak, fix_summary, reason }] }
 
-// Defensive: some harness paths deliver args as a JSON-encoded string.
+const SUPPORTED_FAMILIES = ['openai', 'google', 'anthropic']
+
 const A = typeof args === 'string' ? JSON.parse(args) : args
 if (!A || !A.skillDir || !A.bookSrc || !A.arbiterTemplate || !A.writerFamily ||
     !Array.isArray(A.findings) || A.findings.length === 0) {
   throw new Error('args must include skillDir, bookSrc, arbiterTemplate, writerFamily, and a non-empty findings array')
 }
-if (!['openai', 'google', 'anthropic'].includes(A.writerFamily)) {
+if (!SUPPORTED_FAMILIES.includes(A.writerFamily)) {
   throw new Error('writerFamily must name an actual supported provider family')
 }
 
@@ -51,12 +53,13 @@ const ARBITER_SCHEMA = {
 
 const TIEBREAK_SCHEMA = {
   type: 'object',
-  required: ['ran', 'family', 'verdict', 'detail'],
+  required: ['ran', 'family', 'verdict', 'confirmed_value', 'detail'],
   additionalProperties: false,
   properties: {
     ran: { type: 'boolean' },
     family: { type: 'string' },
     verdict: { enum: ['book_correct', 'book_wrong', 'inconclusive'] },
+    confirmed_value: { type: 'string' },
     detail: { type: 'string' },
   },
 }
@@ -71,16 +74,17 @@ const FIX_SCHEMA = {
   },
 }
 
-// Choose a family distinct from BOTH the writer and the flagging family.
-// Commands are read from the local panel config instead of pinning stale models.
 function tiebreakCli(flaggingFamily) {
-  const family = ['openai', 'google', 'anthropic'].find(
+  const family = SUPPORTED_FAMILIES.find(
     (candidate) => candidate !== flaggingFamily && candidate !== A.writerFamily,
   )
   if (!family) throw new Error('No independent tiebreak family')
+  const configNote = A.panelConfig
+    ? `Read panel config at ${A.panelConfig}.`
+    : 'Read the project write-book.config.json tools_path, then its panel.json.'
   return {
     family,
-    how: `Read the project write-book.config.json tools_path, then its panel.json. Use the command whose family is ${family}; do not silently substitute another provider. Pass the prompt as an argument or stdin without shell interpolation, and bound the subprocess to 240 seconds.`,
+    how: `${configNote} Use the command whose family is ${family}; do not silently substitute another provider. Pass the prompt as an argument or stdin without shell interpolation, and bound the subprocess to 240 seconds.`,
   }
 }
 
@@ -110,27 +114,26 @@ function tiebreakPrompt(f, cli) {
     '',
     `CLI to use: ${cli.how}`,
     '(Compose the prompt text yourself from the material below; mind shell',
-    'quoting — writing the prompt to a temp file and using command',
-    'substitution is fine. If the CLI errors, times out (give it ~240s), or',
-    'returns no parseable verdict, report verdict "inconclusive" — a CLI',
-    'failure is a tool limitation, never evidence about the claim.)',
+    'quoting — writing the prompt to a temp file and passing it cleanly is',
+    'fine. If the CLI errors, times out (give it ~240s), or returns no',
+    'parseable JSON verdict, report verdict "inconclusive" — a CLI failure is',
+    'a tool limitation, never evidence about the claim.)',
     '',
     'The prompt you send it must: quote the claim, the book\'s stated value,',
     'and the challenger value; ask it to recompute closed-book from the',
-    'quoted material only; and require a final line',
-    '`VERDICT: book_correct` or `VERDICT: book_wrong`.',
+    'quoted material only; and require a final JSON object with keys:',
+    '{"verdict": "book_correct"|"book_wrong"|"inconclusive", "confirmed_value": "<replacement value if book_wrong else empty string>", "reasoning": "<decisive reasoning>"}.',
     '',
     `claim: ${f.claim}`,
     `book value: ${f.book_value || '(as stated in the claim)'}`,
     `challenger (verifier) value: ${f.verifier_value}`,
     '',
-    'Return the structured result: ran (did the CLI produce a verdict),',
-    `family ("${cli.family}"), verdict, detail (the CLI's decisive reasoning,`,
-    'or the failure reason).',
+    'Return the structured result: ran (did the CLI produce a parseable JSON verdict),',
+    `family ("${cli.family}"), verdict, confirmed_value (non-empty string only when verdict is book_wrong and the CLI confirmed the replacement value), detail (the CLI's decisive reasoning or failure reason).`,
   ].join('\n')
 }
 
-function fixPrompt(f, arbiter) {
+function fixPrompt(f, replacementValue, reasoning) {
   return [
     'You are a fix agent in the write-book pipeline. An adjudicated verifier',
     'finding was CONFIRMED; apply the correction.',
@@ -138,8 +141,8 @@ function fixPrompt(f, arbiter) {
     '',
     `chapter: ${A.bookSrc}/${f.file}`,
     `claim (wrong in the book): ${f.claim}`,
-    `confirmed correct value: ${arbiter.correct_value}`,
-    `arbiter reasoning: ${arbiter.reasoning}`,
+    `confirmed correct value: ${replacementValue}`,
+    `adjudication reasoning: ${reasoning}`,
     '',
     'Rules:',
     '- Fix the chapter text (value AND any surrounding derivation steps that',
@@ -153,7 +156,8 @@ function fixPrompt(f, arbiter) {
   ].join('\n')
 }
 
-const records = await pipeline(
+// Stage 1: Arbitrate + tiebreak in parallel (read-only; no chapter writes yet).
+const decisions = await pipeline(
   A.findings,
   (f) => agent(arbiterPrompt(f), {
     label: `arbiter:${f.file}`,
@@ -163,41 +167,85 @@ const records = await pipeline(
   async (arbiter, f) => {
     const base = { file: f.file, claim: f.claim, arbiter, tiebreak: null, fix_summary: null }
     if (!arbiter) {
-      return { ...base, outcome: 'quarantined', reason: 'arbiter errored' }
+      return { record: { ...base, outcome: 'quarantined', reason: 'arbiter errored' }, pendingFix: null }
     }
     if (arbiter.agrees_with_verifier) {
-      const fix = await agent(fixPrompt(f, arbiter), {
-        label: `fix:${f.file}`, phase: 'Resolve', schema: FIX_SCHEMA,
-      })
-      if (fix && fix.edited) return { ...base, outcome: 'fixed', fix_summary: fix.summary }
-      return { ...base, outcome: 'quarantined', reason: (fix && fix.summary) || 'fix agent errored' }
+      return {
+        record: base,
+        pendingFix: { finding: f, replacementValue: arbiter.correct_value, reasoning: arbiter.reasoning },
+      }
     }
     // Arbiter thinks the book is right.
-    const families = Array.isArray(f.families) ? [...new Set(f.families)] : []
-    if (families.length >= 2) {
-      return { ...base, outcome: 'quarantined', reason: 'arbiter disagrees with >=2 independent families — no mechanical vote' }
+    if (!Array.isArray(f.families) || f.families.length === 0) {
+      return { record: { ...base, outcome: 'quarantined', reason: 'missing flagging families — cannot tiebreak' }, pendingFix: null }
     }
-    const cli = tiebreakCli(families[0] || A.writerFamily)
+    const rawFamilies = [...new Set(f.families)]
+    if (rawFamilies.some((fam) => !SUPPORTED_FAMILIES.includes(fam))) {
+      return { record: { ...base, outcome: 'quarantined', reason: `invalid flagging family in ${JSON.stringify(rawFamilies)}` }, pendingFix: null }
+    }
+    if (rawFamilies.length >= 2) {
+      return { record: { ...base, outcome: 'quarantined', reason: 'arbiter disagrees with >=2 independent families — no mechanical vote' }, pendingFix: null }
+    }
+    const cli = tiebreakCli(rawFamilies[0])
     const tb = await agent(tiebreakPrompt(f, cli), {
       label: `tiebreak:${f.file}`, phase: 'Resolve', schema: TIEBREAK_SCHEMA,
     })
     if (!tb || !tb.ran || tb.family !== cli.family || !['book_correct', 'book_wrong'].includes(tb.verdict)) {
-      return { ...base, tiebreak: tb, outcome: 'quarantined', reason: 'tiebreak inconclusive or CLI failure' }
+      return { record: { ...base, tiebreak: tb || null, outcome: 'quarantined', reason: 'tiebreak inconclusive or CLI failure' }, pendingFix: null }
     }
     if (tb.verdict === 'book_wrong') {
-      // Two independent voices (verifier + tiebreaker) against the arbiter.
-      const fix = await agent(fixPrompt(f, { correct_value: f.verifier_value, reasoning: tb.detail }), {
-        label: `fix:${f.file}`, phase: 'Resolve', schema: FIX_SCHEMA,
-      })
-      if (fix && fix.edited) return { ...base, tiebreak: tb, outcome: 'fixed', fix_summary: fix.summary }
-      return { ...base, tiebreak: tb, outcome: 'quarantined', reason: (fix && fix.summary) || 'fix agent errored' }
+      const confirmed = typeof tb.confirmed_value === 'string' ? tb.confirmed_value.trim() : ''
+      if (!confirmed) {
+        return { record: { ...base, tiebreak: tb, outcome: 'quarantined', reason: 'tiebreak marked book_wrong without confirming replacement value' }, pendingFix: null }
+      }
+      return {
+        record: { ...base, tiebreak: tb },
+        pendingFix: { finding: f, replacementValue: confirmed, reasoning: tb.detail },
+      }
     }
-    return { ...base, tiebreak: tb, outcome: 'dismissed', reason: 'arbiter + cross-family tiebreaker both find the book correct' }
+    return {
+      record: { ...base, tiebreak: tb, outcome: 'dismissed', reason: 'arbiter + cross-family tiebreaker both find the book correct' },
+      pendingFix: null,
+    }
   },
 )
 
-const clean = records.filter(Boolean)
+// Stage 2: Apply confirmed fixes sequentially per chapter file to prevent write races.
+const records = new Array(A.findings.length)
+const fixesByFile = new Map()
+for (let i = 0; i < A.findings.length; i++) {
+  const d = decisions && decisions[i]
+  if (!d || !d.record) {
+    const f = A.findings[i]
+    records[i] = { file: f.file, claim: f.claim, arbiter: null, tiebreak: null, fix_summary: null, outcome: 'quarantined', reason: 'pipeline returned empty decision' }
+    continue
+  }
+  if (!d.pendingFix) {
+    records[i] = d.record
+  } else {
+    const key = d.pendingFix.finding.file
+    if (!fixesByFile.has(key)) fixesByFile.set(key, [])
+    fixesByFile.get(key).push({ index: i, record: d.record, fix: d.pendingFix })
+  }
+}
+
+await Promise.all(
+  Array.from(fixesByFile.values()).map(async (queue) => {
+    for (const item of queue) {
+      const res = await agent(
+        fixPrompt(item.fix.finding, item.fix.replacementValue, item.fix.reasoning),
+        { label: `fix:${item.fix.finding.file}`, phase: 'Resolve', schema: FIX_SCHEMA },
+      )
+      if (res && res.edited) {
+        records[item.index] = { ...item.record, outcome: 'fixed', fix_summary: res.summary, reason: 'confirmed and fixed' }
+      } else {
+        records[item.index] = { ...item.record, outcome: 'quarantined', reason: (res && res.summary) || 'fix agent errored' }
+      }
+    }
+  }),
+)
+
 const tally = {}
-for (const r of clean) tally[r.outcome] = (tally[r.outcome] || 0) + 1
+for (const r of records) tally[r.outcome] = (tally[r.outcome] || 0) + 1
 log(`adjudication outcomes: ${JSON.stringify(tally)}`)
-return { records: clean }
+return { records }
