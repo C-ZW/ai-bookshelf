@@ -23,10 +23,11 @@ in your dispatch prompt:
    to your task. For zh-TW books also read `<skill_dir>/references/zh-prose.md`
    and write to its prose contract (white-vernacular direct register, no
    translationese patterns).
-2b. **Never write the reader's personal history, employer, projects, or
-   résumé into book content** — profile material calibrates level and tone
-   only. Concrete scenarios use generalized settings (e.g. "a mid-size
-   e-commerce checkout service"), not the reader's own systems.
+2b. **Never write or deliberately bridge to the user's personal history,
+   employers, education, past projects, or résumé** — even if an older book's
+   meta file mentions them. Concrete scenarios must use generalized or public
+   settings (e.g. "a mid-size e-commerce checkout service"), never the user's
+   own career history.
 3. Write the chapter:
    - Obey your outline entry's scope exactly — cover the must-cover items;
      for must-NOT-cover topics, at most a one-line pointer to the owning

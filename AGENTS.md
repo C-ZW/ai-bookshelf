@@ -3,6 +3,14 @@
 Read [CLAUDE.md](CLAUDE.md) for the shared project conventions, local toolchain,
 and book maintenance requirements. They apply to every agent in this repository.
 
+## No personal background or résumé references
+
+Never proactively mention, infer, or bridge to the user's personal career
+history, employers, education, past projects, or résumé in conversations, book
+meta files (`style-guide.md`, `outline.md`), or book chapters — unless the user
+explicitly asks for it in the current conversation. Calibrate new books only to
+a generic target reader profile stated in the request.
+
 ## Book authoring skill
 
 Use [write-book](.agents/skills/write-book/SKILL.md) when asked to create,

@@ -79,10 +79,11 @@ the résumé as a substitute.
   a writer/arbiter/reviewer prompt from scratch.
 - Tool exit codes are blind to Tier-2 WARN: all verify-result handling parses
   `--json` output.
-- **Profile material is calibration input ONLY.** The reader's personal
-  history, employers, projects, or résumé never appear in book content unless
-  the user explicitly requests it; concrete scenarios use generalized
-  settings, not the reader's own systems.
+- **No personal history or résumé injection.** Never read, infer, record in
+  `_meta/style-guide.md`, or mention in book content the user's real name,
+  personal career history, employers, education, past projects, or résumé
+  unless the user explicitly provides and requests it in the current session.
+  Concrete scenarios always use generalized or public settings.
 - Reference-implementation notes (bundled reader): unique reader-config `id`
   per registry; build shelf before readers; CJK diagram alignment relies on
   the reader's `wrapCJK` mechanism — never `@font-face size-adjust`.
@@ -96,11 +97,14 @@ the résumé as a substitute.
    skeleton, zero filler) / `reference` (entry-based concept map, outward
    framing). Contracts: `references/forms/<form>.md`. A popular-audience book
    = `narrative` + reader register "general".
-3. Reader profile: `profile_path` is a DIRECTORY — scan every readable
-   document in it (top level; do not assume any specific file such as a
-   résumé exists) and distill the calibration inputs: target reader,
-   assume-known vs teach-from-zero, goals, reader register
-   (specialist/general). If the directory is absent, ask instead.
+3. Target reader: if `profile_path` is `null` or unset, do NOT look for any
+   profile directory or résumé — calibrate directly from what the user states
+   in the conversation (generic target reader level, assume-known vs
+   teach-from-zero, goals, reader register: specialist/general). Never carry
+   over personal job history or employers from other books' meta files. If a
+   non-null `profile_path` directory is explicitly configured, use it for
+   difficulty calibration only and never copy personal identifiers into meta or
+   prose.
 4. Subject + target capability; scope (chapter estimate); lab budget if
    hands-on labs apply. **Editorial figures are enabled by default** via
    `tools/md-reader/plot_style.py` (for quantitative, statistical, curve, and

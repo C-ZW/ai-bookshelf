@@ -43,7 +43,9 @@ source dir; `<tools>` = the configured `tools_path`.
 Create `<book-src>/_meta/`:
 
 - **`style-guide.md`** — the writing contract:
-  - Reader profile + the assume-known / teach-from-zero split; reader register.
+  - Generic target reader + the assume-known / teach-from-zero split; reader
+    register (never record personal name, employers, education, or résumé
+    history unless the user explicitly asks).
   - Language rules.
   - **The form contract, copied from `<skill>/references/forms/<form>.md`**
     and instantiated (fill its per-book blanks). For `instructional`, the
@@ -62,8 +64,8 @@ Create `<book-src>/_meta/`:
     `vocab_regex_warn` so they never false-match ordinary English words.
   - **Prose contract:** for zh-TW books, the style guide includes the rules of
     `<skill>/references/zh-prose.md` (translationese bans, rhythm rules, and
-    the profile-material rule: personal history is calibration only, never
-    book content). Other languages: state the equivalent register rules
+    the no-personal-history rule: never write the user's personal career
+    history, employers, education, or résumé into meta files or book content). Other languages: state the equivalent register rules
     explicitly.
 - **`_meta/lint.config.json`** — start from
   `<skill>/references/forms/<form>.lint.json`; for zh-TW books additionally

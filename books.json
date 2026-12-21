@@ -7,11 +7,6 @@
       "config": "web/book.config.json"
     },
     {
-      "id": "plan",
-      "title": "轉職文件",
-      "config": "web/plan.config.json"
-    },
-    {
       "id": "tla",
       "title": "把系統寫成定理",
       "config": "books/tlaplus/web/book.config.json"

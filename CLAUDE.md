@@ -2,7 +2,13 @@
 
 共用 `write-book` skill 主檔位於 [`.agents/skills/write-book/SKILL.md`](.agents/skills/write-book/SKILL.md)；`.claude/skills/write-book` 是指向該目錄的相對 symbolic link。Codex、Gemini CLI、Antigravity、Cursor 使用共用路徑，Claude Code 保留 `/write-book` 入口。只維護主檔，不另複製版本。
 
-專案性質：個人 AI Infrastructure 轉職書（繁體中文）＋單檔離線閱讀器。非程式專案，主要產出是 `book/` 下的 Markdown。讀者與作者是同一人（背景見 `Chewei_Chen_Resume.md`）；`plan.md` 是配套的練功路線，書與它互相對應但各自獨立。
+專案性質：跨領域技術與知識書庫（繁體中文）＋單檔離線閱讀器。主要產出是 `books/<slug>/book-src/`（以及因歷史因素留在專案根 `book/` 的《從後端到 AI Infra》）下的 Markdown 與離線 HTML 書架。
+
+## 硬規則：不提及個人履歷與經歷
+
+- 本專案**不存放個人履歷或個人背景檔案**，`write-book.config.json` 的 `profile_path` 維持 `null`。
+- 除非使用者在當次對話明確提供並要求，否則所有 agent 在對話、撰寫 `_meta/style-guide.md`、設計案例或撰寫章節時，**禁止主動提及、推測、或刻意橋接使用者的個人學經歷、任職公司、過往專案或職涯背景**。
+- 新書一律只依使用者當下口頭設定的「一般目標讀者輪廓」與語氣來校準，所有範例採用一般化情境或公開案例。
 
 ## 修改 book/ 內容前，必讀（依序）
 
@@ -17,11 +23,11 @@
 - 動到任何章節文字：`python3 tools/md-reader/gate_book.py book`（Tier-1 lint，exit 0 才算過；發佈前加 `--verify --writer-family anthropic` 查核本書的 Claude 原稿；其他書須填實際寫作者家族，三家模型獨立重算載重數字）。經 write-book skill 產的書，P3/P4 兩階段閘門為**硬性要求**。
 - 動到 ASCII 圖：`python3 tools/md-reader/check_diagrams.py book`（CJK=2 欄對齊規則，exit 0 才算過）
 - 動到任何 book/ 內容：`python3 tools/md-reader/build_reader.py web/book.config.json` 重新打包；書架有變動先跑 `python3 tools/md-reader/build_shelf.py`（閱讀器的「⌂ 書架」按鈕會自動連到最近的上層 bookshelf.html，所以書架要先存在）
-- `web/index.html`、`web/plan.html`、`bookshelf.html`（專案根）是產生物，**不要手改**；書架位置由 `books.json` 的 `shelf_output` 欄位決定
+- `web/index.html`、`bookshelf.html`（專案根）是產生物，**不要手改**；書架位置由 `books.json` 的 `shelf_output` 欄位決定
 
 工具放在專案內 `tools/md-reader/`（說明見該處 README；程式一律英文），不依賴相鄰目錄。**每本書設定檔的 `id` 必須全域唯一**（localStorage 命名空間，重複會讓閱讀進度互相覆蓋）。
 
-目前依使用者指示跳過 profile，不讀取履歷作為新書校準材料；書籍登記簿使用專案內的 `books.json`；寫新書用 `write-book` skill（v3，2026-07-03 重設計：引擎設定在 repo 根 `write-book.config.json`；phase 規格／書型 pack／prompt 模板／陷阱庫在 skill 的 `references/`、P2/P4 workflow scripts 在 `scripts/`；重設計計劃見 `write-book-redesign-plan.md`）。**所有書集中放在本專案 `books/<slug>/` 下**（2026-06-12 決定；如 `books/tlaplus/`，各有自己的 CLAUDE.md），只有本書（AI Infra 轉職書）因歷史因素留在 repo 根的 `book/`。
+書籍登記簿使用專案內的 `books.json`；寫新書用 `write-book` skill（v3，引擎設定在 repo 根 `write-book.config.json`；phase 規格／書型 pack／prompt 模板／陷阱庫在 skill 的 `references/`、P2/P4 workflow scripts 在 `scripts/`）。**所有新書集中放在本專案 `books/<slug>/` 下**（如 `books/tlaplus/`，各有自己的 CLAUDE.md），只有《從後端到 AI Infra》因歷史因素留在 repo 根的 `book/`。
 
 ## 慣例
 
