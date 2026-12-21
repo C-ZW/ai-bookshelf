@@ -67,11 +67,6 @@
       "config": "books/game-theory/web/book.config.json"
     },
     {
-      "id": "chaos-c",
-      "title": "決定卻測不準",
-      "config": "books/chaos-c/web/book.config.json"
-    },
-    {
       "id": "chaos-d",
       "title": "蝴蝶的鐵律",
       "config": "books/chaos-d/web/book.config.json"
@@ -120,11 +115,6 @@
       "id": "decide",
       "title": "在不確定中下注",
       "config": "books/decision-rationality/web/book.config.json"
-    },
-    {
-      "id": "rsys",
-      "title": "保證與取捨",
-      "config": "books/resume-systems/web/book.config.json"
     },
     {
       "id": "mech",
