@@ -3,195 +3,1344 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>書架</title>
+<title>@@TITLE@@</title>
 <link rel="icon" href="data:,">
 <style>
-body{margin:0;background:#f7f2e9;color:#2f2b24;font-family:-apple-system,"PingFang TC",sans-serif;
- min-height:100vh;padding:40px 20px 80px;box-sizing:border-box}
-.wrap{max-width:880px;margin:0 auto}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:#8d8474;font-size:13px;margin:0 0 28px}
-h2{font-size:14px;color:#8d8474;font-weight:600;letter-spacing:.05em;margin:34px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{position:relative;display:block;background:#fffdf8;border:1px solid #e2d9c6;border-radius:12px;
- padding:18px 30px 18px 18px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s,opacity .12s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.07)}
-.card.dim{opacity:.5}
-.x{position:absolute;top:7px;right:8px;width:22px;height:22px;line-height:21px;text-align:center;
- border-radius:6px;color:#c3b9a4;font-size:13px;cursor:pointer;user-select:none;
- transition:background .12s,color .12s}
-.x:hover{background:#efe8d7;color:#a05a17}
-.ct{font-weight:700;font-size:16px;margin-bottom:2px}
-.cs{font-size:12.5px;color:#8d8474;margin-bottom:10px}
-.cm{font-size:12px;color:#6f6759;margin-top:3px}
-.muted{color:#8d8474}
-.warn{color:#a05a17;font-weight:600}
-.shelf-actions{margin-top:14px;min-height:1px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 12px}
-.sec-head h2{margin:0}
-.shelf-btn{background:#fffdf8;border:1px solid #e2d9c6;border-radius:8px;color:#6f6759;
- font-size:12.5px;padding:6px 13px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.shelf-btn:hover{background:#efe8d7;color:#a05a17}
-.grid.list{display:block}
-.grid.list .card{display:flex;align-items:center;gap:12px;padding:11px 32px 11px 16px;margin-bottom:8px}
-.grid.list .card:hover{transform:none}
-.grid.list .ct{font-size:14px;margin:0;flex:0 0 auto}
-.grid.list .cs{margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid.list .meta{flex:0 0 auto;display:flex;gap:14px;margin:0;text-align:right}
-.grid.list .meta .cm{margin:0;white-space:nowrap}
-@media (max-width:520px){.grid.list .cs{display:none}.grid.list .meta{gap:10px}}
-.prog{display:none;margin-top:11px}
-.prog.on{display:block}
-.pbar{display:block;height:4px;background:#ece3d2;border-radius:3px;overflow:hidden}
-.pbar > i{display:block;height:100%;width:0;background:#a9874e;border-radius:3px;transition:width .3s}
-.ptxt{display:block;font-size:11px;color:#8d8474;margin-top:4px}
-.prog.done .pbar > i{background:#7d9460}
+:root{
+  --bg:#f7f2e9;
+  --surface:#fffdf8;
+  --surface-hover:#ffffff;
+  --surface-tint:#f1eadc;
+  --border:#e4dbc8;
+  --border-soft:#eee6d6;
+  --ink:#242019;
+  --ink-2:#5f574b;
+  --muted:#8d8373;
+  --accent:#9c581c;
+  --accent-soft:#f3e6d3;
+  --bar-bg:#ebe2d1;
+  --bar-fill:#a68247;
+  --bar-done:#64804b;
+  --shadow:0 2px 8px rgba(36,32,25,.04);
+  --shadow-hover:0 10px 26px rgba(36,32,25,.08);
+  --serif:"Songti TC","STSong","Noto Serif TC",Georgia,serif;
+  --sans:-apple-system,"PingFang TC","Helvetica Neue",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#191815;
+  --surface:#23211d;
+  --surface-hover:#292621;
+  --surface-tint:#2c2822;
+  --border:#363129;
+  --border-soft:#2c2821;
+  --ink:#ebe5da;
+  --ink-2:#b7ae9f;
+  --muted:#8a8275;
+  --accent:#d49752;
+  --accent-soft:#352b1f;
+  --bar-bg:#332e26;
+  --bar-fill:#c99d59;
+  --bar-done:#82a564;
+  --shadow:0 2px 10px rgba(0,0,0,.25);
+  --shadow-hover:0 10px 26px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  max-width:1240px;
+  margin:0 auto;
+  padding:36px 28px 88px;
+}
+
+/* Editorial Masthead */
+.masthead{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  padding-bottom:22px;
+  margin-bottom:28px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.brand h1{
+  font-family:var(--serif);
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:.06em;
+  margin:0 0 5px;
+  line-height:1.2;
+}
+.brand .sub{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.stats{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  font-size:12.5px;
+  color:var(--ink-2);
+  flex-wrap:wrap;
+}
+.stat-pill{
+  display:inline-flex;
+  align-items:baseline;
+  gap:5px;
+}
+.stat-pill strong{
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.stat-sep{color:var(--muted);opacity:.45}
+
+/* Two-column editorial catalog layout */
+.layout{
+  display:grid;
+  grid-template-columns:236px minmax(0,1fr);
+  gap:36px;
+  align-items:start;
+}
+.layout.no-cats{
+  grid-template-columns:minmax(0,1fr);
+}
+.layout.no-cats .rail{display:none}
+
+/* Sticky Left Index Rail */
+.rail{
+  position:sticky;
+  top:24px;
+  max-height:calc(100vh - 48px);
+  overflow-y:auto;
+  padding-right:4px;
+}
+.rail::-webkit-scrollbar{width:5px}
+.rail::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+.search-box{
+  position:relative;
+  margin-bottom:18px;
+}
+.search-box input{
+  width:100%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 32px 9px 32px;
+  font-size:13px;
+  color:var(--ink);
+  font-family:inherit;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-box input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.search-ico{
+  position:absolute;
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:13px;
+  pointer-events:none;
+}
+.search-kbd{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:11px;
+  color:var(--muted);
+  background:var(--surface-tint);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:0 5px;
+  line-height:17px;
+  pointer-events:none;
+}
+.search-clear{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  cursor:pointer;
+  padding:2px 5px;
+  border-radius:5px;
+  display:none;
+}
+.search-clear:hover{background:var(--surface-tint);color:var(--accent)}
+.search-box.has-q .search-kbd{display:none}
+.search-box.has-q .search-clear{display:block}
+
+.rail-group{margin-bottom:18px}
+.rail-label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  color:var(--muted);
+  padding:0 10px 7px;
+  text-transform:uppercase;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--ink-2);
+  font-family:inherit;
+  font-size:13px;
+  padding:7px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  text-align:left;
+  transition:background .12s,color .12s;
+}
+.nav-item:hover{background:var(--surface-tint);color:var(--ink)}
+.nav-item.active{
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:600;
+  box-shadow:var(--shadow);
+  outline:1px solid var(--border);
+}
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.nav-text{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex:0 0 8px;
+  background:var(--dot,var(--muted));
+}
+.nav-cnt{
+  font-size:11.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  flex:0 0 auto;
+}
+.nav-item.active .nav-cnt{color:var(--accent);font-weight:600}
+
+.rail-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+.tool-btn{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--ink-2);
+  font-size:12px;
+  padding:6px 11px;
+  cursor:pointer;
+  font-family:inherit;
+  white-space:nowrap;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.tool-btn:hover{background:var(--surface-tint);color:var(--accent);border-color:var(--border)}
+.tool-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+/* Mobile Controls (hidden on desktop) */
+.mobile-bar{display:none;margin-bottom:20px}
+.mobile-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.mobile-top .search-box{flex:1;min-width:0;margin:0}
+.mobile-chips{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:6px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mobile-chips::-webkit-scrollbar{display:none}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex:0 0 auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12.5px;
+  color:var(--ink-2);
+  font-family:inherit;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.chip.active{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+  font-weight:600;
+}
+.chip .chip-cnt{opacity:.7;font-size:11px}
+
+/* Continue Reading Strip */
+.continue-wrap{
+  margin-bottom:34px;
+  padding:16px 18px 18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.continue-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.continue-title{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin:0;
+}
+.continue-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:12px;
+}
+.continue-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-left:3px solid var(--spine,var(--accent));
+  text-decoration:none;
+  color:inherit;
+  transition:transform .12s,border-color .12s;
+}
+.continue-card:hover{transform:translateY(-1px);border-color:var(--border)}
+.continue-ct{font-size:14px;font-weight:700;line-height:1.35}
+.continue-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  color:var(--muted);
+}
+
+/* Active View Header (when filtered or searching) */
+.view-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:14px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.view-banner-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:700;
+  margin:0;
+}
+.view-banner-bar{
+  width:5px;
+  height:22px;
+  border-radius:3px;
+  background:var(--spine,var(--accent));
+}
+.view-banner-meta{
+  font-size:12.5px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Shelf Sections */
+.shelf-sec{margin-bottom:38px}
+.shelf-sec:last-child{margin-bottom:12px}
+.sec-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 15px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--border-soft);
+}
+.sec-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.sec-dot{
+  width:4px;
+  height:16px;
+  border-radius:2px;
+  background:var(--spine,var(--accent));
+  flex:0 0 4px;
+}
+.sec-cnt{
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+  background:var(--surface-tint);
+  padding:1px 7px;
+  border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.sec-more{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-family:inherit;
+  cursor:pointer;
+  padding:3px 7px;
+  border-radius:6px;
+  transition:color .12s,background .12s;
+}
+.sec-more:hover{color:var(--accent);background:var(--surface-tint)}
+
+.sub-sec-label{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--muted);
+  margin:26px 0 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sub-sec-label::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--border-soft);
+}
+
+/* Book Cards Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:18px;
+}
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:4px solid var(--spine,var(--accent));
+  border-radius:4px 12px 12px 4px;
+  padding:18px 20px 15px 18px;
+  text-decoration:none;
+  color:inherit;
+  box-shadow:var(--shadow);
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease,opacity .14s ease;
+  min-height:152px;
+}
+.card:hover{
+  transform:translateY(-2px);
+  background:var(--surface-hover);
+  box-shadow:var(--shadow-hover);
+}
+.card.dim{opacity:.48}
+.card.secondary{border-left-style:solid;border-left-width:4px}
+
+.x{
+  position:absolute;
+  top:9px;
+  right:9px;
+  width:24px;
+  height:24px;
+  line-height:23px;
+  text-align:center;
+  border-radius:6px;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+  user-select:none;
+  opacity:0;
+  transition:opacity .12s,background .12s,color .12s;
+}
+.card:hover .x,.card:focus-within .x,.card.dim .x{opacity:1}
+.x:hover{background:var(--surface-tint);color:var(--accent)}
+@media (hover:none){.x{opacity:.7}}
+
+.ct{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:17.5px;
+  line-height:1.35;
+  margin:0 22px 6px 0;
+  letter-spacing:.01em;
+}
+.cs{
+  font-size:12.8px;
+  color:var(--ink-2);
+  line-height:1.5;
+  margin:0 0 14px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card-foot{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.tags:empty{display:none}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:11px;
+  color:var(--ink-2);
+  background:var(--surface-tint);
+  border:1px solid var(--border-soft);
+  border-radius:999px;
+  padding:1px 8px;
+  cursor:pointer;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.tag:hover{
+  background:var(--accent-soft);
+  color:var(--accent);
+  border-color:var(--border);
+}
+.tag-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--tdot,var(--muted));
+}
+.meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11.8px;
+  color:var(--muted);
+}
+.cm{font-variant-numeric:tabular-nums}
+.prog{display:none}
+.prog.on{display:flex;align-items:center;gap:8px}
+.pbar{
+  flex:1;
+  height:4px;
+  background:var(--bar-bg);
+  border-radius:3px;
+  overflow:hidden;
+  min-width:56px;
+}
+.pbar > i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--bar-fill);
+  border-radius:3px;
+  transition:width .3s;
+}
+.ptxt{
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.prog.done .pbar > i{background:var(--bar-done)}
+.prog.done .ptxt{color:var(--bar-done);font-weight:600}
 .prog.nobar .pbar{display:none}
-.grid.list .prog{flex:0 0 auto;margin:0;order:3}
-.grid.list .prog.on{display:flex;align-items:center;gap:7px}
-.grid.list .meta{order:4}
-.grid.list .pbar{width:46px}
-.grid.list .ptxt{margin:0;white-space:nowrap}
-.panel{background:#fffdf8;border:1px solid #e2d9c6;border-radius:12px;padding:8px 18px}
-.fr{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid #efe8d7}
-.fr:last-child{border-bottom:none}
-.fr.ok span:last-child{color:#5a7a4a}
-.fr.warn span:last-child{color:#a05a17;font-weight:600}
-.fr.info span:last-child{color:#8d8474}
-.foot{margin-top:30px;font-size:12px;color:#8d8474}
-code{background:#efe8d7;border-radius:4px;padding:1px 5px;font-size:11.5px}
+
+/* List View */
+.view-list .grid{display:flex;flex-direction:column;gap:8px}
+.view-list .card{
+  flex-direction:row;
+  align-items:center;
+  gap:14px;
+  min-height:0;
+  padding:12px 36px 12px 16px;
+  border-radius:4px 10px 10px 4px;
+}
+.view-list .card:hover{transform:none}
+.view-list .ct{
+  font-family:var(--sans);
+  font-size:14.5px;
+  margin:0;
+  flex:0 0 auto;
+  min-width:140px;
+}
+.view-list .cs{
+  margin:0;
+  flex:1 1 auto;
+  -webkit-line-clamp:1;
+  font-size:12.5px;
+}
+.view-list .card-foot{
+  margin-top:0;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+}
+.view-list .tags{flex-wrap:nowrap}
+.view-list .pbar{width:48px;flex:0 0 48px}
+.view-list .x{top:50%;transform:translateY(-50%)}
+
+/* Empty State */
+.empty{
+  text-align:center;
+  padding:56px 20px;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px dashed var(--border);
+  border-radius:14px;
+}
+.empty p{margin:0 0 14px;font-size:14px}
+
+.foot{
+  margin-top:44px;
+  padding-top:16px;
+  border-top:1px solid var(--border-soft);
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+@media (max-width:960px){
+  .page{padding:24px 18px 64px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  .mobile-bar{display:block}
+  .brand h1{font-size:25px}
+  .view-list .tags{display:none}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  .view-list .cs{display:none}
+  .view-list .ct{min-width:0;flex:1}
+}
 </style>
 </head>
-<body><div class="wrap">
-<h1>書架</h1>
-<p class="sub">個人書庫</p>
-<div class="sec-head"><h2>書</h2><button id="toggle-view" class="shelf-btn" type="button">☰ 清單</button></div>
-<div class="grid">
-@@CARDS@@
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <h1>@@TITLE@@</h1>
+      <p class="sub">@@SUBTITLE@@</p>
+    </div>
+    <div class="stats" id="shelf-stats">
+      <span class="stat-pill"><strong id="stat-books">@@BOOK_COUNT@@</strong> 本書</span>
+      <span class="stat-sep">·</span>
+      <span class="stat-pill"><strong id="stat-chapters">@@CHAPTER_COUNT@@</strong> 篇</span>
+      <span class="stat-sep" id="stat-cat-sep">·</span>
+      <span class="stat-pill" id="stat-cat-wrap"><strong id="stat-cats">@@CATEGORY_COUNT@@</strong> 個主題</span>
+      <span class="stat-sep" id="stat-read-sep" hidden>·</span>
+      <span class="stat-pill" id="stat-read-wrap" hidden><strong id="stat-reading">0</strong> 本閱讀中</span>
+    </div>
+  </header>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <div class="mobile-top">
+      <div class="search-box" id="m-search-wrap">
+        <span class="search-ico">⌕</span>
+        <input id="m-search" type="search" placeholder="搜尋書名、副標或主題…" autocomplete="off">
+        <button class="search-clear" id="m-clear" type="button" title="清除">✕</button>
+      </div>
+      <button id="m-view" class="tool-btn" type="button">☰</button>
+      <button id="m-theme" class="tool-btn" type="button" title="切換明暗主題">☾</button>
+      <button id="m-hidden" class="tool-btn" type="button" hidden></button>
+    </div>
+    <div class="mobile-chips" id="mobile-chips"></div>
+  </div>
+
+  <div class="layout" id="layout">
+    <aside class="rail" aria-label="書架索引">
+      <div class="search-box" id="d-search-wrap">
+        <span class="search-ico">⌕</span>
+        <input id="d-search" type="search" placeholder="搜尋書名、副標…" autocomplete="off">
+        <span class="search-kbd">/</span>
+        <button class="search-clear" id="d-clear" type="button" title="清除">✕</button>
+      </div>
+
+      <div class="rail-group">
+        <div class="rail-label">瀏覽</div>
+        <div id="rail-views"></div>
+      </div>
+
+      <div class="rail-group" id="rail-cats-group">
+        <div class="rail-label">主題分類</div>
+        <div id="rail-cats"></div>
+      </div>
+
+      <div class="rail-tools">
+        <button id="toggle-view" class="tool-btn" type="button">☰ 清單</button>
+        <button id="toggle-theme" class="tool-btn" type="button">☾ 深色</button>
+        <button id="toggle-hidden" class="tool-btn" type="button" hidden></button>
+      </div>
+    </aside>
+
+    <main id="main-col">
+      <section class="continue-wrap" id="continue-wrap" hidden>
+        <div class="continue-head">
+          <h2 class="continue-title">繼續閱讀</h2>
+        </div>
+        <div class="continue-grid" id="continue-grid"></div>
+      </section>
+
+      <div id="shelf-root">
+@@FALLBACK_SECTIONS@@
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>點擊書卡上的主題標籤可篩選跨領域相關書籍；右上角 ✕ 可於本機瀏覽器暫時隱藏書籍。</span>
+    <span>純離線書架 · 閱讀進度儲存於本機瀏覽器</span>
+  </footer>
 </div>
-<div class="shelf-actions"><button id="toggle-hidden" class="shelf-btn" type="button" hidden></button></div>
-<p class="foot">卡片右上角 ✕ 可隱藏書籍；閱讀進度儲存在這個瀏覽器。本頁由 tools/md-reader/build_shelf.py 產生。</p>
-</div>
-<script id="shelf-progress" type="application/json">@@PROGRESS@@</script>
+
+<script id="shelf-catalog" type="application/json">@@CATALOG_DATA@@</script>
 <script>
 (function(){
-  var KEY = 'bookshelf:hidden:v1';
-  var grid = document.querySelector('.grid');
-  var btn = document.getElementById('toggle-hidden');
-  if (!grid || !btn) return;
-  var manage = false;
+  var catalogNode = document.getElementById('shelf-catalog');
+  if (!catalogNode) return;
+  var DATA;
+  try { DATA = JSON.parse(catalogNode.textContent); } catch (e) { return; }
+  if (!DATA || !Array.isArray(DATA.books)) return;
 
-  function read(){
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return [];
-      var arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
-  }
-  function write(list){
-    try { localStorage.setItem(KEY, JSON.stringify(list)); }
-    catch (e) { /* private mode / quota / disabled: hide still works this session */ }
-  }
+  var HIDDEN_KEY = 'bookshelf:hidden:v1';
+  var VIEW_KEY = 'bookshelf:view:v1';
+  var THEME_KEY = 'bookshelf:theme:v1';
+  var DEFAULT_CAT = '未分類';
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
-  var known = {};
-  cards.forEach(function(c){ known[c.getAttribute('data-book-id')] = c; });
+  var catColor = {};
+  (DATA.categories || []).forEach(function(c){ catColor[c.name] = c.color; });
+  var hasRealCats = !(DATA.categories.length === 1 && DATA.categories[0].name === DEFAULT_CAT);
 
-  // Prune ids whose card no longer exists (book removed from the registry
-  // while it was hidden) so dead entries cannot pile up forever.
-  var hset = {};
-  read().forEach(function(id){ if (known.hasOwnProperty(id)) hset[id] = true; });
-  function keys(){ var a = []; for (var k in hset) if (hset[k]) a.push(k); return a; }
-  write(keys());
+  var layout = document.getElementById('layout');
+  var root = document.getElementById('shelf-root');
+  var railViews = document.getElementById('rail-views');
+  var railCats = document.getElementById('rail-cats');
+  var mobileChips = document.getElementById('mobile-chips');
+  var contWrap = document.getElementById('continue-wrap');
+  var contGrid = document.getElementById('continue-grid');
+  var dSearch = document.getElementById('d-search');
+  var mSearch = document.getElementById('m-search');
+  var dSearchWrap = document.getElementById('d-search-wrap');
+  var mSearchWrap = document.getElementById('m-search-wrap');
+  var dClear = document.getElementById('d-clear');
+  var mClear = document.getElementById('m-clear');
+  var btnView = document.getElementById('toggle-view');
+  var mBtnView = document.getElementById('m-view');
+  var btnTheme = document.getElementById('toggle-theme');
+  var mBtnTheme = document.getElementById('m-theme');
+  var btnHidden = document.getElementById('toggle-hidden');
+  var mBtnHidden = document.getElementById('m-hidden');
 
-  function render(){
-    cards.forEach(function(c){
-      var id = c.getAttribute('data-book-id');
-      var isHidden = !!hset[id];
-      c.style.display = (isHidden && !manage) ? 'none' : '';
-      c.classList.toggle('dim', isHidden && manage);
-      var x = c.querySelector('.x');
-      if (x){
-        x.textContent = isHidden ? '↺' : '✕';
-        x.title = isHidden ? '恢復顯示'
-                           : '從書架隱藏（僅此瀏覽器，不刪原檔）';
-      }
-    });
-    var n = keys().length;
-    if (n === 0) manage = false;
-    btn.hidden = (n === 0);
-    if (n > 0) btn.textContent = manage ? '完成'
-                                        : ('顯示已隱藏 (' + n + ')');
+  if (!hasRealCats) {
+    document.getElementById('rail-cats-group').hidden = true;
+    document.getElementById('stat-cat-sep').hidden = true;
+    document.getElementById('stat-cat-wrap').hidden = true;
   }
 
-  grid.addEventListener('click', function(e){
-    var x = (e.target && e.target.closest) ? e.target.closest('.x') : null;
-    if (!x) return;
-    e.preventDefault();   // the card is an <a>; do not navigate
-    e.stopPropagation();
-    var card = x.closest('.card');
-    if (!card) return;
-    var id = card.getAttribute('data-book-id');
-    if (hset[id]) delete hset[id]; else hset[id] = true;
-    write(keys());
-    render();
-  });
-
-  btn.addEventListener('click', function(){ manage = !manage; render(); });
-
-  // --- card / list view toggle, persisted per browser ---
-  var VKEY = 'bookshelf:view:v1';
-  var vbtn = document.getElementById('toggle-view');
-  function readView(){
-    try { return localStorage.getItem(VKEY) === 'list' ? 'list' : 'grid'; }
-    catch (e) { return 'grid'; }
+  function storageGet(k){
+    try { return localStorage.getItem(k); } catch (e) { return null; }
   }
-  var view = readView();
-  function applyView(){
-    grid.classList.toggle('list', view === 'list');
-    if (vbtn) vbtn.textContent = (view === 'list') ? '▦ 卡片' : '☰ 清單';
+  function storageSet(k, v){
+    try { localStorage.setItem(k, v); } catch (e) {}
   }
-  if (vbtn) vbtn.addEventListener('click', function(){
-    view = (view === 'list') ? 'grid' : 'list';
-    try { localStorage.setItem(VKEY, view); } catch (e) {}
-    applyView();
-  });
-  applyView();
 
-  // --- reading progress, read from the reader's own '<book-id>.last' key ---
-  var PROG = {};
+  // Hidden books state (pruned to live registry)
+  var knownIds = {};
+  DATA.books.forEach(function(b){ knownIds[b.id] = true; });
+  var hiddenSet = {};
   try {
-    var pn = document.getElementById('shelf-progress');
-    if (pn) PROG = JSON.parse(pn.textContent) || {};
-  } catch (e) { PROG = {}; }
-  function lastChapter(bid){
-    try { var v = localStorage.getItem(bid + '.last'); return v === null ? null : JSON.parse(v); }
-    catch (e) { return null; }   // reader stores it JSON-encoded, like everything else
+    var rawH = storageGet(HIDDEN_KEY);
+    if (rawH) {
+      var parsed = JSON.parse(rawH);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(function(id){ if (knownIds[id]) hiddenSet[id] = true; });
+      }
+    }
+  } catch (e) {}
+  function saveHidden(){
+    var arr = Object.keys(hiddenSet).filter(function(k){ return hiddenSet[k]; });
+    storageSet(HIDDEN_KEY, JSON.stringify(arr));
+    return arr.length;
   }
-  cards.forEach(function(c){
-    var prog = c.querySelector('.prog');
-    if (!prog) return;
-    var ids = PROG[c.getAttribute('data-book-id')];
-    var last = lastChapter(c.getAttribute('data-book-id'));
-    if (!last || !ids || !ids.length) return;          // never opened / unknown → no bar
-    var txt = prog.querySelector('.ptxt');
-    var fill = prog.querySelector('.pbar > i');
-    var idx = ids.indexOf(last);
-    if (idx < 0){                                       // single-page '整本' view or a stale id
-      prog.classList.add('on', 'nobar');
-      if (txt) txt.textContent = '閱讀中';
+  saveHidden();
+
+  // Reading progress from reader's '<book-id>.last'
+  var progressMap = {};
+  DATA.books.forEach(function(b){
+    var raw = storageGet(b.id + '.last');
+    if (raw === null) return;
+    var last;
+    try { last = JSON.parse(raw); } catch (e) { return; }
+    if (!last || !b.chapters || !b.chapters.length) return;
+    var idx = b.chapters.indexOf(last);
+    if (idx < 0) {
+      progressMap[b.id] = { pct: -1, idx: -1, total: b.chapters.length, done: false };
+    } else {
+      var pct = Math.round((idx + 1) / b.chapters.length * 100);
+      progressMap[b.id] = { pct: pct, idx: idx, total: b.chapters.length, done: pct >= 100 };
+    }
+  });
+
+  // View & theme state
+  var state = {
+    filter: '__all__',
+    query: '',
+    manageHidden: false,
+    view: storageGet(VIEW_KEY) === 'list' ? 'list' : 'grid',
+    theme: storageGet(THEME_KEY) === 'dark' ? 'dark' : 'light'
+  };
+
+  function applyTheme(){
+    if (state.theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (btnTheme) btnTheme.textContent = '☀ 紙白';
+      if (mBtnTheme) mBtnTheme.textContent = '☀';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (btnTheme) btnTheme.textContent = '☾ 深色';
+      if (mBtnTheme) mBtnTheme.textContent = '☾';
+    }
+  }
+  function applyView(){
+    var isList = state.view === 'list';
+    layout.classList.toggle('view-list', isList);
+    if (btnView) btnView.textContent = isList ? '▦ 卡片' : '☰ 清單';
+    if (mBtnView) mBtnView.textContent = isList ? '▦' : '☰';
+  }
+
+  function isVisibleBook(b){
+    return state.manageHidden || !hiddenSet[b.id];
+  }
+
+  function matchesQuery(b, q){
+    if (!q) return true;
+    var hay = (b.title + ' ' + b.subtitle + ' ' + b.categories.join(' ')).toLowerCase();
+    return q.split(/\s+/).every(function(tok){ return !tok || hay.indexOf(tok) !== -1; });
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function buildCard(b, activeCategory){
+    var isHidden = !!hiddenSet[b.id];
+    var primaryCat = b.categories[0];
+    var spineColor = catColor[activeCategory && b.categories.indexOf(activeCategory) >= 0 ? activeCategory : primaryCat] || '#9c581c';
+
+    var a = el('a', 'card' + (isHidden ? ' dim' : ''));
+    a.href = b.href;
+    a.setAttribute('data-book-id', b.id);
+    a.style.setProperty('--spine', spineColor);
+
+    var x = el('span', 'x', isHidden ? '↺' : '✕');
+    x.title = isHidden ? '恢復顯示' : '從書架隱藏（僅此瀏覽器，不刪原檔）';
+    x.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if (hiddenSet[b.id]) delete hiddenSet[b.id]; else hiddenSet[b.id] = true;
+      var n = saveHidden();
+      if (n === 0) state.manageHidden = false;
+      renderAll();
+    });
+    a.appendChild(x);
+
+    a.appendChild(el('div', 'ct', b.title));
+    if (b.subtitle) a.appendChild(el('div', 'cs', b.subtitle));
+
+    var foot = el('div', 'card-foot');
+
+    // Tags: in 'all' view show secondary tags; in filtered/search view show all other categories
+    var tagList = [];
+    if (hasRealCats) {
+      if (state.filter === '__all__' && !state.query) {
+        tagList = b.categories.slice(1);
+      } else {
+        tagList = b.categories.filter(function(c){ return c !== activeCategory; });
+      }
+    }
+    if (tagList.length) {
+      var tagsWrap = el('div', 'tags');
+      tagList.forEach(function(catName){
+        var t = el('span', 'tag');
+        var td = el('span', 'tag-dot');
+        td.style.setProperty('--tdot', catColor[catName] || '#8d8373');
+        t.appendChild(td);
+        t.appendChild(document.createTextNode(catName));
+        t.title = '篩選「' + catName + '」';
+        t.addEventListener('click', function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          setFilter(catName);
+        });
+        tagsWrap.appendChild(t);
+      });
+      foot.appendChild(tagsWrap);
+    }
+
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', 'cm', b.count + ' 篇'));
+
+    var pr = progressMap[b.id];
+    var prog = el('div', 'prog');
+    if (pr) {
+      prog.classList.add('on');
+      if (pr.pct < 0) {
+        prog.classList.add('nobar');
+        prog.appendChild(el('span', 'ptxt', '閱讀中'));
+      } else {
+        if (pr.done) prog.classList.add('done');
+        var pbar = el('span', 'pbar');
+        var fill = el('i');
+        fill.style.width = pr.pct + '%';
+        pbar.appendChild(fill);
+        prog.appendChild(pbar);
+        prog.appendChild(el('span', 'ptxt', pr.done ? '已讀完' : (pr.pct + '%')));
+        prog.title = '讀到第 ' + (pr.idx + 1) + ' / ' + pr.total + ' 篇';
+      }
+      meta.appendChild(prog);
+    }
+    foot.appendChild(meta);
+    a.appendChild(foot);
+    return a;
+  }
+
+  function renderContinue(){
+    contGrid.innerHTML = '';
+    var inProg = DATA.books.filter(function(b){
+      if (hiddenSet[b.id]) return false;
+      var pr = progressMap[b.id];
+      return pr && !pr.done;
+    });
+    var statReadSep = document.getElementById('stat-read-sep');
+    var statReadWrap = document.getElementById('stat-read-wrap');
+    var statReading = document.getElementById('stat-reading');
+    if (inProg.length) {
+      statReadSep.hidden = false;
+      statReadWrap.hidden = false;
+      statReading.textContent = String(inProg.length);
+    } else {
+      statReadSep.hidden = true;
+      statReadWrap.hidden = true;
+    }
+
+    if (!inProg.length || state.filter !== '__all__' || state.query) {
+      contWrap.hidden = true;
       return;
     }
-    var pct = Math.round((idx + 1) / ids.length * 100);
-    if (fill) fill.style.width = pct + '%';
-    if (txt) txt.textContent = '進度 ' + pct + '%';
-    prog.title = '讀到第 ' + (idx + 1) + ' / ' + ids.length + ' 篇';
-    prog.classList.add('on');
-    if (pct >= 100) prog.classList.add('done');
+    contWrap.hidden = false;
+    inProg.slice(0, 6).forEach(function(b){
+      var pr = progressMap[b.id];
+      var a = el('a', 'continue-card');
+      a.href = b.href;
+      a.style.setProperty('--spine', catColor[b.categories[0]] || '#9c581c');
+      a.appendChild(el('div', 'continue-ct', b.title));
+      var bar = el('span', 'pbar');
+      var fill = el('i');
+      fill.style.width = (pr.pct < 0 ? 15 : pr.pct) + '%';
+      bar.appendChild(fill);
+      a.appendChild(bar);
+      var m = el('div', 'continue-meta');
+      m.appendChild(el('span', '', pr.pct < 0 ? '閱讀中' : ('第 ' + (pr.idx + 1) + ' / ' + pr.total + ' 篇（' + pr.pct + '%）')));
+      m.appendChild(el('span', '', '繼續 →'));
+      a.appendChild(m);
+      contGrid.appendChild(a);
+    });
+  }
+
+  function renderNav(){
+    var visibleBooks = DATA.books.filter(isVisibleBook);
+    var readingCount = visibleBooks.filter(function(b){ return !!progressMap[b.id]; }).length;
+    var hiddenCount = Object.keys(hiddenSet).filter(function(k){ return hiddenSet[k]; }).length;
+
+    // Desktop rail views
+    railViews.innerHTML = '';
+    var views = [{ id: '__all__', label: '全部書籍', count: visibleBooks.length, dot: null }];
+    if (readingCount > 0) {
+      views.push({ id: '__reading__', label: '閱讀中／已讀', count: readingCount, dot: '#a68247' });
+    }
+    views.forEach(function(v){
+      var btn = el('button', 'nav-item' + (state.filter === v.id && !state.query ? ' active' : ''));
+      btn.type = 'button';
+      var left = el('span', 'nav-left');
+      if (v.dot) {
+        var d = el('span', 'dot');
+        d.style.setProperty('--dot', v.dot);
+        left.appendChild(d);
+      }
+      left.appendChild(el('span', 'nav-text', v.label));
+      btn.appendChild(left);
+      btn.appendChild(el('span', 'nav-cnt', String(v.count)));
+      btn.addEventListener('click', function(){ setFilter(v.id); });
+      railViews.appendChild(btn);
+    });
+
+    // Desktop rail categories & mobile chips
+    railCats.innerHTML = '';
+    mobileChips.innerHTML = '';
+
+    function addMobileChip(id, label, count, color){
+      var c = el('button', 'chip' + (state.filter === id && !state.query ? ' active' : ''));
+      c.type = 'button';
+      if (color && !(state.filter === id && !state.query)) {
+        var d = el('span', 'dot');
+        d.style.setProperty('--dot', color);
+        c.appendChild(d);
+      }
+      c.appendChild(document.createTextNode(label));
+      c.appendChild(el('span', 'chip-cnt', String(count)));
+      c.addEventListener('click', function(){ setFilter(id); });
+      mobileChips.appendChild(c);
+    }
+
+    addMobileChip('__all__', '全部', visibleBooks.length, null);
+    if (readingCount > 0) addMobileChip('__reading__', '閱讀中', readingCount, '#a68247');
+
+    if (hasRealCats) {
+      DATA.categories.forEach(function(cat){
+        var cnt = visibleBooks.filter(function(b){ return b.categories.indexOf(cat.name) >= 0; }).length;
+        if (cnt === 0) return;
+        var btn = el('button', 'nav-item' + (state.filter === cat.name && !state.query ? ' active' : ''));
+        btn.type = 'button';
+        var left = el('span', 'nav-left');
+        var d = el('span', 'dot');
+        d.style.setProperty('--dot', cat.color);
+        left.appendChild(d);
+        left.appendChild(el('span', 'nav-text', cat.name));
+        btn.appendChild(left);
+        btn.appendChild(el('span', 'nav-cnt', String(cnt)));
+        btn.addEventListener('click', function(){ setFilter(cat.name); });
+        railCats.appendChild(btn);
+
+        addMobileChip(cat.name, cat.name, cnt, cat.color);
+      });
+    }
+
+    // Hidden manage toggle
+    btnHidden.hidden = (hiddenCount === 0);
+    if (mBtnHidden) mBtnHidden.hidden = (hiddenCount === 0);
+    if (hiddenCount > 0) {
+      var hLabel = state.manageHidden ? '完成管理' : ('已隱藏 (' + hiddenCount + ')');
+      btnHidden.textContent = hLabel;
+      btnHidden.classList.toggle('active', state.manageHidden);
+      if (mBtnHidden) {
+        mBtnHidden.textContent = state.manageHidden ? '完成' : ('隱藏 ' + hiddenCount);
+        mBtnHidden.classList.toggle('active', state.manageHidden);
+      }
+    }
+
+    // Stats book count reflects visible books
+    document.getElementById('stat-books').textContent = String(visibleBooks.length);
+  }
+
+  function renderMain(){
+    root.innerHTML = '';
+    var q = state.query.trim().toLowerCase();
+    var visibleBooks = DATA.books.filter(isVisibleBook);
+
+    // Search mode
+    if (q) {
+      var hits = visibleBooks.filter(function(b){ return matchesQuery(b, q); });
+      var banner = el('div', 'view-banner');
+      var h2 = el('h2', 'view-banner-title');
+      h2.appendChild(el('span', 'view-banner-bar'));
+      h2.appendChild(document.createTextNode('搜尋：「' + state.query.trim() + '」'));
+      banner.appendChild(h2);
+      var bmeta = el('div', 'view-banner-meta');
+      bmeta.appendChild(el('span', '', '找到 ' + hits.length + ' 本'));
+      var clr = el('button', 'tool-btn', '清除搜尋');
+      clr.type = 'button';
+      clr.addEventListener('click', clearSearch);
+      bmeta.appendChild(clr);
+      banner.appendChild(bmeta);
+      root.appendChild(banner);
+
+      if (!hits.length) {
+        var empty = el('div', 'empty');
+        empty.appendChild(el('p', '', '沒有符合條件的書籍。'));
+        var reset = el('button', 'tool-btn', '回到全部書籍');
+        reset.type = 'button';
+        reset.addEventListener('click', clearSearch);
+        empty.appendChild(reset);
+        root.appendChild(empty);
+        return;
+      }
+      var grid = el('div', 'grid');
+      hits.forEach(function(b){ grid.appendChild(buildCard(b, null)); });
+      root.appendChild(grid);
+      return;
+    }
+
+    // Reading progress filter
+    if (state.filter === '__reading__') {
+      var reading = visibleBooks.filter(function(b){ return !!progressMap[b.id]; });
+      var rb = el('div', 'view-banner');
+      var rh = el('h2', 'view-banner-title');
+      var rbar = el('span', 'view-banner-bar');
+      rbar.style.setProperty('--spine', '#a68247');
+      rh.appendChild(rbar);
+      rh.appendChild(document.createTextNode('閱讀中與已讀完'));
+      rb.appendChild(rh);
+      var rm = el('div', 'view-banner-meta');
+      rm.appendChild(el('span', '', reading.length + ' 本'));
+      var back = el('button', 'tool-btn', '← 全部書籍');
+      back.type = 'button';
+      back.addEventListener('click', function(){ setFilter('__all__'); });
+      rm.appendChild(back);
+      rb.appendChild(rm);
+      root.appendChild(rb);
+
+      if (!reading.length) {
+        var re = el('div', 'empty');
+        re.appendChild(el('p', '', '目前沒有閱讀紀錄。點開任一本書開始閱讀後，進度會自動顯示在這裡。'));
+        root.appendChild(re);
+        return;
+      }
+      var rg = el('div', 'grid');
+      reading.forEach(function(b){ rg.appendChild(buildCard(b, null)); });
+      root.appendChild(rg);
+      return;
+    }
+
+    // Single category filter (shows Primary books + Cross-disciplinary Secondary books)
+    if (state.filter !== '__all__') {
+      var cat = state.filter;
+      var color = catColor[cat] || '#9c581c';
+      var primary = visibleBooks.filter(function(b){ return b.categories[0] === cat; });
+      var secondary = visibleBooks.filter(function(b){
+        return b.categories[0] !== cat && b.categories.indexOf(cat) >= 0;
+      });
+
+      var cb = el('div', 'view-banner');
+      var ch = el('h2', 'view-banner-title');
+      var cbar = el('span', 'view-banner-bar');
+      cbar.style.setProperty('--spine', color);
+      ch.appendChild(cbar);
+      ch.appendChild(document.createTextNode(cat));
+      cb.appendChild(ch);
+
+      var cm = el('div', 'view-banner-meta');
+      var desc = primary.length + ' 本核心';
+      if (secondary.length) desc += ' · ' + secondary.length + ' 本跨領域收錄';
+      cm.appendChild(el('span', '', desc));
+      var bbtn = el('button', 'tool-btn', '← 全部書架');
+      bbtn.type = 'button';
+      bbtn.addEventListener('click', function(){ setFilter('__all__'); });
+      cm.appendChild(bbtn);
+      cb.appendChild(cm);
+      root.appendChild(cb);
+
+      if (!primary.length && !secondary.length) {
+        var ce = el('div', 'empty');
+        ce.appendChild(el('p', '', '此分類下沒有顯示中的書籍。'));
+        root.appendChild(ce);
+        return;
+      }
+      if (primary.length) {
+        var pg = el('div', 'grid');
+        primary.forEach(function(b){ pg.appendChild(buildCard(b, cat)); });
+        root.appendChild(pg);
+      }
+      if (secondary.length) {
+        root.appendChild(el('div', 'sub-sec-label', '跨領域相關書籍'));
+        var sg = el('div', 'grid');
+        secondary.forEach(function(b){
+          var card = buildCard(b, cat);
+          card.classList.add('secondary');
+          sg.appendChild(card);
+        });
+        root.appendChild(sg);
+      }
+      return;
+    }
+
+    // Default 'All' mode: grouped by primary category (no duplicate cards!)
+    var shownAny = false;
+    DATA.categories.forEach(function(cat){
+      var items = visibleBooks.filter(function(b){ return b.categories[0] === cat.name; });
+      if (!items.length) return;
+      shownAny = true;
+      var crossCount = visibleBooks.filter(function(b){
+        return b.categories[0] !== cat.name && b.categories.indexOf(cat.name) >= 0;
+      }).length;
+
+      var sec = el('section', 'shelf-sec');
+      sec.setAttribute('data-cat', cat.name);
+
+      if (hasRealCats) {
+        var bar = el('div', 'sec-bar');
+        bar.style.setProperty('--spine', cat.color);
+        var h2 = el('h2', 'sec-title');
+        h2.appendChild(el('span', 'sec-dot'));
+        h2.appendChild(document.createTextNode(cat.name));
+        h2.appendChild(el('span', 'sec-cnt', String(items.length)));
+        bar.appendChild(h2);
+
+        if (crossCount > 0) {
+          var more = el('button', 'sec-more', '含跨領域共 ' + (items.length + crossCount) + ' 本 →');
+          more.type = 'button';
+          more.addEventListener('click', function(){ setFilter(cat.name); });
+          bar.appendChild(more);
+        }
+        sec.appendChild(bar);
+      }
+
+      var grid = el('div', 'grid');
+      items.forEach(function(b){ grid.appendChild(buildCard(b, null)); });
+      sec.appendChild(grid);
+      root.appendChild(sec);
+    });
+
+    if (!shownAny) {
+      var ae = el('div', 'empty');
+      ae.appendChild(el('p', '', '書架上所有書籍都已隱藏。'));
+      var unhide = el('button', 'tool-btn', '顯示已隱藏的書');
+      unhide.type = 'button';
+      unhide.addEventListener('click', function(){ state.manageHidden = true; renderAll(); });
+      ae.appendChild(unhide);
+      root.appendChild(ae);
+    }
+  }
+
+  function syncSearchUI(){
+    if (dSearch.value !== state.query) dSearch.value = state.query;
+    if (mSearch.value !== state.query) mSearch.value = state.query;
+    dSearchWrap.classList.toggle('has-q', !!state.query);
+    mSearchWrap.classList.toggle('has-q', !!state.query);
+  }
+
+  function setFilter(cat){
+    state.filter = cat;
+    state.query = '';
+    syncSearchUI();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function clearSearch(){
+    state.query = '';
+    syncSearchUI();
+    renderAll();
+  }
+
+  function onSearchInput(val){
+    state.query = val;
+    syncSearchUI();
+    renderAll();
+  }
+
+  function renderAll(){
+    applyTheme();
+    applyView();
+    renderNav();
+    renderContinue();
+    renderMain();
+  }
+
+  dSearch.addEventListener('input', function(){ onSearchInput(dSearch.value); });
+  mSearch.addEventListener('input', function(){ onSearchInput(mSearch.value); });
+  dClear.addEventListener('click', function(){ clearSearch(); dSearch.focus(); });
+  mClear.addEventListener('click', function(){ clearSearch(); mSearch.focus(); });
+
+  function toggleView(){
+    state.view = (state.view === 'list') ? 'grid' : 'list';
+    storageSet(VIEW_KEY, state.view);
+    applyView();
+  }
+  function toggleTheme(){
+    state.theme = (state.theme === 'dark') ? 'light' : 'dark';
+    storageSet(THEME_KEY, state.theme);
+    applyTheme();
+  }
+  if (btnView) btnView.addEventListener('click', toggleView);
+  if (mBtnView) mBtnView.addEventListener('click', toggleView);
+  if (btnTheme) btnTheme.addEventListener('click', toggleTheme);
+  if (mBtnTheme) mBtnTheme.addEventListener('click', toggleTheme);
+  function toggleManageHidden(){
+    state.manageHidden = !state.manageHidden;
+    renderAll();
+  }
+  if (btnHidden) btnHidden.addEventListener('click', toggleManageHidden);
+  if (mBtnHidden) mBtnHidden.addEventListener('click', toggleManageHidden);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== dSearch && document.activeElement !== mSearch && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      var target = (window.innerWidth <= 960) ? mSearch : dSearch;
+      target.focus();
+      target.select();
+    } else if (e.key === 'Escape') {
+      if (state.query) clearSearch();
+      else if (state.filter !== '__all__') setFilter('__all__');
+      if (document.activeElement === dSearch || document.activeElement === mSearch) {
+        document.activeElement.blur();
+      }
+    }
   });
 
-  render();
+  renderAll();
 })();
 </script>
 </body>

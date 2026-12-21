@@ -6,223 +6,1351 @@
 <title>書架</title>
 <link rel="icon" href="data:,">
 <style>
-body{margin:0;background:#f7f2e9;color:#2f2b24;font-family:-apple-system,"PingFang TC",sans-serif;
- min-height:100vh;padding:40px 20px 80px;box-sizing:border-box}
-.wrap{max-width:880px;margin:0 auto}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:#8d8474;font-size:13px;margin:0 0 28px}
-h2{font-size:14px;color:#8d8474;font-weight:600;letter-spacing:.05em;margin:34px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{position:relative;display:block;background:#fffdf8;border:1px solid #e2d9c6;border-radius:12px;
- padding:18px 30px 18px 18px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s,opacity .12s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.07)}
-.card.dim{opacity:.5}
-.x{position:absolute;top:7px;right:8px;width:22px;height:22px;line-height:21px;text-align:center;
- border-radius:6px;color:#c3b9a4;font-size:13px;cursor:pointer;user-select:none;
- transition:background .12s,color .12s}
-.x:hover{background:#efe8d7;color:#a05a17}
-.ct{font-weight:700;font-size:16px;margin-bottom:2px}
-.cs{font-size:12.5px;color:#8d8474;margin-bottom:10px}
-.cm{font-size:12px;color:#6f6759;margin-top:3px}
-.muted{color:#8d8474}
-.warn{color:#a05a17;font-weight:600}
-.shelf-actions{margin-top:14px;min-height:1px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 12px}
-.sec-head h2{margin:0}
-.shelf-btn{background:#fffdf8;border:1px solid #e2d9c6;border-radius:8px;color:#6f6759;
- font-size:12.5px;padding:6px 13px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.shelf-btn:hover{background:#efe8d7;color:#a05a17}
-.grid.list{display:block}
-.grid.list .card{display:flex;align-items:center;gap:12px;padding:11px 32px 11px 16px;margin-bottom:8px}
-.grid.list .card:hover{transform:none}
-.grid.list .ct{font-size:14px;margin:0;flex:0 0 auto}
-.grid.list .cs{margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid.list .meta{flex:0 0 auto;display:flex;gap:14px;margin:0;text-align:right}
-.grid.list .meta .cm{margin:0;white-space:nowrap}
-@media (max-width:520px){.grid.list .cs{display:none}.grid.list .meta{gap:10px}}
-.prog{display:none;margin-top:11px}
-.prog.on{display:block}
-.pbar{display:block;height:4px;background:#ece3d2;border-radius:3px;overflow:hidden}
-.pbar > i{display:block;height:100%;width:0;background:#a9874e;border-radius:3px;transition:width .3s}
-.ptxt{display:block;font-size:11px;color:#8d8474;margin-top:4px}
-.prog.done .pbar > i{background:#7d9460}
+:root{
+  --bg:#f7f2e9;
+  --surface:#fffdf8;
+  --surface-hover:#ffffff;
+  --surface-tint:#f1eadc;
+  --border:#e4dbc8;
+  --border-soft:#eee6d6;
+  --ink:#242019;
+  --ink-2:#5f574b;
+  --muted:#8d8373;
+  --accent:#9c581c;
+  --accent-soft:#f3e6d3;
+  --bar-bg:#ebe2d1;
+  --bar-fill:#a68247;
+  --bar-done:#64804b;
+  --shadow:0 2px 8px rgba(36,32,25,.04);
+  --shadow-hover:0 10px 26px rgba(36,32,25,.08);
+  --serif:"Songti TC","STSong","Noto Serif TC",Georgia,serif;
+  --sans:-apple-system,"PingFang TC","Helvetica Neue",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#191815;
+  --surface:#23211d;
+  --surface-hover:#292621;
+  --surface-tint:#2c2822;
+  --border:#363129;
+  --border-soft:#2c2821;
+  --ink:#ebe5da;
+  --ink-2:#b7ae9f;
+  --muted:#8a8275;
+  --accent:#d49752;
+  --accent-soft:#352b1f;
+  --bar-bg:#332e26;
+  --bar-fill:#c99d59;
+  --bar-done:#82a564;
+  --shadow:0 2px 10px rgba(0,0,0,.25);
+  --shadow-hover:0 10px 26px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  max-width:1240px;
+  margin:0 auto;
+  padding:36px 28px 88px;
+}
+
+/* Editorial Masthead */
+.masthead{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  padding-bottom:22px;
+  margin-bottom:28px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.brand h1{
+  font-family:var(--serif);
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:.06em;
+  margin:0 0 5px;
+  line-height:1.2;
+}
+.brand .sub{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.stats{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  font-size:12.5px;
+  color:var(--ink-2);
+  flex-wrap:wrap;
+}
+.stat-pill{
+  display:inline-flex;
+  align-items:baseline;
+  gap:5px;
+}
+.stat-pill strong{
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.stat-sep{color:var(--muted);opacity:.45}
+
+/* Two-column editorial catalog layout */
+.layout{
+  display:grid;
+  grid-template-columns:236px minmax(0,1fr);
+  gap:36px;
+  align-items:start;
+}
+.layout.no-cats{
+  grid-template-columns:minmax(0,1fr);
+}
+.layout.no-cats .rail{display:none}
+
+/* Sticky Left Index Rail */
+.rail{
+  position:sticky;
+  top:24px;
+  max-height:calc(100vh - 48px);
+  overflow-y:auto;
+  padding-right:4px;
+}
+.rail::-webkit-scrollbar{width:5px}
+.rail::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+.search-box{
+  position:relative;
+  margin-bottom:18px;
+}
+.search-box input{
+  width:100%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 32px 9px 32px;
+  font-size:13px;
+  color:var(--ink);
+  font-family:inherit;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-box input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.search-ico{
+  position:absolute;
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:13px;
+  pointer-events:none;
+}
+.search-kbd{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:11px;
+  color:var(--muted);
+  background:var(--surface-tint);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:0 5px;
+  line-height:17px;
+  pointer-events:none;
+}
+.search-clear{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  cursor:pointer;
+  padding:2px 5px;
+  border-radius:5px;
+  display:none;
+}
+.search-clear:hover{background:var(--surface-tint);color:var(--accent)}
+.search-box.has-q .search-kbd{display:none}
+.search-box.has-q .search-clear{display:block}
+
+.rail-group{margin-bottom:18px}
+.rail-label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  color:var(--muted);
+  padding:0 10px 7px;
+  text-transform:uppercase;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--ink-2);
+  font-family:inherit;
+  font-size:13px;
+  padding:7px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  text-align:left;
+  transition:background .12s,color .12s;
+}
+.nav-item:hover{background:var(--surface-tint);color:var(--ink)}
+.nav-item.active{
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:600;
+  box-shadow:var(--shadow);
+  outline:1px solid var(--border);
+}
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.nav-text{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex:0 0 8px;
+  background:var(--dot,var(--muted));
+}
+.nav-cnt{
+  font-size:11.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  flex:0 0 auto;
+}
+.nav-item.active .nav-cnt{color:var(--accent);font-weight:600}
+
+.rail-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+.tool-btn{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--ink-2);
+  font-size:12px;
+  padding:6px 11px;
+  cursor:pointer;
+  font-family:inherit;
+  white-space:nowrap;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.tool-btn:hover{background:var(--surface-tint);color:var(--accent);border-color:var(--border)}
+.tool-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+/* Mobile Controls (hidden on desktop) */
+.mobile-bar{display:none;margin-bottom:20px}
+.mobile-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.mobile-top .search-box{flex:1;min-width:0;margin:0}
+.mobile-chips{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:6px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mobile-chips::-webkit-scrollbar{display:none}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex:0 0 auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12.5px;
+  color:var(--ink-2);
+  font-family:inherit;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.chip.active{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+  font-weight:600;
+}
+.chip .chip-cnt{opacity:.7;font-size:11px}
+
+/* Continue Reading Strip */
+.continue-wrap{
+  margin-bottom:34px;
+  padding:16px 18px 18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.continue-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.continue-title{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin:0;
+}
+.continue-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:12px;
+}
+.continue-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-left:3px solid var(--spine,var(--accent));
+  text-decoration:none;
+  color:inherit;
+  transition:transform .12s,border-color .12s;
+}
+.continue-card:hover{transform:translateY(-1px);border-color:var(--border)}
+.continue-ct{font-size:14px;font-weight:700;line-height:1.35}
+.continue-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  color:var(--muted);
+}
+
+/* Active View Header (when filtered or searching) */
+.view-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:14px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.view-banner-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:700;
+  margin:0;
+}
+.view-banner-bar{
+  width:5px;
+  height:22px;
+  border-radius:3px;
+  background:var(--spine,var(--accent));
+}
+.view-banner-meta{
+  font-size:12.5px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Shelf Sections */
+.shelf-sec{margin-bottom:38px}
+.shelf-sec:last-child{margin-bottom:12px}
+.sec-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 15px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--border-soft);
+}
+.sec-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.sec-dot{
+  width:4px;
+  height:16px;
+  border-radius:2px;
+  background:var(--spine,var(--accent));
+  flex:0 0 4px;
+}
+.sec-cnt{
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+  background:var(--surface-tint);
+  padding:1px 7px;
+  border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.sec-more{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-family:inherit;
+  cursor:pointer;
+  padding:3px 7px;
+  border-radius:6px;
+  transition:color .12s,background .12s;
+}
+.sec-more:hover{color:var(--accent);background:var(--surface-tint)}
+
+.sub-sec-label{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--muted);
+  margin:26px 0 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sub-sec-label::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--border-soft);
+}
+
+/* Book Cards Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:18px;
+}
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:4px solid var(--spine,var(--accent));
+  border-radius:4px 12px 12px 4px;
+  padding:18px 20px 15px 18px;
+  text-decoration:none;
+  color:inherit;
+  box-shadow:var(--shadow);
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease,opacity .14s ease;
+  min-height:152px;
+}
+.card:hover{
+  transform:translateY(-2px);
+  background:var(--surface-hover);
+  box-shadow:var(--shadow-hover);
+}
+.card.dim{opacity:.48}
+.card.secondary{border-left-style:solid;border-left-width:4px}
+
+.x{
+  position:absolute;
+  top:9px;
+  right:9px;
+  width:24px;
+  height:24px;
+  line-height:23px;
+  text-align:center;
+  border-radius:6px;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+  user-select:none;
+  opacity:0;
+  transition:opacity .12s,background .12s,color .12s;
+}
+.card:hover .x,.card:focus-within .x,.card.dim .x{opacity:1}
+.x:hover{background:var(--surface-tint);color:var(--accent)}
+@media (hover:none){.x{opacity:.7}}
+
+.ct{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:17.5px;
+  line-height:1.35;
+  margin:0 22px 6px 0;
+  letter-spacing:.01em;
+}
+.cs{
+  font-size:12.8px;
+  color:var(--ink-2);
+  line-height:1.5;
+  margin:0 0 14px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card-foot{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.tags:empty{display:none}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:11px;
+  color:var(--ink-2);
+  background:var(--surface-tint);
+  border:1px solid var(--border-soft);
+  border-radius:999px;
+  padding:1px 8px;
+  cursor:pointer;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.tag:hover{
+  background:var(--accent-soft);
+  color:var(--accent);
+  border-color:var(--border);
+}
+.tag-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--tdot,var(--muted));
+}
+.meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11.8px;
+  color:var(--muted);
+}
+.cm{font-variant-numeric:tabular-nums}
+.prog{display:none}
+.prog.on{display:flex;align-items:center;gap:8px}
+.pbar{
+  flex:1;
+  height:4px;
+  background:var(--bar-bg);
+  border-radius:3px;
+  overflow:hidden;
+  min-width:56px;
+}
+.pbar > i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--bar-fill);
+  border-radius:3px;
+  transition:width .3s;
+}
+.ptxt{
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.prog.done .pbar > i{background:var(--bar-done)}
+.prog.done .ptxt{color:var(--bar-done);font-weight:600}
 .prog.nobar .pbar{display:none}
-.grid.list .prog{flex:0 0 auto;margin:0;order:3}
-.grid.list .prog.on{display:flex;align-items:center;gap:7px}
-.grid.list .meta{order:4}
-.grid.list .pbar{width:46px}
-.grid.list .ptxt{margin:0;white-space:nowrap}
-.panel{background:#fffdf8;border:1px solid #e2d9c6;border-radius:12px;padding:8px 18px}
-.fr{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid #efe8d7}
-.fr:last-child{border-bottom:none}
-.fr.ok span:last-child{color:#5a7a4a}
-.fr.warn span:last-child{color:#a05a17;font-weight:600}
-.fr.info span:last-child{color:#8d8474}
-.foot{margin-top:30px;font-size:12px;color:#8d8474}
-code{background:#efe8d7;border-radius:4px;padding:1px 5px;font-size:11.5px}
+
+/* List View */
+.view-list .grid{display:flex;flex-direction:column;gap:8px}
+.view-list .card{
+  flex-direction:row;
+  align-items:center;
+  gap:14px;
+  min-height:0;
+  padding:12px 36px 12px 16px;
+  border-radius:4px 10px 10px 4px;
+}
+.view-list .card:hover{transform:none}
+.view-list .ct{
+  font-family:var(--sans);
+  font-size:14.5px;
+  margin:0;
+  flex:0 0 auto;
+  min-width:140px;
+}
+.view-list .cs{
+  margin:0;
+  flex:1 1 auto;
+  -webkit-line-clamp:1;
+  font-size:12.5px;
+}
+.view-list .card-foot{
+  margin-top:0;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+}
+.view-list .tags{flex-wrap:nowrap}
+.view-list .pbar{width:48px;flex:0 0 48px}
+.view-list .x{top:50%;transform:translateY(-50%)}
+
+/* Empty State */
+.empty{
+  text-align:center;
+  padding:56px 20px;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px dashed var(--border);
+  border-radius:14px;
+}
+.empty p{margin:0 0 14px;font-size:14px}
+
+.foot{
+  margin-top:44px;
+  padding-top:16px;
+  border-top:1px solid var(--border-soft);
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+@media (max-width:960px){
+  .page{padding:24px 18px 64px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  .mobile-bar{display:block}
+  .brand h1{font-size:25px}
+  .view-list .tags{display:none}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  .view-list .cs{display:none}
+  .view-list .ct{min-width:0;flex:1}
+}
 </style>
 </head>
-<body><div class="wrap">
-<h1>書架</h1>
-<p class="sub">個人書庫</p>
-<div class="sec-head"><h2>書</h2><button id="toggle-view" class="shelf-btn" type="button">☰ 清單</button></div>
-<div class="grid">
-<a class="card" href="web/index.html" data-book-id="aiib"><span class="x" title="從書架隱藏">✕</span><div class="ct">從後端到 AI Infra</div><div class="cs">LLM 推論基礎設施工程</div><div class="meta"><div class="cm">22 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/tlaplus/web/index.html" data-book-id="tla"><span class="x" title="從書架隱藏">✕</span><div class="ct">把系統寫成定理</div><div class="cs">TLA+ 與形式化方法</div><div class="meta"><div class="cm">22 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/calculus/web/index.html" data-book-id="calc"><span class="x" title="從書架隱藏">✕</span><div class="ct">馴服無限</div><div class="cs">微積分的直覺與驚嘆</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/trig/web/index.html" data-book-id="trig"><span class="x" title="從書架隱藏">✕</span><div class="ct">圓的影子</div><div class="cs">三角函數作為旋轉與週期的語言</div><div class="meta"><div class="cm">18 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/software-history/web/index.html" data-book-id="swhist"><span class="x" title="從書架隱藏">✕</span><div class="ct">複雜度守恆</div><div class="cs">軟體發展史的工程師讀法</div><div class="meta"><div class="cm">24 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/probability/web/index.html" data-book-id="prob"><span class="x" title="從書架隱藏">✕</span><div class="ct">馴服隨機</div><div class="cs">機率與統計的直覺與驚嘆</div><div class="meta"><div class="cm">27 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/linear-algebra/web/index.html" data-book-id="linalg"><span class="x" title="從書架隱藏">✕</span><div class="ct">矩陣是動詞</div><div class="cs">線性代數作為空間變換的直覺與驚嘆</div><div class="meta"><div class="cm">25 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/model-labs/web/index.html" data-book-id="labs"><span class="x" title="從書架隱藏">✕</span><div class="ct">藍圖之外</div><div class="cs">同一套 Transformer，八家大模型為何各擅勝場</div><div class="meta"><div class="cm">24 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/attention/web/index.html" data-book-id="attn"><span class="x" title="從書架隱藏">✕</span><div class="ct">注意力機制的原理</div><div class="cs">直覺、機制與理論</div><div class="meta"><div class="cm">27 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/systems-failure/web/index.html" data-book-id="fail"><span class="x" title="從書架隱藏">✕</span><div class="ct">正常意外</div><div class="cs">複雜系統如何崩壞，以及一個工程師該怕什麼</div><div class="meta"><div class="cm">26 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/queueing/web/index.html" data-book-id="queue"><span class="x" title="從書架隱藏">✕</span><div class="ct">等待的數學</div><div class="cs">排隊理論</div><div class="meta"><div class="cm">26 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/set-theory/web/index.html" data-book-id="sets"><span class="x" title="從書架隱藏">✕</span><div class="ct">不只一種無限</div><div class="cs">集合論與無限的直覺與驚嘆</div><div class="meta"><div class="cm">23 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/game-theory/web/index.html" data-book-id="game"><span class="x" title="從書架隱藏">✕</span><div class="ct">當理性互相碰撞</div><div class="cs">賽局理論的直覺與驚嘆</div><div class="meta"><div class="cm">22 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/chaos-d/web/index.html" data-book-id="chaos-d"><span class="x" title="從書架隱藏">✕</span><div class="ct">蝴蝶的鐵律</div><div class="cs">混沌理論的直覺與驚嘆</div><div class="meta"><div class="cm">23 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/expertise/web/index.html" data-book-id="expert"><span class="x" title="從書架隱藏">✕</span><div class="ct">專家是怎麼煉成的</div><div class="cs">一萬小時的真相與刻意練習的科學</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/memory/web/index.html" data-book-id="mem"><span class="x" title="從書架隱藏">✕</span><div class="ct">大腦怎麼編造過去</div><div class="cs">記憶作為重建的科學</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/sleep/web/index.html" data-book-id="sleep"><span class="x" title="從書架隱藏">✕</span><div class="ct">大腦每晚的維護工作</div><div class="cs">睡眠的科學</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/addiction/web/index.html" data-book-id="addct"><span class="x" title="從書架隱藏">✕</span><div class="ct">大腦被劫持</div><div class="cs">成癮的機制</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/number-theory/web/index.html" data-book-id="primes"><span class="x" title="從書架隱藏">✕</span><div class="ct">乘法的原子</div><div class="cs">數論與質數的直覺與驚嘆</div><div class="meta"><div class="cm">24 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/godel/web/index.html" data-book-id="godel"><span class="x" title="從書架隱藏">✕</span><div class="ct">這句話無法被證明</div><div class="cs">哥德爾不完備的直覺與驚嘆</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/fallacies-biases/web/index.html" data-book-id="bias"><span class="x" title="從書架隱藏">✕</span><div class="ct">思考的陷阱</div><div class="cs">邏輯謬誤與認知偏誤的直覺與驚嘆</div><div class="meta"><div class="cm">24 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/scientific-method/web/index.html" data-book-id="scimethod"><span class="x" title="從書架隱藏">✕</span><div class="ct">如何不騙自己</div><div class="cs">科學方法的直覺與驚嘆</div><div class="meta"><div class="cm">22 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/decision-rationality/web/index.html" data-book-id="decide"><span class="x" title="從書架隱藏">✕</span><div class="ct">在不確定中下注</div><div class="cs">決策與理性的直覺與驚嘆</div><div class="meta"><div class="cm">22 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/backend-mechanisms/web/index.html" data-book-id="mech"><span class="x" title="從書架隱藏">✕</span><div class="ct">機制之下</div><div class="cs">後端與分散式系統如何運作、為何如此</div><div class="meta"><div class="cm">142 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/paradoxes/web/index.html" data-book-id="pdox"><span class="x" title="從書架隱藏">✕</span><div class="ct">沒說出口的那句</div><div class="cs">反直覺難題與它們藏起來的假設</div><div class="meta"><div class="cm">30 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/question-genesis/web/index.html" data-book-id="qgen"><span class="x" title="從書架隱藏">✕</span><div class="ct">問題誕生之前</div><div class="cs">從理所當然到值得追問</div><div class="meta"><div class="cm">26 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/vuln-hunting/web/index.html" data-book-id="vuln"><span class="x" title="從書架隱藏">✕</span><div class="ct">邊界失守</div><div class="cs">從後端系統到獨立漏洞挖掘與資安工程</div><div class="meta"><div class="cm">42 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/enterprise-agents/web/index.html" data-book-id="eagent"><span class="x" title="從書架隱藏">✕</span><div class="ct">企業級 Agent 工程</div><div class="cs">用 Claude API 打造可上線、可觀測、可控成本的代理系統</div><div class="meta"><div class="cm">14 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/experimental-design/web/index.html" data-book-id="expdes"><span class="x" title="從書架隱藏">✕</span><div class="ct">干預的藝術</div><div class="cs">實驗的本質、設計譜系與跨產業地圖</div><div class="meta"><div class="cm">19 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/productive-wrongness/web/index.html" data-book-id="wrong"><span class="x" title="從書架隱藏">✕</span><div class="ct">錯誤理論的解剖</div><div class="cs">那些非常合理、卻錯了幾百年的理論</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/persuasion-craft/web/index.html" data-book-id="persuade"><span class="x" title="從書架隱藏">✕</span><div class="ct">說服的結構</div><div class="cs">從講贏辯論到改變行動</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
-<a class="card" href="books/concept-genesis/web/index.html" data-book-id="concept"><span class="x" title="從書架隱藏">✕</span><div class="ct">概念誕生史</div><div class="cs">發明一把切開世界的刀</div><div class="meta"><div class="cm">20 份文件</div></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></a>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <h1>書架</h1>
+      <p class="sub">跨領域技術、數學、科學與思維書庫</p>
+    </div>
+    <div class="stats" id="shelf-stats">
+      <span class="stat-pill"><strong id="stat-books">32</strong> 本書</span>
+      <span class="stat-sep">·</span>
+      <span class="stat-pill"><strong id="stat-chapters">854</strong> 篇</span>
+      <span class="stat-sep" id="stat-cat-sep">·</span>
+      <span class="stat-pill" id="stat-cat-wrap"><strong id="stat-cats">11</strong> 個主題</span>
+      <span class="stat-sep" id="stat-read-sep" hidden>·</span>
+      <span class="stat-pill" id="stat-read-wrap" hidden><strong id="stat-reading">0</strong> 本閱讀中</span>
+    </div>
+  </header>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <div class="mobile-top">
+      <div class="search-box" id="m-search-wrap">
+        <span class="search-ico">⌕</span>
+        <input id="m-search" type="search" placeholder="搜尋書名、副標或主題…" autocomplete="off">
+        <button class="search-clear" id="m-clear" type="button" title="清除">✕</button>
+      </div>
+      <button id="m-view" class="tool-btn" type="button">☰</button>
+      <button id="m-theme" class="tool-btn" type="button" title="切換明暗主題">☾</button>
+      <button id="m-hidden" class="tool-btn" type="button" hidden></button>
+    </div>
+    <div class="mobile-chips" id="mobile-chips"></div>
+  </div>
+
+  <div class="layout" id="layout">
+    <aside class="rail" aria-label="書架索引">
+      <div class="search-box" id="d-search-wrap">
+        <span class="search-ico">⌕</span>
+        <input id="d-search" type="search" placeholder="搜尋書名、副標…" autocomplete="off">
+        <span class="search-kbd">/</span>
+        <button class="search-clear" id="d-clear" type="button" title="清除">✕</button>
+      </div>
+
+      <div class="rail-group">
+        <div class="rail-label">瀏覽</div>
+        <div id="rail-views"></div>
+      </div>
+
+      <div class="rail-group" id="rail-cats-group">
+        <div class="rail-label">主題分類</div>
+        <div id="rail-cats"></div>
+      </div>
+
+      <div class="rail-tools">
+        <button id="toggle-view" class="tool-btn" type="button">☰ 清單</button>
+        <button id="toggle-theme" class="tool-btn" type="button">☾ 深色</button>
+        <button id="toggle-hidden" class="tool-btn" type="button" hidden></button>
+      </div>
+    </aside>
+
+    <main id="main-col">
+      <section class="continue-wrap" id="continue-wrap" hidden>
+        <div class="continue-head">
+          <h2 class="continue-title">繼續閱讀</h2>
+        </div>
+        <div class="continue-grid" id="continue-grid"></div>
+      </section>
+
+      <div id="shelf-root">
+<section class="shelf-sec" data-cat="AI 與大模型"><div class="sec-bar" style="--spine:#2b5b84"><h2 class="sec-title"><span class="sec-dot"></span>AI 與大模型<span class="sec-cnt">4</span></h2></div><div class="grid"><a class="card" href="web/index.html" data-book-id="aiib" style="--spine:#2b5b84"><span class="x" title="從書架隱藏">✕</span><div class="ct">從後端到 AI Infra</div><div class="cs">LLM 推論基礎設施工程</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="後端與分散式系統">後端與分散式系統</span></div><div class="meta"><span class="cm">22 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/model-labs/web/index.html" data-book-id="labs" style="--spine:#2b5b84"><span class="x" title="從書架隱藏">✕</span><div class="ct">藍圖之外</div><div class="cs">同一套 Transformer，八家大模型為何各擅勝場</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">24 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/attention/web/index.html" data-book-id="attn" style="--spine:#2b5b84"><span class="x" title="從書架隱藏">✕</span><div class="ct">注意力機制的原理</div><div class="cs">直覺、機制與理論</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="微積分、代數與幾何">微積分、代數與幾何</span></div><div class="meta"><span class="cm">27 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/enterprise-agents/web/index.html" data-book-id="eagent" style="--spine:#2b5b84"><span class="x" title="從書架隱藏">✕</span><div class="ct">企業級 Agent 工程</div><div class="cs">用 Claude API 打造可上線、可觀測、可控成本的代理系統</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">14 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="後端與分散式系統"><div class="sec-bar" style="--spine:#3d6b59"><h2 class="sec-title"><span class="sec-dot"></span>後端與分散式系統<span class="sec-cnt">4</span></h2></div><div class="grid"><a class="card" href="books/backend-mechanisms/web/index.html" data-book-id="mech" style="--spine:#3d6b59"><span class="x" title="從書架隱藏">✕</span><div class="ct">機制之下</div><div class="cs">後端與分散式系統如何運作、為何如此</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="資安與漏洞挖掘">資安與漏洞挖掘</span></div><div class="meta"><span class="cm">142 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/tlaplus/web/index.html" data-book-id="tla" style="--spine:#3d6b59"><span class="x" title="從書架隱藏">✕</span><div class="ct">把系統寫成定理</div><div class="cs">TLA+ 與形式化方法</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="數論、集合與邏輯">數論、集合與邏輯</span><span class="tag" data-cat="資安與漏洞挖掘">資安與漏洞挖掘</span></div><div class="meta"><span class="cm">22 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/systems-failure/web/index.html" data-book-id="fail" style="--spine:#3d6b59"><span class="x" title="從書架隱藏">✕</span><div class="ct">正常意外</div><div class="cs">複雜系統如何崩壞，以及一個工程師該怕什麼</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">26 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/software-history/web/index.html" data-book-id="swhist" style="--spine:#3d6b59"><span class="x" title="從書架隱藏">✕</span><div class="ct">複雜度守恆</div><div class="cs">軟體發展史的工程師讀法</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="科學史與概念演變">科學史與概念演變</span></div><div class="meta"><span class="cm">24 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="資安與漏洞挖掘"><div class="sec-bar" style="--spine:#8c3b3b"><h2 class="sec-title"><span class="sec-dot"></span>資安與漏洞挖掘<span class="sec-cnt">1</span></h2></div><div class="grid"><a class="card" href="books/vuln-hunting/web/index.html" data-book-id="vuln" style="--spine:#8c3b3b"><span class="x" title="從書架隱藏">✕</span><div class="ct">邊界失守</div><div class="cs">從後端系統到獨立漏洞挖掘與資安工程</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">42 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="微積分、代數與幾何"><div class="sec-bar" style="--spine:#5a4b81"><h2 class="sec-title"><span class="sec-dot"></span>微積分、代數與幾何<span class="sec-cnt">3</span></h2></div><div class="grid"><a class="card" href="books/calculus/web/index.html" data-book-id="calc" style="--spine:#5a4b81"><span class="x" title="從書架隱藏">✕</span><div class="ct">馴服無限</div><div class="cs">微積分的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/trig/web/index.html" data-book-id="trig" style="--spine:#5a4b81"><span class="x" title="從書架隱藏">✕</span><div class="ct">圓的影子</div><div class="cs">三角函數作為旋轉與週期的語言</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">18 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/linear-algebra/web/index.html" data-book-id="linalg" style="--spine:#5a4b81"><span class="x" title="從書架隱藏">✕</span><div class="ct">矩陣是動詞</div><div class="cs">線性代數作為空間變換的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">25 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="數論、集合與邏輯"><div class="sec-bar" style="--spine:#485e74"><h2 class="sec-title"><span class="sec-dot"></span>數論、集合與邏輯<span class="sec-cnt">3</span></h2></div><div class="grid"><a class="card" href="books/number-theory/web/index.html" data-book-id="primes" style="--spine:#485e74"><span class="x" title="從書架隱藏">✕</span><div class="ct">乘法的原子</div><div class="cs">數論與質數的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">24 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/set-theory/web/index.html" data-book-id="sets" style="--spine:#485e74"><span class="x" title="從書架隱藏">✕</span><div class="ct">不只一種無限</div><div class="cs">集合論與無限的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">23 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/godel/web/index.html" data-book-id="godel" style="--spine:#485e74"><span class="x" title="從書架隱藏">✕</span><div class="ct">這句話無法被證明</div><div class="cs">哥德爾不完備的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="機率、排隊與混沌"><div class="sec-bar" style="--spine:#b5651d"><h2 class="sec-title"><span class="sec-dot"></span>機率、排隊與混沌<span class="sec-cnt">3</span></h2></div><div class="grid"><a class="card" href="books/probability/web/index.html" data-book-id="prob" style="--spine:#b5651d"><span class="x" title="從書架隱藏">✕</span><div class="ct">馴服隨機</div><div class="cs">機率與統計的直覺與驚嘆</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="賽局與決策">賽局與決策</span><span class="tag" data-cat="實驗與科學方法">實驗與科學方法</span></div><div class="meta"><span class="cm">27 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/queueing/web/index.html" data-book-id="queue" style="--spine:#b5651d"><span class="x" title="從書架隱藏">✕</span><div class="ct">等待的數學</div><div class="cs">排隊理論</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="後端與分散式系統">後端與分散式系統</span></div><div class="meta"><span class="cm">26 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/chaos-d/web/index.html" data-book-id="chaos-d" style="--spine:#b5651d"><span class="x" title="從書架隱藏">✕</span><div class="ct">蝴蝶的鐵律</div><div class="cs">混沌理論的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">23 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="賽局與決策"><div class="sec-bar" style="--spine:#9a5b32"><h2 class="sec-title"><span class="sec-dot"></span>賽局與決策<span class="sec-cnt">3</span></h2></div><div class="grid"><a class="card" href="books/game-theory/web/index.html" data-book-id="game" style="--spine:#9a5b32"><span class="x" title="從書架隱藏">✕</span><div class="ct">當理性互相碰撞</div><div class="cs">賽局理論的直覺與驚嘆</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">22 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/decision-rationality/web/index.html" data-book-id="decide" style="--spine:#9a5b32"><span class="x" title="從書架隱藏">✕</span><div class="ct">在不確定中下注</div><div class="cs">決策與理性的直覺與驚嘆</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="機率、排隊與混沌">機率、排隊與混沌</span><span class="tag" data-cat="思考偏誤與說服">思考偏誤與說服</span></div><div class="meta"><span class="cm">22 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/paradoxes/web/index.html" data-book-id="pdox" style="--spine:#9a5b32"><span class="x" title="從書架隱藏">✕</span><div class="ct">沒說出口的那句</div><div class="cs">反直覺難題與它們藏起來的假設</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="機率、排隊與混沌">機率、排隊與混沌</span><span class="tag" data-cat="思考偏誤與說服">思考偏誤與說服</span></div><div class="meta"><span class="cm">30 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="思考偏誤與說服"><div class="sec-bar" style="--spine:#8a5a75"><h2 class="sec-title"><span class="sec-dot"></span>思考偏誤與說服<span class="sec-cnt">2</span></h2></div><div class="grid"><a class="card" href="books/fallacies-biases/web/index.html" data-book-id="bias" style="--spine:#8a5a75"><span class="x" title="從書架隱藏">✕</span><div class="ct">思考的陷阱</div><div class="cs">邏輯謬誤與認知偏誤的直覺與驚嘆</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="賽局與決策">賽局與決策</span><span class="tag" data-cat="實驗與科學方法">實驗與科學方法</span><span class="tag" data-cat="大腦、記憶與學習">大腦、記憶與學習</span></div><div class="meta"><span class="cm">24 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/persuasion-craft/web/index.html" data-book-id="persuade" style="--spine:#8a5a75"><span class="x" title="從書架隱藏">✕</span><div class="ct">說服的結構</div><div class="cs">從講贏辯論到改變行動</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="實驗與科學方法"><div class="sec-bar" style="--spine:#2f6f6d"><h2 class="sec-title"><span class="sec-dot"></span>實驗與科學方法<span class="sec-cnt">2</span></h2></div><div class="grid"><a class="card" href="books/experimental-design/web/index.html" data-book-id="expdes" style="--spine:#2f6f6d"><span class="x" title="從書架隱藏">✕</span><div class="ct">干預的藝術</div><div class="cs">實驗的本質、設計譜系與跨產業地圖</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="機率、排隊與混沌">機率、排隊與混沌</span></div><div class="meta"><span class="cm">19 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/scientific-method/web/index.html" data-book-id="scimethod" style="--spine:#2f6f6d"><span class="x" title="從書架隱藏">✕</span><div class="ct">如何不騙自己</div><div class="cs">科學方法的直覺與驚嘆</div><div class="card-foot"><div class="tags"><span class="tag" data-cat="科學史與概念演變">科學史與概念演變</span></div><div class="meta"><span class="cm">22 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="科學史與概念演變"><div class="sec-bar" style="--spine:#7a6a3f"><h2 class="sec-title"><span class="sec-dot"></span>科學史與概念演變<span class="sec-cnt">3</span></h2></div><div class="grid"><a class="card" href="books/question-genesis/web/index.html" data-book-id="qgen" style="--spine:#7a6a3f"><span class="x" title="從書架隱藏">✕</span><div class="ct">問題誕生之前</div><div class="cs">從理所當然到值得追問</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">26 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/productive-wrongness/web/index.html" data-book-id="wrong" style="--spine:#7a6a3f"><span class="x" title="從書架隱藏">✕</span><div class="ct">錯誤理論的解剖</div><div class="cs">那些非常合理、卻錯了幾百年的理論</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/concept-genesis/web/index.html" data-book-id="concept" style="--spine:#7a6a3f"><span class="x" title="從書架隱藏">✕</span><div class="ct">概念誕生史</div><div class="cs">發明一把切開世界的刀</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+<section class="shelf-sec" data-cat="大腦、記憶與學習"><div class="sec-bar" style="--spine:#5f7350"><h2 class="sec-title"><span class="sec-dot"></span>大腦、記憶與學習<span class="sec-cnt">4</span></h2></div><div class="grid"><a class="card" href="books/expertise/web/index.html" data-book-id="expert" style="--spine:#5f7350"><span class="x" title="從書架隱藏">✕</span><div class="ct">專家是怎麼煉成的</div><div class="cs">一萬小時的真相與刻意練習的科學</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/memory/web/index.html" data-book-id="mem" style="--spine:#5f7350"><span class="x" title="從書架隱藏">✕</span><div class="ct">大腦怎麼編造過去</div><div class="cs">記憶作為重建的科學</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/sleep/web/index.html" data-book-id="sleep" style="--spine:#5f7350"><span class="x" title="從書架隱藏">✕</span><div class="ct">大腦每晚的維護工作</div><div class="cs">睡眠的科學</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a><a class="card" href="books/addiction/web/index.html" data-book-id="addct" style="--spine:#5f7350"><span class="x" title="從書架隱藏">✕</span><div class="ct">大腦被劫持</div><div class="cs">成癮的機制</div><div class="card-foot"><div class="tags"></div><div class="meta"><span class="cm">20 篇</span></div><div class="prog"><span class="pbar"><i></i></span><span class="ptxt"></span></div></div></a></div></section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>點擊書卡上的主題標籤可篩選跨領域相關書籍；右上角 ✕ 可於本機瀏覽器暫時隱藏書籍。</span>
+    <span>純離線書架 · 閱讀進度儲存於本機瀏覽器</span>
+  </footer>
 </div>
-<div class="shelf-actions"><button id="toggle-hidden" class="shelf-btn" type="button" hidden></button></div>
-<p class="foot">卡片右上角 ✕ 可隱藏書籍；閱讀進度儲存在這個瀏覽器。本頁由 tools/md-reader/build_shelf.py 產生。</p>
-</div>
-<script id="shelf-progress" type="application/json">{"aiib": ["README", "ch01-from-backend-to-ai-infra", "ch02-gpu-architecture", "ch03-inference-physics", "ch04-language-bridge", "ch05-kv-cache", "ch06-batching-scheduling", "ch07-model-optimization", "ch08-engines-in-practice", "ch09-parallelism", "ch10-disaggregation-routing", "ch11-kubernetes-for-gpus", "ch12-platform-architecture", "ch13-autoscaling-capacity", "ch14-observability-benchmarking", "ch15-reliability", "ch16-cost-multitenancy", "ch17-frontier-2026-2028", "ch18-career", "a-labs-index", "b-glossary", "c-cheatsheets"], "tla": ["README", "ch01-why-formal-methods", "ch02-state-machines", "ch03-logic", "ch04-sets-functions-relations", "ch05-induction", "ch06-action-logic", "ch07-temporal-logic", "ch08-complete-specs", "ch09-model-checking", "ch10-mutual-exclusion", "ch11-two-phase-commit", "ch12-paxos", "ch13-raft", "ch14-inductive-invariants", "ch15-refinement", "ch16-machine-proofs", "ch17-industry-cases", "ch18-the-map", "appendix-a-symbols", "appendix-b-glossary", "appendix-c-reading-map"], "calc": ["README", "ch01-zenos-arrow", "ch02-method-of-exhaustion", "ch03-limits", "ch04-instantaneous-rate", "ch05-derivative-rules-and-e", "ch06-optimization", "ch07-integration", "ch08-fundamental-theorem", "ch09-infinite-series", "ch10-differential-equations", "ch11-fourier", "ch12-divergent-series", "ch13-monster-functions", "ch14-rigor", "ch15-mother-tongue", "ch16-taming-infinity", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "trig": ["ch01-cradle-to-circle", "ch02-radian", "ch03-unit-circle", "ch04-angle-addition", "ch05-rotation-matrix", "ch06-dot-product-projection", "ch07-complex-plane", "ch08-euler-formula", "ch09-de-moivre-roots", "ch10-wave-anatomy", "ch11-why-sin-derivative-cos", "ch12-superposition-beats-lissajous", "ch13-fourier-doorway", "ch14-inverse-and-atan2", "ch15-hyperbolic-and-finale", "appendix-a-notation", "appendix-b-identities", "appendix-c-reading-map"], "swhist": ["ch01-fighting-complexity", "ch02-stored-program", "ch03-compiler-bet", "ch04-lisp-and-algol", "ch05-software-crisis", "ch06-modularity-and-unix", "ch07-object-oriented", "ch08-types-and-formal-methods", "ch09-functional-return", "ch10-mythical-man-month", "ch11-waterfall", "ch12-agile", "ch13-relational-model", "ch14-open-source-and-git", "ch15-network-and-web", "ch16-server-to-cloud", "ch17-microservices-and-containers", "ch18-devops-and-sre", "ch19-leaky-abstractions", "ch20-ai-assisted-coding", "ch21-conservation-of-complexity", "appendix-a-timeline", "appendix-b-glossary", "appendix-c-reading-map"], "prob": ["README", "ch01-why-randomness", "ch02-three-faces", "ch03-combining-events", "ch04-conditional-independence", "ch05-bayes-theorem", "ch06-bayesian-worldview", "ch07-random-variables", "ch08-expectation", "ch09-variance", "ch10-covariance-correlation", "ch11-discrete-distributions", "ch12-continuous-distributions", "ch13-law-of-large-numbers", "ch14-central-limit-theorem", "ch15-normal-distribution", "ch16-sampling", "ch17-confidence-intervals", "ch18-hypothesis-testing", "ch19-statistics-breaks", "ch20-random-walk", "ch21-markov-chains", "ch22-brownian-motion", "ch23-taming-randomness", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "linalg": ["ch01-why-linear", "ch02-vectors-three-faces", "ch03-span-independence-basis", "ch04-coordinates-change-of-basis", "ch05-matrix-as-verb", "ch06-multiplication-composition", "ch07-solving-ax-b", "ch08-inverse-singularity", "ch09-determinant-area", "ch10-rank-four-subspaces", "ch11-eigenvectors", "ch12-complex-eigenvalues", "ch13-diagonalization", "ch14-matrix-powers-dynamics", "ch15-inner-product", "ch16-projection-least-squares", "ch17-orthonormal-qr", "ch18-symmetric-spectral", "ch19-svd", "ch20-low-rank-pca", "ch21-pagerank-markov", "ch22-finale", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "labs": ["ch01-same-blueprint", "ch02-grown-not-written", "ch03-five-variables", "ch04-measuring-strongest", "ch05-openai", "ch06-google-deepmind", "ch07-anthropic", "ch08-meta", "ch09-mistral", "ch10-xai", "ch11-deepseek", "ch12-qwen", "ch13-open-vs-closed", "ch14-reasoning-race", "ch15-alignment-evolution", "ch16-compute-arms-race", "ch17-multimodal", "ch18-data-underground", "ch19-interpretability", "ch20-persist-and-converge", "ch21-eight-styles", "appendix-a-model-families", "appendix-b-glossary", "appendix-c-reading-map"], "attn": ["README", "ch01-where-to-look", "ch02-fixed-vector-bottleneck", "ch03-bahdanau-alignment", "ch04-query-key-value", "ch05-softmax", "ch06-scaling-sqrt-d", "ch07-self-attention", "ch08-multi-head", "ch09-positional-encoding", "ch10-rope-relative", "ch11-masking", "ch12-cross-attention", "ch13-layer-to-model", "ch14-quadratic-bottleneck", "ch15-sparse-linear", "ch16-flashattention-kv-sharing", "ch17-kernel-regression", "ch18-hopfield-memory", "ch19-set-operation", "ch20-attention-as-explanation", "ch21-circuits-induction-heads", "ch22-beyond-attention-ssm", "ch23-finale", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "fail": ["ch01-normal-accidents", "ch02-anatomy-tools", "ch03-before-the-machine", "ch04-737-max-mcas", "ch05-air-france-447", "ch06-uberlingen", "ch07-gimli-glider", "ch08-schiaparelli", "ch09-sleipner", "ch10-cloudflare-regex", "ch11-flash-crash", "ch12-texas-grid", "ch13-cloud-cascade", "ch14-challenger", "ch15-columbia", "ch16-three-mile-island", "ch17-chernobyl", "ch18-morris-worm", "ch19-heartbleed", "ch20-supply-chain", "ch21-silent-corruption", "ch22-resilience", "ch23-normal-accidents-and-you", "appendix-a-timeline", "appendix-b-failure-modes", "appendix-c-reading-map"], "queue": ["README", "ch01-why-queueing", "ch02-operational-laws", "ch03-probability-toolbox", "ch04-exponential", "ch05-poisson-process", "ch06-markov-chains", "ch07-ctmc-birth-death", "ch08-mm1", "ch09-mmc-erlang", "ch10-finite-capacity", "ch11-reversibility-burke", "ch12-mg1", "ch13-scheduling", "ch14-gg1-kingman", "ch15-heavy-tails", "ch16-jackson-networks", "ch17-closed-networks-mva", "ch18-network-limits", "ch19-simulation", "ch20-back-to-systems", "ch21-map-and-next", "appendix-a-notation", "appendix-b-formulas", "appendix-c-glossary", "appendix-d-reading-map"], "sets": ["README", "ch01-shepherds-pairing", "ch02-hilberts-hotel", "ch03-rationals-countable", "ch04-diagonal-argument", "ch05-the-continuum", "ch06-power-set-theorem", "ch07-cardinals-and-csb", "ch08-ordinals", "ch09-transfinite-induction", "ch10-russells-paradox", "ch11-zfc", "ch12-axiom-of-choice", "ch13-banach-tarski", "ch14-continuum-hypothesis", "ch15-independence", "ch16-incompleteness", "ch17-infinity-wars", "ch18-infinity-in-your-stack", "ch19-finale", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "game": ["README", "ch01-prisoners-dilemma", "ch02-nash-equilibrium", "ch03-best-response", "ch04-zero-sum-minimax", "ch05-mixed-strategies", "ch06-game-tree", "ch07-repeated-games", "ch08-tit-for-tat-folk-theorem", "ch09-evolutionary-ess", "ch10-coordination-schelling", "ch11-signaling-asymmetric-info", "ch12-fairness-trust", "ch13-mechanism-design", "ch14-auctions", "ch15-voting-arrow", "ch16-public-goods", "ch17-applications", "ch18-seven-layers", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "chaos-d": ["README", "ch01-laplace-promise", "ch02-three-body", "ch03-butterfly-sdic", "ch04-three-axes", "ch05-logistic-map", "ch06-fixed-points", "ch07-period-doubling", "ch08-feigenbaum", "ch09-chaos-and-windows", "ch10-phase-space", "ch11-strange-attractor", "ch12-fractals", "ch13-fractal-dimension", "ch14-lyapunov", "ch15-predictability-horizon", "ch16-stretch-fold", "ch17-chaos-vs-noise", "ch18-controlling-chaos", "ch19-seven-layers", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "expert": ["README", "ch01-talent-is-the-wrong-frame", "ch02-ten-thousand-hours", "ch03-hours-are-not-progress", "ch04-what-makes-it-deliberate", "ch05-feedback-loops", "ch06-mental-representations", "ch07-on-the-edge", "ch08-kind-vs-wicked", "ch09-how-much-does-practice-explain", "ch10-talent-returns", "ch11-plateaus-and-walls", "ch12-coaches-and-environment", "ch13-the-transfer-illusion", "ch14-age-and-sensitive-periods", "ch15-design-your-loop", "ch16-finale", "appendix-a-glossary", "appendix-b-studies-and-people", "appendix-c-reading-map"], "mem": ["README", "ch01-not-a-videotape", "ch02-encoding-storage-retrieval", "ch03-forgetting-is-a-feature", "ch04-reconstruction-bartlett", "ch05-misinformation-effect", "ch06-lost-in-the-mall", "ch07-drm-false-memory", "ch08-hippocampus-consolidation", "ch09-reconsolidation", "ch10-flashbulb-memory", "ch11-emotion-amygdala", "ch12-eyewitness-courtroom", "ch13-source-monitoring", "ch14-hsam-memory-palace", "ch15-remembering-better", "ch16-finale", "appendix-a-notation", "appendix-b-key-studies", "appendix-c-reading-map"], "sleep": ["README", "ch01-sleep-is-maintenance", "ch02-anatomy-of-a-night", "ch03-two-process-model", "ch04-clearance-glymphatic", "ch05-consolidation-memory", "ch06-rem-and-dreams", "ch07-calibration-shy-clock", "ch08-sleep-deprivation", "ch09-insomnia-cbti", "ch10-narcolepsy-disorders", "ch11-social-jetlag-shiftwork", "ch12-caffeine-alcohol-drugs", "ch13-short-sleepers-naps-polyphasic", "ch14-dreams-lucid-consciousness", "ch15-sleep-hygiene-evidence", "ch16-finale", "appendix-a-glossary", "appendix-b-key-studies-people", "appendix-c-reading-map"], "addct": ["README", "ch01-why-hijacked", "ch02-reward-circuit", "ch03-dopamine-prediction-error", "ch04-wanting-vs-liking", "ch05-goal-to-habit", "ch06-tolerance-withdrawal", "ch07-cue-craving", "ch08-incentive-sensitization", "ch09-behavioral-addiction", "ch10-disease-vs-learning", "ch11-vulnerability", "ch12-rat-park-environment", "ch13-recovery-neuroscience", "ch14-how-treatment-works", "ch15-digital-hijack", "ch16-finale", "appendix-a-glossary", "appendix-b-studies-and-people", "appendix-c-reading-map"], "primes": ["README", "ch01-divisibility-and-primes", "ch02-unique-factorization", "ch03-euclid-infinitude", "ch04-sieve-of-eratosthenes", "ch05-how-sparse-are-primes", "ch06-prime-counting-function", "ch07-prime-number-theorem", "ch08-congruence-clock-arithmetic", "ch09-gcd-and-bezout", "ch10-fermats-little-theorem", "ch11-euler-theorem-and-totient", "ch12-twin-primes-and-gaps", "ch13-riemann-hypothesis-music-of-primes", "ch14-verification-is-not-proof", "ch15-no-formula-yet-pattern", "ch16-mersenne-primes-record-race", "ch17-rsa-trapdoor", "ch18-ulam-spiral", "ch19-where-do-primes-live-reckoning", "ch20-order-and-randomness-coexist", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "godel": ["README", "ch01-mechanical-proof", "ch02-hilberts-dream", "ch03-true-vs-provable", "ch04-liar-to-unprovable", "ch05-godel-numbering", "ch06-diagonalization", "ch07-first-incompleteness", "ch08-second-incompleteness", "ch09-halting-problem", "ch10-undecidable-archipelago", "ch11-no-end-patching-holes", "ch12-where-G-is-true", "ch13-systems-that-escape", "ch14-what-godel-did-not-say", "ch15-gentzen-outsourcing-consistency", "ch16-one-sentence-G-decoded", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "bias": ["README", "ch01-fast-and-slow", "ch02-heuristics-the-cost-of-thrift", "ch03-availability", "ch04-representativeness-anchoring", "ch05-affirming-consequent", "ch06-validity-vs-soundness", "ch07-attack-fallacies", "ch08-structural-fallacies", "ch09-language-and-statistical-fallacies", "ch10-base-rate-neglect", "ch11-conjunction-linda", "ch12-gamblers-fallacy-small-numbers", "ch13-confirmation-motivated-reasoning", "ch14-framing-loss-aversion", "ch15-social-biases-conformity", "ch16-memory-and-hindsight", "ch17-replication-crisis", "ch18-debiasing-limits", "ch19-bias-blind-spot", "ch20-one-brain-seven-layers", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "scimethod": ["README", "ch01-two-wards", "ch02-theory-laden-observation", "ch03-induction-abduction", "ch04-falsifiability", "ch05-controlled-experiment-engine", "ch06-correlation-causation", "ch07-bayesian-confirmation", "ch08-science-is-a-crowd", "ch09-p-value-betrayal", "ch10-two-kinds-of-truth", "ch11-motivated-reasoning", "ch12-science-vs-pseudoscience", "ch13-replication-repair", "ch14-mechanism", "ch15-testimony-authority-consensus", "ch16-failure-mode-catalog", "ch17-engineers-scientific-attitude", "ch18-ten-lenses-reconciled", "appendix-a-people-timeline", "appendix-b-glossary", "appendix-c-reading-map"], "decide": ["README", "ch01-bet-and-test", "ch02-expected-value-st-petersburg", "ch03-utility-not-money", "ch04-risk-is-not-uncertainty", "ch05-bayesian-decision", "ch06-where-priors-come-from", "ch07-value-of-information", "ch08-reference-point", "ch09-loss-aversion-probability-weighting", "ch10-framing-effect", "ch11-allais-independence-axiom", "ch12-description-or-norm", "ch13-bounded-rationality-satisficing", "ch14-multi-attribute-decision", "ch15-sequential-decisions-sunk-cost", "ch16-when-the-opponent-reacts", "ch17-what-is-rationality", "ch18-five-algorithms-one-decision", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "mech": ["README", "adoption", "design-docs", "paved-road", "incremental-migration", "tech-debt", "ai-collaboration", "reversible-decisions", "simplicity", "build-vs-buy", "tech-selection", "error-philosophy", "capacity-estimation", "ai-judgment", "delivery-semantics", "idempotency-dedup", "message-ordering", "retry-backoff", "dlq", "outbox-saga", "webhooks", "schema-evolution", "sqs", "sns", "kafka", "rabbitmq", "bullmq", "redis-pubsub-streams", "consistency-spectrum", "isolation-levels", "mvcc", "locks-deadlock", "optimistic-pessimistic", "replication-lag", "sharding", "guarantee-models", "indexes-query-plan", "multitenancy", "zero-downtime-migration", "postgres-vs-mysql", "lsm-vs-btree", "wal", "sql-vs-nosql", "inverted-index", "data-lifecycle", "cache-strategies", "cache-failures", "eviction", "redis-internals", "object-storage", "data-sync-overview", "cdc", "dual-write", "conflict-resolution", "reconciliation", "cross-region-sync", "http-versions", "grpc-protobuf", "connection-pool", "load-balancing", "tls-mtls", "dns-service-discovery", "service-mesh", "push-overview", "websocket", "sse-webtransport", "socketio", "webrtc", "rest-design", "pagination", "api-paradigms", "api-gateway-role", "gateway-comparison", "authn-authz", "token-lifecycle", "jwt-signing", "rbac-abac", "oauth-oidc", "concurrency-vs-parallelism", "event-loop", "blocking-io", "thread-pool", "race-condition", "concurrency-models", "backpressure", "rate-limiting", "load-shedding", "circuit-breaker", "retry-storm", "queueing-intuition", "timeout-budget", "bulkhead", "health-check", "graceful-shutdown", "fallback", "cold-start", "tail-latency", "n-plus-one", "batching-coalescing", "pool-tuning", "partial-failure", "consensus", "leader-election", "distributed-lock", "quorum", "logical-clocks", "replication-strategies", "two-phase-commit", "consistent-hashing", "gossip-anti-entropy", "time-and-dates", "decoupling", "sync-vs-async", "event-driven", "event-sourcing-cqrs", "durable-execution", "stateless-stateful", "lambda", "cronjob", "failure-detection", "deployment-strategies", "docker", "kubernetes", "iac", "twelve-factor", "config-secrets", "three-pillars", "log-to-metric", "cardinality", "sli-slo", "alerting", "load-testing", "distributed-tracing", "testing-strategy", "quality-tooling", "incident-response", "sre-culture", "dora-metrics", "code-review", "branching-strategy", "appendix-a-glossary", "appendix-b-reading-map"], "pdox": ["ch01-anatomy-of-a-paradox", "ch02-monty-hall", "ch03-three-prisoners", "ch04-bertrand-box", "ch05-boy-or-girl", "ch06-false-positive", "ch07-simpson", "ch08-prosecutor-fallacy", "ch09-birthday", "ch10-gamblers-ruin", "ch11-gamblers-fallacy-hot-hand", "ch12-st-petersburg", "ch13-two-envelopes", "ch14-parrondo", "ch15-blue-eyes", "ch16-muddy-children", "ch17-unexpected-hanging", "ch18-two-generals", "ch19-nontransitive-dice", "ch20-condorcet", "ch21-braess", "ch22-newcomb", "ch23-sleeping-beauty", "ch24-bertrand-chord", "ch25-benford", "ch26-banach-tarski", "ch27-taxonomy", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "qgen": ["ch01-invisible-air", "ch02-galileo-stones", "ch03-soho-and-java", "ch04-wright-wind-tunnel", "ch05-cecilia-payne-stars", "ch06-cosmic-hiss", "ch07-vera-rubin-galaxy", "ch08-mcclintock-corn", "ch09-fifth-postulate", "ch10-coastline-of-britain", "ch11-turing-and-shannon", "ch12-everyday-lenses", "ch13-wald-bombers", "ch14-zero-average-man", "ch15-piaget-wrong-answers", "ch16-agassiz-glaciers", "ch17-alvarez-one-cm-clay", "ch18-marshall-easter-petri-dish", "ch19-champollion-rosetta-count", "ch20-mendeleev-blank-cards", "ch21-coase-why-firms-exist", "ch22-pasteur-mirror-crystals", "ch23-hubel-wiesel-slide-edge", "ch24-kahneman-tversky-heuristics", "appendix-a-timeline", "appendix-b-glossary"], "vuln": ["README", "ch01-trust-boundaries", "ch02-recon-and-audit-workflow", "ch03-http-smuggling", "ch04-authentication-and-sessions", "ch05-enterprise-sso-and-mfa", "ch06-authorization-and-multitenancy", "ch07-graphql-grpc-websocket", "ch08-injection-families", "ch09-file-parsers-and-xxe", "ch10-browser-and-client-attacks", "ch11-ssrf-parsers-and-cache", "ch12-race-conditions-and-logic", "ch13-deserialization-and-nodejs-runtime", "ch14-waf-and-defense-bypass", "ch15-applied-crypto-flaws", "ch16-ai-and-agent-security", "ch17-containers-and-kubernetes", "ch18-cloud-iam-and-lateral-movement", "ch19-supply-chain-and-cicd", "ch20-binary-and-memory-layout", "ch21-reverse-engineering", "ch22-stack-overflow-and-rop", "ch23-heap-internals-and-primitives", "ch24-advanced-heap-and-allocators", "ch25-rust-unsafe-and-ffi", "ch26-jit-type-confusion-and-ubercage", "ch27-linux-kernel-exploitation", "ch28-static-and-variant-analysis", "ch29-fuzzing-engineering", "ch30-symbolic-execution-and-hybrid-fuzzing", "ch31-real-world-oss-fuzzing", "ch32-chaining-ai-and-0day-workflow", "ch33-disclosure-and-bug-bounty", "ch34-appsec-engineering-and-sdlc", "ch35-nexuspay-red-blue-capstone", "ch36-security-career-and-interviews", "ch37-certifications-and-proof-of-work", "appendix-a-lab-index", "appendix-b-audit-checklists", "appendix-c-standards-cheatsheet", "appendix-d-interview-bank"], "eagent": ["README", "ch01-agent-architecture", "ch02-tool-use-and-mcp", "ch03-context-and-prompt-engineering", "ch04-state-memory-and-retrieval", "ch05-multi-agent-orchestration", "ch06-reliability-and-durable-execution", "ch07-evals-and-systematic-tuning", "ch08-cost-and-latency-optimization", "ch09-security-guardrails-and-governance", "ch10-observability-and-operations", "ch11-enterprise-patterns-in-action", "ch12-production-readiness-blueprint", "appendix-code-index"], "expdes": ["README", "ch01-the-missing-page", "ch02-signal-noise-and-cost", "ch03-validity-two-axes", "ch04-control-blinding-randomization", "ch05-blocking-latin-crossover", "ch06-factorial-and-taguchi", "ch07-rsm-and-sequential-design", "ch08-ab-testing-and-cuped", "ch09-peeking-sequential-bandits", "ch10-interference-and-networks", "ch11-clinical-trials-and-ethics", "ch12-quasi-and-natural-experiments", "ch13-dark-side-of-measurement", "ch14-engineering-and-ai-eval", "ch15-six-industries-atlas", "ch16-designers-decision-map", "appendix-a-catalog", "appendix-b-glossary"], "wrong": ["ch01-rational-errors", "ch02-epicycles", "ch03-phlogiston", "ch04-planet-vulcan", "ch05-caloric-heat", "ch06-miasma-sewers", "ch07-luminiferous-aether", "ch08-martian-canals", "ch09-n-rays", "ch10-cold-fusion", "ch11-spontaneous-generation", "ch12-four-humors", "ch13-steady-state-universe", "ch14-lamarck-giraffe", "ch15-preformationism", "ch16-fixed-continents", "ch17-blending-inheritance", "ch18-kelvins-earth", "ch19-lysenkoism", "ch20-productive-wrongness"], "persuade": ["ch01-winning-vs-persuading", "ch02-ethos-before-logos", "ch03-five-layer-resistance", "ch04-status-quo-and-incentives", "ch05-face-and-identity", "ch06-framing-and-reference-points", "ch07-moral-reframing", "ch08-choice-architecture-and-defaults", "ch09-toulmin-hidden-warrants", "ch10-steelman-and-inoculation", "ch11-analogical-bridging", "ch12-socratic-questioning", "ch13-motivational-interviewing", "ch14-street-epistemology", "ch15-narrative-and-mental-simulation", "ch16-micro-commitments-and-friction", "ch17-stakeholder-alignment-and-agenda", "ch18-ethics-of-persuasion", "ch19-persuasion-defense", "ch20-end-to-end-playbook"], "concept": ["ch01-the-concept-knife", "ch02-zero", "ch03-negative-and-imaginary", "ch04-the-field", "ch05-energy", "ch06-entropy", "ch07-algorithm", "ch08-species", "ch09-the-gene", "ch10-immunity", "ch11-risk", "ch12-inflation", "ch13-gdp", "ch14-intellectual-property", "ch15-phlogiston-and-caloric", "ch16-race-and-iq", "ch17-dsm-and-madness", "ch18-recasting-concepts", "ch19-concepts-in-the-making", "ch20-auditing-your-knives"]}</script>
+
+<script id="shelf-catalog" type="application/json">{"title": "書架", "subtitle": "跨領域技術、數學、科學與思維書庫", "totalBooks": 32, "totalChapters": 854, "categories": [{"name": "AI 與大模型", "color": "#2b5b84"}, {"name": "後端與分散式系統", "color": "#3d6b59"}, {"name": "資安與漏洞挖掘", "color": "#8c3b3b"}, {"name": "微積分、代數與幾何", "color": "#5a4b81"}, {"name": "數論、集合與邏輯", "color": "#485e74"}, {"name": "機率、排隊與混沌", "color": "#b5651d"}, {"name": "賽局與決策", "color": "#9a5b32"}, {"name": "思考偏誤與說服", "color": "#8a5a75"}, {"name": "實驗與科學方法", "color": "#2f6f6d"}, {"name": "科學史與概念演變", "color": "#7a6a3f"}, {"name": "大腦、記憶與學習", "color": "#5f7350"}], "books": [{"id": "aiib", "title": "從後端到 AI Infra", "subtitle": "LLM 推論基礎設施工程", "href": "web/index.html", "count": 22, "chapters": ["README", "ch01-from-backend-to-ai-infra", "ch02-gpu-architecture", "ch03-inference-physics", "ch04-language-bridge", "ch05-kv-cache", "ch06-batching-scheduling", "ch07-model-optimization", "ch08-engines-in-practice", "ch09-parallelism", "ch10-disaggregation-routing", "ch11-kubernetes-for-gpus", "ch12-platform-architecture", "ch13-autoscaling-capacity", "ch14-observability-benchmarking", "ch15-reliability", "ch16-cost-multitenancy", "ch17-frontier-2026-2028", "ch18-career", "a-labs-index", "b-glossary", "c-cheatsheets"], "categories": ["AI 與大模型", "後端與分散式系統"]}, {"id": "labs", "title": "藍圖之外", "subtitle": "同一套 Transformer，八家大模型為何各擅勝場", "href": "books/model-labs/web/index.html", "count": 24, "chapters": ["ch01-same-blueprint", "ch02-grown-not-written", "ch03-five-variables", "ch04-measuring-strongest", "ch05-openai", "ch06-google-deepmind", "ch07-anthropic", "ch08-meta", "ch09-mistral", "ch10-xai", "ch11-deepseek", "ch12-qwen", "ch13-open-vs-closed", "ch14-reasoning-race", "ch15-alignment-evolution", "ch16-compute-arms-race", "ch17-multimodal", "ch18-data-underground", "ch19-interpretability", "ch20-persist-and-converge", "ch21-eight-styles", "appendix-a-model-families", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["AI 與大模型"]}, {"id": "attn", "title": "注意力機制的原理", "subtitle": "直覺、機制與理論", "href": "books/attention/web/index.html", "count": 27, "chapters": ["README", "ch01-where-to-look", "ch02-fixed-vector-bottleneck", "ch03-bahdanau-alignment", "ch04-query-key-value", "ch05-softmax", "ch06-scaling-sqrt-d", "ch07-self-attention", "ch08-multi-head", "ch09-positional-encoding", "ch10-rope-relative", "ch11-masking", "ch12-cross-attention", "ch13-layer-to-model", "ch14-quadratic-bottleneck", "ch15-sparse-linear", "ch16-flashattention-kv-sharing", "ch17-kernel-regression", "ch18-hopfield-memory", "ch19-set-operation", "ch20-attention-as-explanation", "ch21-circuits-induction-heads", "ch22-beyond-attention-ssm", "ch23-finale", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["AI 與大模型", "微積分、代數與幾何"]}, {"id": "eagent", "title": "企業級 Agent 工程", "subtitle": "用 Claude API 打造可上線、可觀測、可控成本的代理系統", "href": "books/enterprise-agents/web/index.html", "count": 14, "chapters": ["README", "ch01-agent-architecture", "ch02-tool-use-and-mcp", "ch03-context-and-prompt-engineering", "ch04-state-memory-and-retrieval", "ch05-multi-agent-orchestration", "ch06-reliability-and-durable-execution", "ch07-evals-and-systematic-tuning", "ch08-cost-and-latency-optimization", "ch09-security-guardrails-and-governance", "ch10-observability-and-operations", "ch11-enterprise-patterns-in-action", "ch12-production-readiness-blueprint", "appendix-code-index"], "categories": ["AI 與大模型"]}, {"id": "mech", "title": "機制之下", "subtitle": "後端與分散式系統如何運作、為何如此", "href": "books/backend-mechanisms/web/index.html", "count": 142, "chapters": ["README", "adoption", "design-docs", "paved-road", "incremental-migration", "tech-debt", "ai-collaboration", "reversible-decisions", "simplicity", "build-vs-buy", "tech-selection", "error-philosophy", "capacity-estimation", "ai-judgment", "delivery-semantics", "idempotency-dedup", "message-ordering", "retry-backoff", "dlq", "outbox-saga", "webhooks", "schema-evolution", "sqs", "sns", "kafka", "rabbitmq", "bullmq", "redis-pubsub-streams", "consistency-spectrum", "isolation-levels", "mvcc", "locks-deadlock", "optimistic-pessimistic", "replication-lag", "sharding", "guarantee-models", "indexes-query-plan", "multitenancy", "zero-downtime-migration", "postgres-vs-mysql", "lsm-vs-btree", "wal", "sql-vs-nosql", "inverted-index", "data-lifecycle", "cache-strategies", "cache-failures", "eviction", "redis-internals", "object-storage", "data-sync-overview", "cdc", "dual-write", "conflict-resolution", "reconciliation", "cross-region-sync", "http-versions", "grpc-protobuf", "connection-pool", "load-balancing", "tls-mtls", "dns-service-discovery", "service-mesh", "push-overview", "websocket", "sse-webtransport", "socketio", "webrtc", "rest-design", "pagination", "api-paradigms", "api-gateway-role", "gateway-comparison", "authn-authz", "token-lifecycle", "jwt-signing", "rbac-abac", "oauth-oidc", "concurrency-vs-parallelism", "event-loop", "blocking-io", "thread-pool", "race-condition", "concurrency-models", "backpressure", "rate-limiting", "load-shedding", "circuit-breaker", "retry-storm", "queueing-intuition", "timeout-budget", "bulkhead", "health-check", "graceful-shutdown", "fallback", "cold-start", "tail-latency", "n-plus-one", "batching-coalescing", "pool-tuning", "partial-failure", "consensus", "leader-election", "distributed-lock", "quorum", "logical-clocks", "replication-strategies", "two-phase-commit", "consistent-hashing", "gossip-anti-entropy", "time-and-dates", "decoupling", "sync-vs-async", "event-driven", "event-sourcing-cqrs", "durable-execution", "stateless-stateful", "lambda", "cronjob", "failure-detection", "deployment-strategies", "docker", "kubernetes", "iac", "twelve-factor", "config-secrets", "three-pillars", "log-to-metric", "cardinality", "sli-slo", "alerting", "load-testing", "distributed-tracing", "testing-strategy", "quality-tooling", "incident-response", "sre-culture", "dora-metrics", "code-review", "branching-strategy", "appendix-a-glossary", "appendix-b-reading-map"], "categories": ["後端與分散式系統", "資安與漏洞挖掘"]}, {"id": "tla", "title": "把系統寫成定理", "subtitle": "TLA+ 與形式化方法", "href": "books/tlaplus/web/index.html", "count": 22, "chapters": ["README", "ch01-why-formal-methods", "ch02-state-machines", "ch03-logic", "ch04-sets-functions-relations", "ch05-induction", "ch06-action-logic", "ch07-temporal-logic", "ch08-complete-specs", "ch09-model-checking", "ch10-mutual-exclusion", "ch11-two-phase-commit", "ch12-paxos", "ch13-raft", "ch14-inductive-invariants", "ch15-refinement", "ch16-machine-proofs", "ch17-industry-cases", "ch18-the-map", "appendix-a-symbols", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["後端與分散式系統", "數論、集合與邏輯", "資安與漏洞挖掘"]}, {"id": "fail", "title": "正常意外", "subtitle": "複雜系統如何崩壞，以及一個工程師該怕什麼", "href": "books/systems-failure/web/index.html", "count": 26, "chapters": ["ch01-normal-accidents", "ch02-anatomy-tools", "ch03-before-the-machine", "ch04-737-max-mcas", "ch05-air-france-447", "ch06-uberlingen", "ch07-gimli-glider", "ch08-schiaparelli", "ch09-sleipner", "ch10-cloudflare-regex", "ch11-flash-crash", "ch12-texas-grid", "ch13-cloud-cascade", "ch14-challenger", "ch15-columbia", "ch16-three-mile-island", "ch17-chernobyl", "ch18-morris-worm", "ch19-heartbleed", "ch20-supply-chain", "ch21-silent-corruption", "ch22-resilience", "ch23-normal-accidents-and-you", "appendix-a-timeline", "appendix-b-failure-modes", "appendix-c-reading-map"], "categories": ["後端與分散式系統"]}, {"id": "swhist", "title": "複雜度守恆", "subtitle": "軟體發展史的工程師讀法", "href": "books/software-history/web/index.html", "count": 24, "chapters": ["ch01-fighting-complexity", "ch02-stored-program", "ch03-compiler-bet", "ch04-lisp-and-algol", "ch05-software-crisis", "ch06-modularity-and-unix", "ch07-object-oriented", "ch08-types-and-formal-methods", "ch09-functional-return", "ch10-mythical-man-month", "ch11-waterfall", "ch12-agile", "ch13-relational-model", "ch14-open-source-and-git", "ch15-network-and-web", "ch16-server-to-cloud", "ch17-microservices-and-containers", "ch18-devops-and-sre", "ch19-leaky-abstractions", "ch20-ai-assisted-coding", "ch21-conservation-of-complexity", "appendix-a-timeline", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["後端與分散式系統", "科學史與概念演變"]}, {"id": "vuln", "title": "邊界失守", "subtitle": "從後端系統到獨立漏洞挖掘與資安工程", "href": "books/vuln-hunting/web/index.html", "count": 42, "chapters": ["README", "ch01-trust-boundaries", "ch02-recon-and-audit-workflow", "ch03-http-smuggling", "ch04-authentication-and-sessions", "ch05-enterprise-sso-and-mfa", "ch06-authorization-and-multitenancy", "ch07-graphql-grpc-websocket", "ch08-injection-families", "ch09-file-parsers-and-xxe", "ch10-browser-and-client-attacks", "ch11-ssrf-parsers-and-cache", "ch12-race-conditions-and-logic", "ch13-deserialization-and-nodejs-runtime", "ch14-waf-and-defense-bypass", "ch15-applied-crypto-flaws", "ch16-ai-and-agent-security", "ch17-containers-and-kubernetes", "ch18-cloud-iam-and-lateral-movement", "ch19-supply-chain-and-cicd", "ch20-binary-and-memory-layout", "ch21-reverse-engineering", "ch22-stack-overflow-and-rop", "ch23-heap-internals-and-primitives", "ch24-advanced-heap-and-allocators", "ch25-rust-unsafe-and-ffi", "ch26-jit-type-confusion-and-ubercage", "ch27-linux-kernel-exploitation", "ch28-static-and-variant-analysis", "ch29-fuzzing-engineering", "ch30-symbolic-execution-and-hybrid-fuzzing", "ch31-real-world-oss-fuzzing", "ch32-chaining-ai-and-0day-workflow", "ch33-disclosure-and-bug-bounty", "ch34-appsec-engineering-and-sdlc", "ch35-nexuspay-red-blue-capstone", "ch36-security-career-and-interviews", "ch37-certifications-and-proof-of-work", "appendix-a-lab-index", "appendix-b-audit-checklists", "appendix-c-standards-cheatsheet", "appendix-d-interview-bank"], "categories": ["資安與漏洞挖掘"]}, {"id": "calc", "title": "馴服無限", "subtitle": "微積分的直覺與驚嘆", "href": "books/calculus/web/index.html", "count": 20, "chapters": ["README", "ch01-zenos-arrow", "ch02-method-of-exhaustion", "ch03-limits", "ch04-instantaneous-rate", "ch05-derivative-rules-and-e", "ch06-optimization", "ch07-integration", "ch08-fundamental-theorem", "ch09-infinite-series", "ch10-differential-equations", "ch11-fourier", "ch12-divergent-series", "ch13-monster-functions", "ch14-rigor", "ch15-mother-tongue", "ch16-taming-infinity", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["微積分、代數與幾何"]}, {"id": "trig", "title": "圓的影子", "subtitle": "三角函數作為旋轉與週期的語言", "href": "books/trig/web/index.html", "count": 18, "chapters": ["ch01-cradle-to-circle", "ch02-radian", "ch03-unit-circle", "ch04-angle-addition", "ch05-rotation-matrix", "ch06-dot-product-projection", "ch07-complex-plane", "ch08-euler-formula", "ch09-de-moivre-roots", "ch10-wave-anatomy", "ch11-why-sin-derivative-cos", "ch12-superposition-beats-lissajous", "ch13-fourier-doorway", "ch14-inverse-and-atan2", "ch15-hyperbolic-and-finale", "appendix-a-notation", "appendix-b-identities", "appendix-c-reading-map"], "categories": ["微積分、代數與幾何"]}, {"id": "linalg", "title": "矩陣是動詞", "subtitle": "線性代數作為空間變換的直覺與驚嘆", "href": "books/linear-algebra/web/index.html", "count": 25, "chapters": ["ch01-why-linear", "ch02-vectors-three-faces", "ch03-span-independence-basis", "ch04-coordinates-change-of-basis", "ch05-matrix-as-verb", "ch06-multiplication-composition", "ch07-solving-ax-b", "ch08-inverse-singularity", "ch09-determinant-area", "ch10-rank-four-subspaces", "ch11-eigenvectors", "ch12-complex-eigenvalues", "ch13-diagonalization", "ch14-matrix-powers-dynamics", "ch15-inner-product", "ch16-projection-least-squares", "ch17-orthonormal-qr", "ch18-symmetric-spectral", "ch19-svd", "ch20-low-rank-pca", "ch21-pagerank-markov", "ch22-finale", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["微積分、代數與幾何"]}, {"id": "primes", "title": "乘法的原子", "subtitle": "數論與質數的直覺與驚嘆", "href": "books/number-theory/web/index.html", "count": 24, "chapters": ["README", "ch01-divisibility-and-primes", "ch02-unique-factorization", "ch03-euclid-infinitude", "ch04-sieve-of-eratosthenes", "ch05-how-sparse-are-primes", "ch06-prime-counting-function", "ch07-prime-number-theorem", "ch08-congruence-clock-arithmetic", "ch09-gcd-and-bezout", "ch10-fermats-little-theorem", "ch11-euler-theorem-and-totient", "ch12-twin-primes-and-gaps", "ch13-riemann-hypothesis-music-of-primes", "ch14-verification-is-not-proof", "ch15-no-formula-yet-pattern", "ch16-mersenne-primes-record-race", "ch17-rsa-trapdoor", "ch18-ulam-spiral", "ch19-where-do-primes-live-reckoning", "ch20-order-and-randomness-coexist", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["數論、集合與邏輯"]}, {"id": "sets", "title": "不只一種無限", "subtitle": "集合論與無限的直覺與驚嘆", "href": "books/set-theory/web/index.html", "count": 23, "chapters": ["README", "ch01-shepherds-pairing", "ch02-hilberts-hotel", "ch03-rationals-countable", "ch04-diagonal-argument", "ch05-the-continuum", "ch06-power-set-theorem", "ch07-cardinals-and-csb", "ch08-ordinals", "ch09-transfinite-induction", "ch10-russells-paradox", "ch11-zfc", "ch12-axiom-of-choice", "ch13-banach-tarski", "ch14-continuum-hypothesis", "ch15-independence", "ch16-incompleteness", "ch17-infinity-wars", "ch18-infinity-in-your-stack", "ch19-finale", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["數論、集合與邏輯"]}, {"id": "godel", "title": "這句話無法被證明", "subtitle": "哥德爾不完備的直覺與驚嘆", "href": "books/godel/web/index.html", "count": 20, "chapters": ["README", "ch01-mechanical-proof", "ch02-hilberts-dream", "ch03-true-vs-provable", "ch04-liar-to-unprovable", "ch05-godel-numbering", "ch06-diagonalization", "ch07-first-incompleteness", "ch08-second-incompleteness", "ch09-halting-problem", "ch10-undecidable-archipelago", "ch11-no-end-patching-holes", "ch12-where-G-is-true", "ch13-systems-that-escape", "ch14-what-godel-did-not-say", "ch15-gentzen-outsourcing-consistency", "ch16-one-sentence-G-decoded", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["數論、集合與邏輯"]}, {"id": "prob", "title": "馴服隨機", "subtitle": "機率與統計的直覺與驚嘆", "href": "books/probability/web/index.html", "count": 27, "chapters": ["README", "ch01-why-randomness", "ch02-three-faces", "ch03-combining-events", "ch04-conditional-independence", "ch05-bayes-theorem", "ch06-bayesian-worldview", "ch07-random-variables", "ch08-expectation", "ch09-variance", "ch10-covariance-correlation", "ch11-discrete-distributions", "ch12-continuous-distributions", "ch13-law-of-large-numbers", "ch14-central-limit-theorem", "ch15-normal-distribution", "ch16-sampling", "ch17-confidence-intervals", "ch18-hypothesis-testing", "ch19-statistics-breaks", "ch20-random-walk", "ch21-markov-chains", "ch22-brownian-motion", "ch23-taming-randomness", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["機率、排隊與混沌", "賽局與決策", "實驗與科學方法"]}, {"id": "queue", "title": "等待的數學", "subtitle": "排隊理論", "href": "books/queueing/web/index.html", "count": 26, "chapters": ["README", "ch01-why-queueing", "ch02-operational-laws", "ch03-probability-toolbox", "ch04-exponential", "ch05-poisson-process", "ch06-markov-chains", "ch07-ctmc-birth-death", "ch08-mm1", "ch09-mmc-erlang", "ch10-finite-capacity", "ch11-reversibility-burke", "ch12-mg1", "ch13-scheduling", "ch14-gg1-kingman", "ch15-heavy-tails", "ch16-jackson-networks", "ch17-closed-networks-mva", "ch18-network-limits", "ch19-simulation", "ch20-back-to-systems", "ch21-map-and-next", "appendix-a-notation", "appendix-b-formulas", "appendix-c-glossary", "appendix-d-reading-map"], "categories": ["機率、排隊與混沌", "後端與分散式系統"]}, {"id": "chaos-d", "title": "蝴蝶的鐵律", "subtitle": "混沌理論的直覺與驚嘆", "href": "books/chaos-d/web/index.html", "count": 23, "chapters": ["README", "ch01-laplace-promise", "ch02-three-body", "ch03-butterfly-sdic", "ch04-three-axes", "ch05-logistic-map", "ch06-fixed-points", "ch07-period-doubling", "ch08-feigenbaum", "ch09-chaos-and-windows", "ch10-phase-space", "ch11-strange-attractor", "ch12-fractals", "ch13-fractal-dimension", "ch14-lyapunov", "ch15-predictability-horizon", "ch16-stretch-fold", "ch17-chaos-vs-noise", "ch18-controlling-chaos", "ch19-seven-layers", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["機率、排隊與混沌"]}, {"id": "game", "title": "當理性互相碰撞", "subtitle": "賽局理論的直覺與驚嘆", "href": "books/game-theory/web/index.html", "count": 22, "chapters": ["README", "ch01-prisoners-dilemma", "ch02-nash-equilibrium", "ch03-best-response", "ch04-zero-sum-minimax", "ch05-mixed-strategies", "ch06-game-tree", "ch07-repeated-games", "ch08-tit-for-tat-folk-theorem", "ch09-evolutionary-ess", "ch10-coordination-schelling", "ch11-signaling-asymmetric-info", "ch12-fairness-trust", "ch13-mechanism-design", "ch14-auctions", "ch15-voting-arrow", "ch16-public-goods", "ch17-applications", "ch18-seven-layers", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["賽局與決策"]}, {"id": "decide", "title": "在不確定中下注", "subtitle": "決策與理性的直覺與驚嘆", "href": "books/decision-rationality/web/index.html", "count": 22, "chapters": ["README", "ch01-bet-and-test", "ch02-expected-value-st-petersburg", "ch03-utility-not-money", "ch04-risk-is-not-uncertainty", "ch05-bayesian-decision", "ch06-where-priors-come-from", "ch07-value-of-information", "ch08-reference-point", "ch09-loss-aversion-probability-weighting", "ch10-framing-effect", "ch11-allais-independence-axiom", "ch12-description-or-norm", "ch13-bounded-rationality-satisficing", "ch14-multi-attribute-decision", "ch15-sequential-decisions-sunk-cost", "ch16-when-the-opponent-reacts", "ch17-what-is-rationality", "ch18-five-algorithms-one-decision", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["賽局與決策", "機率、排隊與混沌", "思考偏誤與說服"]}, {"id": "pdox", "title": "沒說出口的那句", "subtitle": "反直覺難題與它們藏起來的假設", "href": "books/paradoxes/web/index.html", "count": 30, "chapters": ["ch01-anatomy-of-a-paradox", "ch02-monty-hall", "ch03-three-prisoners", "ch04-bertrand-box", "ch05-boy-or-girl", "ch06-false-positive", "ch07-simpson", "ch08-prosecutor-fallacy", "ch09-birthday", "ch10-gamblers-ruin", "ch11-gamblers-fallacy-hot-hand", "ch12-st-petersburg", "ch13-two-envelopes", "ch14-parrondo", "ch15-blue-eyes", "ch16-muddy-children", "ch17-unexpected-hanging", "ch18-two-generals", "ch19-nontransitive-dice", "ch20-condorcet", "ch21-braess", "ch22-newcomb", "ch23-sleeping-beauty", "ch24-bertrand-chord", "ch25-benford", "ch26-banach-tarski", "ch27-taxonomy", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["賽局與決策", "機率、排隊與混沌", "思考偏誤與說服"]}, {"id": "bias", "title": "思考的陷阱", "subtitle": "邏輯謬誤與認知偏誤的直覺與驚嘆", "href": "books/fallacies-biases/web/index.html", "count": 24, "chapters": ["README", "ch01-fast-and-slow", "ch02-heuristics-the-cost-of-thrift", "ch03-availability", "ch04-representativeness-anchoring", "ch05-affirming-consequent", "ch06-validity-vs-soundness", "ch07-attack-fallacies", "ch08-structural-fallacies", "ch09-language-and-statistical-fallacies", "ch10-base-rate-neglect", "ch11-conjunction-linda", "ch12-gamblers-fallacy-small-numbers", "ch13-confirmation-motivated-reasoning", "ch14-framing-loss-aversion", "ch15-social-biases-conformity", "ch16-memory-and-hindsight", "ch17-replication-crisis", "ch18-debiasing-limits", "ch19-bias-blind-spot", "ch20-one-brain-seven-layers", "appendix-a-notation", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["思考偏誤與說服", "賽局與決策", "實驗與科學方法", "大腦、記憶與學習"]}, {"id": "persuade", "title": "說服的結構", "subtitle": "從講贏辯論到改變行動", "href": "books/persuasion-craft/web/index.html", "count": 20, "chapters": ["ch01-winning-vs-persuading", "ch02-ethos-before-logos", "ch03-five-layer-resistance", "ch04-status-quo-and-incentives", "ch05-face-and-identity", "ch06-framing-and-reference-points", "ch07-moral-reframing", "ch08-choice-architecture-and-defaults", "ch09-toulmin-hidden-warrants", "ch10-steelman-and-inoculation", "ch11-analogical-bridging", "ch12-socratic-questioning", "ch13-motivational-interviewing", "ch14-street-epistemology", "ch15-narrative-and-mental-simulation", "ch16-micro-commitments-and-friction", "ch17-stakeholder-alignment-and-agenda", "ch18-ethics-of-persuasion", "ch19-persuasion-defense", "ch20-end-to-end-playbook"], "categories": ["思考偏誤與說服"]}, {"id": "expdes", "title": "干預的藝術", "subtitle": "實驗的本質、設計譜系與跨產業地圖", "href": "books/experimental-design/web/index.html", "count": 19, "chapters": ["README", "ch01-the-missing-page", "ch02-signal-noise-and-cost", "ch03-validity-two-axes", "ch04-control-blinding-randomization", "ch05-blocking-latin-crossover", "ch06-factorial-and-taguchi", "ch07-rsm-and-sequential-design", "ch08-ab-testing-and-cuped", "ch09-peeking-sequential-bandits", "ch10-interference-and-networks", "ch11-clinical-trials-and-ethics", "ch12-quasi-and-natural-experiments", "ch13-dark-side-of-measurement", "ch14-engineering-and-ai-eval", "ch15-six-industries-atlas", "ch16-designers-decision-map", "appendix-a-catalog", "appendix-b-glossary"], "categories": ["實驗與科學方法", "機率、排隊與混沌"]}, {"id": "scimethod", "title": "如何不騙自己", "subtitle": "科學方法的直覺與驚嘆", "href": "books/scientific-method/web/index.html", "count": 22, "chapters": ["README", "ch01-two-wards", "ch02-theory-laden-observation", "ch03-induction-abduction", "ch04-falsifiability", "ch05-controlled-experiment-engine", "ch06-correlation-causation", "ch07-bayesian-confirmation", "ch08-science-is-a-crowd", "ch09-p-value-betrayal", "ch10-two-kinds-of-truth", "ch11-motivated-reasoning", "ch12-science-vs-pseudoscience", "ch13-replication-repair", "ch14-mechanism", "ch15-testimony-authority-consensus", "ch16-failure-mode-catalog", "ch17-engineers-scientific-attitude", "ch18-ten-lenses-reconciled", "appendix-a-people-timeline", "appendix-b-glossary", "appendix-c-reading-map"], "categories": ["實驗與科學方法", "科學史與概念演變"]}, {"id": "qgen", "title": "問題誕生之前", "subtitle": "從理所當然到值得追問", "href": "books/question-genesis/web/index.html", "count": 26, "chapters": ["ch01-invisible-air", "ch02-galileo-stones", "ch03-soho-and-java", "ch04-wright-wind-tunnel", "ch05-cecilia-payne-stars", "ch06-cosmic-hiss", "ch07-vera-rubin-galaxy", "ch08-mcclintock-corn", "ch09-fifth-postulate", "ch10-coastline-of-britain", "ch11-turing-and-shannon", "ch12-everyday-lenses", "ch13-wald-bombers", "ch14-zero-average-man", "ch15-piaget-wrong-answers", "ch16-agassiz-glaciers", "ch17-alvarez-one-cm-clay", "ch18-marshall-easter-petri-dish", "ch19-champollion-rosetta-count", "ch20-mendeleev-blank-cards", "ch21-coase-why-firms-exist", "ch22-pasteur-mirror-crystals", "ch23-hubel-wiesel-slide-edge", "ch24-kahneman-tversky-heuristics", "appendix-a-timeline", "appendix-b-glossary"], "categories": ["科學史與概念演變"]}, {"id": "wrong", "title": "錯誤理論的解剖", "subtitle": "那些非常合理、卻錯了幾百年的理論", "href": "books/productive-wrongness/web/index.html", "count": 20, "chapters": ["ch01-rational-errors", "ch02-epicycles", "ch03-phlogiston", "ch04-planet-vulcan", "ch05-caloric-heat", "ch06-miasma-sewers", "ch07-luminiferous-aether", "ch08-martian-canals", "ch09-n-rays", "ch10-cold-fusion", "ch11-spontaneous-generation", "ch12-four-humors", "ch13-steady-state-universe", "ch14-lamarck-giraffe", "ch15-preformationism", "ch16-fixed-continents", "ch17-blending-inheritance", "ch18-kelvins-earth", "ch19-lysenkoism", "ch20-productive-wrongness"], "categories": ["科學史與概念演變"]}, {"id": "concept", "title": "概念誕生史", "subtitle": "發明一把切開世界的刀", "href": "books/concept-genesis/web/index.html", "count": 20, "chapters": ["ch01-the-concept-knife", "ch02-zero", "ch03-negative-and-imaginary", "ch04-the-field", "ch05-energy", "ch06-entropy", "ch07-algorithm", "ch08-species", "ch09-the-gene", "ch10-immunity", "ch11-risk", "ch12-inflation", "ch13-gdp", "ch14-intellectual-property", "ch15-phlogiston-and-caloric", "ch16-race-and-iq", "ch17-dsm-and-madness", "ch18-recasting-concepts", "ch19-concepts-in-the-making", "ch20-auditing-your-knives"], "categories": ["科學史與概念演變"]}, {"id": "expert", "title": "專家是怎麼煉成的", "subtitle": "一萬小時的真相與刻意練習的科學", "href": "books/expertise/web/index.html", "count": 20, "chapters": ["README", "ch01-talent-is-the-wrong-frame", "ch02-ten-thousand-hours", "ch03-hours-are-not-progress", "ch04-what-makes-it-deliberate", "ch05-feedback-loops", "ch06-mental-representations", "ch07-on-the-edge", "ch08-kind-vs-wicked", "ch09-how-much-does-practice-explain", "ch10-talent-returns", "ch11-plateaus-and-walls", "ch12-coaches-and-environment", "ch13-the-transfer-illusion", "ch14-age-and-sensitive-periods", "ch15-design-your-loop", "ch16-finale", "appendix-a-glossary", "appendix-b-studies-and-people", "appendix-c-reading-map"], "categories": ["大腦、記憶與學習"]}, {"id": "mem", "title": "大腦怎麼編造過去", "subtitle": "記憶作為重建的科學", "href": "books/memory/web/index.html", "count": 20, "chapters": ["README", "ch01-not-a-videotape", "ch02-encoding-storage-retrieval", "ch03-forgetting-is-a-feature", "ch04-reconstruction-bartlett", "ch05-misinformation-effect", "ch06-lost-in-the-mall", "ch07-drm-false-memory", "ch08-hippocampus-consolidation", "ch09-reconsolidation", "ch10-flashbulb-memory", "ch11-emotion-amygdala", "ch12-eyewitness-courtroom", "ch13-source-monitoring", "ch14-hsam-memory-palace", "ch15-remembering-better", "ch16-finale", "appendix-a-notation", "appendix-b-key-studies", "appendix-c-reading-map"], "categories": ["大腦、記憶與學習"]}, {"id": "sleep", "title": "大腦每晚的維護工作", "subtitle": "睡眠的科學", "href": "books/sleep/web/index.html", "count": 20, "chapters": ["README", "ch01-sleep-is-maintenance", "ch02-anatomy-of-a-night", "ch03-two-process-model", "ch04-clearance-glymphatic", "ch05-consolidation-memory", "ch06-rem-and-dreams", "ch07-calibration-shy-clock", "ch08-sleep-deprivation", "ch09-insomnia-cbti", "ch10-narcolepsy-disorders", "ch11-social-jetlag-shiftwork", "ch12-caffeine-alcohol-drugs", "ch13-short-sleepers-naps-polyphasic", "ch14-dreams-lucid-consciousness", "ch15-sleep-hygiene-evidence", "ch16-finale", "appendix-a-glossary", "appendix-b-key-studies-people", "appendix-c-reading-map"], "categories": ["大腦、記憶與學習"]}, {"id": "addct", "title": "大腦被劫持", "subtitle": "成癮的機制", "href": "books/addiction/web/index.html", "count": 20, "chapters": ["README", "ch01-why-hijacked", "ch02-reward-circuit", "ch03-dopamine-prediction-error", "ch04-wanting-vs-liking", "ch05-goal-to-habit", "ch06-tolerance-withdrawal", "ch07-cue-craving", "ch08-incentive-sensitization", "ch09-behavioral-addiction", "ch10-disease-vs-learning", "ch11-vulnerability", "ch12-rat-park-environment", "ch13-recovery-neuroscience", "ch14-how-treatment-works", "ch15-digital-hijack", "ch16-finale", "appendix-a-glossary", "appendix-b-studies-and-people", "appendix-c-reading-map"], "categories": ["大腦、記憶與學習"]}]}</script>
 <script>
 (function(){
-  var KEY = 'bookshelf:hidden:v1';
-  var grid = document.querySelector('.grid');
-  var btn = document.getElementById('toggle-hidden');
-  if (!grid || !btn) return;
-  var manage = false;
+  var catalogNode = document.getElementById('shelf-catalog');
+  if (!catalogNode) return;
+  var DATA;
+  try { DATA = JSON.parse(catalogNode.textContent); } catch (e) { return; }
+  if (!DATA || !Array.isArray(DATA.books)) return;
 
-  function read(){
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return [];
-      var arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
-  }
-  function write(list){
-    try { localStorage.setItem(KEY, JSON.stringify(list)); }
-    catch (e) { /* private mode / quota / disabled: hide still works this session */ }
-  }
+  var HIDDEN_KEY = 'bookshelf:hidden:v1';
+  var VIEW_KEY = 'bookshelf:view:v1';
+  var THEME_KEY = 'bookshelf:theme:v1';
+  var DEFAULT_CAT = '未分類';
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
-  var known = {};
-  cards.forEach(function(c){ known[c.getAttribute('data-book-id')] = c; });
+  var catColor = {};
+  (DATA.categories || []).forEach(function(c){ catColor[c.name] = c.color; });
+  var hasRealCats = !(DATA.categories.length === 1 && DATA.categories[0].name === DEFAULT_CAT);
 
-  // Prune ids whose card no longer exists (book removed from the registry
-  // while it was hidden) so dead entries cannot pile up forever.
-  var hset = {};
-  read().forEach(function(id){ if (known.hasOwnProperty(id)) hset[id] = true; });
-  function keys(){ var a = []; for (var k in hset) if (hset[k]) a.push(k); return a; }
-  write(keys());
+  var layout = document.getElementById('layout');
+  var root = document.getElementById('shelf-root');
+  var railViews = document.getElementById('rail-views');
+  var railCats = document.getElementById('rail-cats');
+  var mobileChips = document.getElementById('mobile-chips');
+  var contWrap = document.getElementById('continue-wrap');
+  var contGrid = document.getElementById('continue-grid');
+  var dSearch = document.getElementById('d-search');
+  var mSearch = document.getElementById('m-search');
+  var dSearchWrap = document.getElementById('d-search-wrap');
+  var mSearchWrap = document.getElementById('m-search-wrap');
+  var dClear = document.getElementById('d-clear');
+  var mClear = document.getElementById('m-clear');
+  var btnView = document.getElementById('toggle-view');
+  var mBtnView = document.getElementById('m-view');
+  var btnTheme = document.getElementById('toggle-theme');
+  var mBtnTheme = document.getElementById('m-theme');
+  var btnHidden = document.getElementById('toggle-hidden');
+  var mBtnHidden = document.getElementById('m-hidden');
 
-  function render(){
-    cards.forEach(function(c){
-      var id = c.getAttribute('data-book-id');
-      var isHidden = !!hset[id];
-      c.style.display = (isHidden && !manage) ? 'none' : '';
-      c.classList.toggle('dim', isHidden && manage);
-      var x = c.querySelector('.x');
-      if (x){
-        x.textContent = isHidden ? '↺' : '✕';
-        x.title = isHidden ? '恢復顯示'
-                           : '從書架隱藏（僅此瀏覽器，不刪原檔）';
-      }
-    });
-    var n = keys().length;
-    if (n === 0) manage = false;
-    btn.hidden = (n === 0);
-    if (n > 0) btn.textContent = manage ? '完成'
-                                        : ('顯示已隱藏 (' + n + ')');
+  if (!hasRealCats) {
+    document.getElementById('rail-cats-group').hidden = true;
+    document.getElementById('stat-cat-sep').hidden = true;
+    document.getElementById('stat-cat-wrap').hidden = true;
   }
 
-  grid.addEventListener('click', function(e){
-    var x = (e.target && e.target.closest) ? e.target.closest('.x') : null;
-    if (!x) return;
-    e.preventDefault();   // the card is an <a>; do not navigate
-    e.stopPropagation();
-    var card = x.closest('.card');
-    if (!card) return;
-    var id = card.getAttribute('data-book-id');
-    if (hset[id]) delete hset[id]; else hset[id] = true;
-    write(keys());
-    render();
-  });
-
-  btn.addEventListener('click', function(){ manage = !manage; render(); });
-
-  // --- card / list view toggle, persisted per browser ---
-  var VKEY = 'bookshelf:view:v1';
-  var vbtn = document.getElementById('toggle-view');
-  function readView(){
-    try { return localStorage.getItem(VKEY) === 'list' ? 'list' : 'grid'; }
-    catch (e) { return 'grid'; }
+  function storageGet(k){
+    try { return localStorage.getItem(k); } catch (e) { return null; }
   }
-  var view = readView();
-  function applyView(){
-    grid.classList.toggle('list', view === 'list');
-    if (vbtn) vbtn.textContent = (view === 'list') ? '▦ 卡片' : '☰ 清單';
+  function storageSet(k, v){
+    try { localStorage.setItem(k, v); } catch (e) {}
   }
-  if (vbtn) vbtn.addEventListener('click', function(){
-    view = (view === 'list') ? 'grid' : 'list';
-    try { localStorage.setItem(VKEY, view); } catch (e) {}
-    applyView();
-  });
-  applyView();
 
-  // --- reading progress, read from the reader's own '<book-id>.last' key ---
-  var PROG = {};
+  // Hidden books state (pruned to live registry)
+  var knownIds = {};
+  DATA.books.forEach(function(b){ knownIds[b.id] = true; });
+  var hiddenSet = {};
   try {
-    var pn = document.getElementById('shelf-progress');
-    if (pn) PROG = JSON.parse(pn.textContent) || {};
-  } catch (e) { PROG = {}; }
-  function lastChapter(bid){
-    try { var v = localStorage.getItem(bid + '.last'); return v === null ? null : JSON.parse(v); }
-    catch (e) { return null; }   // reader stores it JSON-encoded, like everything else
+    var rawH = storageGet(HIDDEN_KEY);
+    if (rawH) {
+      var parsed = JSON.parse(rawH);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(function(id){ if (knownIds[id]) hiddenSet[id] = true; });
+      }
+    }
+  } catch (e) {}
+  function saveHidden(){
+    var arr = Object.keys(hiddenSet).filter(function(k){ return hiddenSet[k]; });
+    storageSet(HIDDEN_KEY, JSON.stringify(arr));
+    return arr.length;
   }
-  cards.forEach(function(c){
-    var prog = c.querySelector('.prog');
-    if (!prog) return;
-    var ids = PROG[c.getAttribute('data-book-id')];
-    var last = lastChapter(c.getAttribute('data-book-id'));
-    if (!last || !ids || !ids.length) return;          // never opened / unknown → no bar
-    var txt = prog.querySelector('.ptxt');
-    var fill = prog.querySelector('.pbar > i');
-    var idx = ids.indexOf(last);
-    if (idx < 0){                                       // single-page '整本' view or a stale id
-      prog.classList.add('on', 'nobar');
-      if (txt) txt.textContent = '閱讀中';
+  saveHidden();
+
+  // Reading progress from reader's '<book-id>.last'
+  var progressMap = {};
+  DATA.books.forEach(function(b){
+    var raw = storageGet(b.id + '.last');
+    if (raw === null) return;
+    var last;
+    try { last = JSON.parse(raw); } catch (e) { return; }
+    if (!last || !b.chapters || !b.chapters.length) return;
+    var idx = b.chapters.indexOf(last);
+    if (idx < 0) {
+      progressMap[b.id] = { pct: -1, idx: -1, total: b.chapters.length, done: false };
+    } else {
+      var pct = Math.round((idx + 1) / b.chapters.length * 100);
+      progressMap[b.id] = { pct: pct, idx: idx, total: b.chapters.length, done: pct >= 100 };
+    }
+  });
+
+  // View & theme state
+  var state = {
+    filter: '__all__',
+    query: '',
+    manageHidden: false,
+    view: storageGet(VIEW_KEY) === 'list' ? 'list' : 'grid',
+    theme: storageGet(THEME_KEY) === 'dark' ? 'dark' : 'light'
+  };
+
+  function applyTheme(){
+    if (state.theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (btnTheme) btnTheme.textContent = '☀ 紙白';
+      if (mBtnTheme) mBtnTheme.textContent = '☀';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (btnTheme) btnTheme.textContent = '☾ 深色';
+      if (mBtnTheme) mBtnTheme.textContent = '☾';
+    }
+  }
+  function applyView(){
+    var isList = state.view === 'list';
+    layout.classList.toggle('view-list', isList);
+    if (btnView) btnView.textContent = isList ? '▦ 卡片' : '☰ 清單';
+    if (mBtnView) mBtnView.textContent = isList ? '▦' : '☰';
+  }
+
+  function isVisibleBook(b){
+    return state.manageHidden || !hiddenSet[b.id];
+  }
+
+  function matchesQuery(b, q){
+    if (!q) return true;
+    var hay = (b.title + ' ' + b.subtitle + ' ' + b.categories.join(' ')).toLowerCase();
+    return q.split(/\s+/).every(function(tok){ return !tok || hay.indexOf(tok) !== -1; });
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function buildCard(b, activeCategory){
+    var isHidden = !!hiddenSet[b.id];
+    var primaryCat = b.categories[0];
+    var spineColor = catColor[activeCategory && b.categories.indexOf(activeCategory) >= 0 ? activeCategory : primaryCat] || '#9c581c';
+
+    var a = el('a', 'card' + (isHidden ? ' dim' : ''));
+    a.href = b.href;
+    a.setAttribute('data-book-id', b.id);
+    a.style.setProperty('--spine', spineColor);
+
+    var x = el('span', 'x', isHidden ? '↺' : '✕');
+    x.title = isHidden ? '恢復顯示' : '從書架隱藏（僅此瀏覽器，不刪原檔）';
+    x.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if (hiddenSet[b.id]) delete hiddenSet[b.id]; else hiddenSet[b.id] = true;
+      var n = saveHidden();
+      if (n === 0) state.manageHidden = false;
+      renderAll();
+    });
+    a.appendChild(x);
+
+    a.appendChild(el('div', 'ct', b.title));
+    if (b.subtitle) a.appendChild(el('div', 'cs', b.subtitle));
+
+    var foot = el('div', 'card-foot');
+
+    // Tags: in 'all' view show secondary tags; in filtered/search view show all other categories
+    var tagList = [];
+    if (hasRealCats) {
+      if (state.filter === '__all__' && !state.query) {
+        tagList = b.categories.slice(1);
+      } else {
+        tagList = b.categories.filter(function(c){ return c !== activeCategory; });
+      }
+    }
+    if (tagList.length) {
+      var tagsWrap = el('div', 'tags');
+      tagList.forEach(function(catName){
+        var t = el('span', 'tag');
+        var td = el('span', 'tag-dot');
+        td.style.setProperty('--tdot', catColor[catName] || '#8d8373');
+        t.appendChild(td);
+        t.appendChild(document.createTextNode(catName));
+        t.title = '篩選「' + catName + '」';
+        t.addEventListener('click', function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          setFilter(catName);
+        });
+        tagsWrap.appendChild(t);
+      });
+      foot.appendChild(tagsWrap);
+    }
+
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', 'cm', b.count + ' 篇'));
+
+    var pr = progressMap[b.id];
+    var prog = el('div', 'prog');
+    if (pr) {
+      prog.classList.add('on');
+      if (pr.pct < 0) {
+        prog.classList.add('nobar');
+        prog.appendChild(el('span', 'ptxt', '閱讀中'));
+      } else {
+        if (pr.done) prog.classList.add('done');
+        var pbar = el('span', 'pbar');
+        var fill = el('i');
+        fill.style.width = pr.pct + '%';
+        pbar.appendChild(fill);
+        prog.appendChild(pbar);
+        prog.appendChild(el('span', 'ptxt', pr.done ? '已讀完' : (pr.pct + '%')));
+        prog.title = '讀到第 ' + (pr.idx + 1) + ' / ' + pr.total + ' 篇';
+      }
+      meta.appendChild(prog);
+    }
+    foot.appendChild(meta);
+    a.appendChild(foot);
+    return a;
+  }
+
+  function renderContinue(){
+    contGrid.innerHTML = '';
+    var inProg = DATA.books.filter(function(b){
+      if (hiddenSet[b.id]) return false;
+      var pr = progressMap[b.id];
+      return pr && !pr.done;
+    });
+    var statReadSep = document.getElementById('stat-read-sep');
+    var statReadWrap = document.getElementById('stat-read-wrap');
+    var statReading = document.getElementById('stat-reading');
+    if (inProg.length) {
+      statReadSep.hidden = false;
+      statReadWrap.hidden = false;
+      statReading.textContent = String(inProg.length);
+    } else {
+      statReadSep.hidden = true;
+      statReadWrap.hidden = true;
+    }
+
+    if (!inProg.length || state.filter !== '__all__' || state.query) {
+      contWrap.hidden = true;
       return;
     }
-    var pct = Math.round((idx + 1) / ids.length * 100);
-    if (fill) fill.style.width = pct + '%';
-    if (txt) txt.textContent = '進度 ' + pct + '%';
-    prog.title = '讀到第 ' + (idx + 1) + ' / ' + ids.length + ' 篇';
-    prog.classList.add('on');
-    if (pct >= 100) prog.classList.add('done');
+    contWrap.hidden = false;
+    inProg.slice(0, 6).forEach(function(b){
+      var pr = progressMap[b.id];
+      var a = el('a', 'continue-card');
+      a.href = b.href;
+      a.style.setProperty('--spine', catColor[b.categories[0]] || '#9c581c');
+      a.appendChild(el('div', 'continue-ct', b.title));
+      var bar = el('span', 'pbar');
+      var fill = el('i');
+      fill.style.width = (pr.pct < 0 ? 15 : pr.pct) + '%';
+      bar.appendChild(fill);
+      a.appendChild(bar);
+      var m = el('div', 'continue-meta');
+      m.appendChild(el('span', '', pr.pct < 0 ? '閱讀中' : ('第 ' + (pr.idx + 1) + ' / ' + pr.total + ' 篇（' + pr.pct + '%）')));
+      m.appendChild(el('span', '', '繼續 →'));
+      a.appendChild(m);
+      contGrid.appendChild(a);
+    });
+  }
+
+  function renderNav(){
+    var visibleBooks = DATA.books.filter(isVisibleBook);
+    var readingCount = visibleBooks.filter(function(b){ return !!progressMap[b.id]; }).length;
+    var hiddenCount = Object.keys(hiddenSet).filter(function(k){ return hiddenSet[k]; }).length;
+
+    // Desktop rail views
+    railViews.innerHTML = '';
+    var views = [{ id: '__all__', label: '全部書籍', count: visibleBooks.length, dot: null }];
+    if (readingCount > 0) {
+      views.push({ id: '__reading__', label: '閱讀中／已讀', count: readingCount, dot: '#a68247' });
+    }
+    views.forEach(function(v){
+      var btn = el('button', 'nav-item' + (state.filter === v.id && !state.query ? ' active' : ''));
+      btn.type = 'button';
+      var left = el('span', 'nav-left');
+      if (v.dot) {
+        var d = el('span', 'dot');
+        d.style.setProperty('--dot', v.dot);
+        left.appendChild(d);
+      }
+      left.appendChild(el('span', 'nav-text', v.label));
+      btn.appendChild(left);
+      btn.appendChild(el('span', 'nav-cnt', String(v.count)));
+      btn.addEventListener('click', function(){ setFilter(v.id); });
+      railViews.appendChild(btn);
+    });
+
+    // Desktop rail categories & mobile chips
+    railCats.innerHTML = '';
+    mobileChips.innerHTML = '';
+
+    function addMobileChip(id, label, count, color){
+      var c = el('button', 'chip' + (state.filter === id && !state.query ? ' active' : ''));
+      c.type = 'button';
+      if (color && !(state.filter === id && !state.query)) {
+        var d = el('span', 'dot');
+        d.style.setProperty('--dot', color);
+        c.appendChild(d);
+      }
+      c.appendChild(document.createTextNode(label));
+      c.appendChild(el('span', 'chip-cnt', String(count)));
+      c.addEventListener('click', function(){ setFilter(id); });
+      mobileChips.appendChild(c);
+    }
+
+    addMobileChip('__all__', '全部', visibleBooks.length, null);
+    if (readingCount > 0) addMobileChip('__reading__', '閱讀中', readingCount, '#a68247');
+
+    if (hasRealCats) {
+      DATA.categories.forEach(function(cat){
+        var cnt = visibleBooks.filter(function(b){ return b.categories.indexOf(cat.name) >= 0; }).length;
+        if (cnt === 0) return;
+        var btn = el('button', 'nav-item' + (state.filter === cat.name && !state.query ? ' active' : ''));
+        btn.type = 'button';
+        var left = el('span', 'nav-left');
+        var d = el('span', 'dot');
+        d.style.setProperty('--dot', cat.color);
+        left.appendChild(d);
+        left.appendChild(el('span', 'nav-text', cat.name));
+        btn.appendChild(left);
+        btn.appendChild(el('span', 'nav-cnt', String(cnt)));
+        btn.addEventListener('click', function(){ setFilter(cat.name); });
+        railCats.appendChild(btn);
+
+        addMobileChip(cat.name, cat.name, cnt, cat.color);
+      });
+    }
+
+    // Hidden manage toggle
+    btnHidden.hidden = (hiddenCount === 0);
+    if (mBtnHidden) mBtnHidden.hidden = (hiddenCount === 0);
+    if (hiddenCount > 0) {
+      var hLabel = state.manageHidden ? '完成管理' : ('已隱藏 (' + hiddenCount + ')');
+      btnHidden.textContent = hLabel;
+      btnHidden.classList.toggle('active', state.manageHidden);
+      if (mBtnHidden) {
+        mBtnHidden.textContent = state.manageHidden ? '完成' : ('隱藏 ' + hiddenCount);
+        mBtnHidden.classList.toggle('active', state.manageHidden);
+      }
+    }
+
+    // Stats book count reflects visible books
+    document.getElementById('stat-books').textContent = String(visibleBooks.length);
+  }
+
+  function renderMain(){
+    root.innerHTML = '';
+    var q = state.query.trim().toLowerCase();
+    var visibleBooks = DATA.books.filter(isVisibleBook);
+
+    // Search mode
+    if (q) {
+      var hits = visibleBooks.filter(function(b){ return matchesQuery(b, q); });
+      var banner = el('div', 'view-banner');
+      var h2 = el('h2', 'view-banner-title');
+      h2.appendChild(el('span', 'view-banner-bar'));
+      h2.appendChild(document.createTextNode('搜尋：「' + state.query.trim() + '」'));
+      banner.appendChild(h2);
+      var bmeta = el('div', 'view-banner-meta');
+      bmeta.appendChild(el('span', '', '找到 ' + hits.length + ' 本'));
+      var clr = el('button', 'tool-btn', '清除搜尋');
+      clr.type = 'button';
+      clr.addEventListener('click', clearSearch);
+      bmeta.appendChild(clr);
+      banner.appendChild(bmeta);
+      root.appendChild(banner);
+
+      if (!hits.length) {
+        var empty = el('div', 'empty');
+        empty.appendChild(el('p', '', '沒有符合條件的書籍。'));
+        var reset = el('button', 'tool-btn', '回到全部書籍');
+        reset.type = 'button';
+        reset.addEventListener('click', clearSearch);
+        empty.appendChild(reset);
+        root.appendChild(empty);
+        return;
+      }
+      var grid = el('div', 'grid');
+      hits.forEach(function(b){ grid.appendChild(buildCard(b, null)); });
+      root.appendChild(grid);
+      return;
+    }
+
+    // Reading progress filter
+    if (state.filter === '__reading__') {
+      var reading = visibleBooks.filter(function(b){ return !!progressMap[b.id]; });
+      var rb = el('div', 'view-banner');
+      var rh = el('h2', 'view-banner-title');
+      var rbar = el('span', 'view-banner-bar');
+      rbar.style.setProperty('--spine', '#a68247');
+      rh.appendChild(rbar);
+      rh.appendChild(document.createTextNode('閱讀中與已讀完'));
+      rb.appendChild(rh);
+      var rm = el('div', 'view-banner-meta');
+      rm.appendChild(el('span', '', reading.length + ' 本'));
+      var back = el('button', 'tool-btn', '← 全部書籍');
+      back.type = 'button';
+      back.addEventListener('click', function(){ setFilter('__all__'); });
+      rm.appendChild(back);
+      rb.appendChild(rm);
+      root.appendChild(rb);
+
+      if (!reading.length) {
+        var re = el('div', 'empty');
+        re.appendChild(el('p', '', '目前沒有閱讀紀錄。點開任一本書開始閱讀後，進度會自動顯示在這裡。'));
+        root.appendChild(re);
+        return;
+      }
+      var rg = el('div', 'grid');
+      reading.forEach(function(b){ rg.appendChild(buildCard(b, null)); });
+      root.appendChild(rg);
+      return;
+    }
+
+    // Single category filter (shows Primary books + Cross-disciplinary Secondary books)
+    if (state.filter !== '__all__') {
+      var cat = state.filter;
+      var color = catColor[cat] || '#9c581c';
+      var primary = visibleBooks.filter(function(b){ return b.categories[0] === cat; });
+      var secondary = visibleBooks.filter(function(b){
+        return b.categories[0] !== cat && b.categories.indexOf(cat) >= 0;
+      });
+
+      var cb = el('div', 'view-banner');
+      var ch = el('h2', 'view-banner-title');
+      var cbar = el('span', 'view-banner-bar');
+      cbar.style.setProperty('--spine', color);
+      ch.appendChild(cbar);
+      ch.appendChild(document.createTextNode(cat));
+      cb.appendChild(ch);
+
+      var cm = el('div', 'view-banner-meta');
+      var desc = primary.length + ' 本核心';
+      if (secondary.length) desc += ' · ' + secondary.length + ' 本跨領域收錄';
+      cm.appendChild(el('span', '', desc));
+      var bbtn = el('button', 'tool-btn', '← 全部書架');
+      bbtn.type = 'button';
+      bbtn.addEventListener('click', function(){ setFilter('__all__'); });
+      cm.appendChild(bbtn);
+      cb.appendChild(cm);
+      root.appendChild(cb);
+
+      if (!primary.length && !secondary.length) {
+        var ce = el('div', 'empty');
+        ce.appendChild(el('p', '', '此分類下沒有顯示中的書籍。'));
+        root.appendChild(ce);
+        return;
+      }
+      if (primary.length) {
+        var pg = el('div', 'grid');
+        primary.forEach(function(b){ pg.appendChild(buildCard(b, cat)); });
+        root.appendChild(pg);
+      }
+      if (secondary.length) {
+        root.appendChild(el('div', 'sub-sec-label', '跨領域相關書籍'));
+        var sg = el('div', 'grid');
+        secondary.forEach(function(b){
+          var card = buildCard(b, cat);
+          card.classList.add('secondary');
+          sg.appendChild(card);
+        });
+        root.appendChild(sg);
+      }
+      return;
+    }
+
+    // Default 'All' mode: grouped by primary category (no duplicate cards!)
+    var shownAny = false;
+    DATA.categories.forEach(function(cat){
+      var items = visibleBooks.filter(function(b){ return b.categories[0] === cat.name; });
+      if (!items.length) return;
+      shownAny = true;
+      var crossCount = visibleBooks.filter(function(b){
+        return b.categories[0] !== cat.name && b.categories.indexOf(cat.name) >= 0;
+      }).length;
+
+      var sec = el('section', 'shelf-sec');
+      sec.setAttribute('data-cat', cat.name);
+
+      if (hasRealCats) {
+        var bar = el('div', 'sec-bar');
+        bar.style.setProperty('--spine', cat.color);
+        var h2 = el('h2', 'sec-title');
+        h2.appendChild(el('span', 'sec-dot'));
+        h2.appendChild(document.createTextNode(cat.name));
+        h2.appendChild(el('span', 'sec-cnt', String(items.length)));
+        bar.appendChild(h2);
+
+        if (crossCount > 0) {
+          var more = el('button', 'sec-more', '含跨領域共 ' + (items.length + crossCount) + ' 本 →');
+          more.type = 'button';
+          more.addEventListener('click', function(){ setFilter(cat.name); });
+          bar.appendChild(more);
+        }
+        sec.appendChild(bar);
+      }
+
+      var grid = el('div', 'grid');
+      items.forEach(function(b){ grid.appendChild(buildCard(b, null)); });
+      sec.appendChild(grid);
+      root.appendChild(sec);
+    });
+
+    if (!shownAny) {
+      var ae = el('div', 'empty');
+      ae.appendChild(el('p', '', '書架上所有書籍都已隱藏。'));
+      var unhide = el('button', 'tool-btn', '顯示已隱藏的書');
+      unhide.type = 'button';
+      unhide.addEventListener('click', function(){ state.manageHidden = true; renderAll(); });
+      ae.appendChild(unhide);
+      root.appendChild(ae);
+    }
+  }
+
+  function syncSearchUI(){
+    if (dSearch.value !== state.query) dSearch.value = state.query;
+    if (mSearch.value !== state.query) mSearch.value = state.query;
+    dSearchWrap.classList.toggle('has-q', !!state.query);
+    mSearchWrap.classList.toggle('has-q', !!state.query);
+  }
+
+  function setFilter(cat){
+    state.filter = cat;
+    state.query = '';
+    syncSearchUI();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function clearSearch(){
+    state.query = '';
+    syncSearchUI();
+    renderAll();
+  }
+
+  function onSearchInput(val){
+    state.query = val;
+    syncSearchUI();
+    renderAll();
+  }
+
+  function renderAll(){
+    applyTheme();
+    applyView();
+    renderNav();
+    renderContinue();
+    renderMain();
+  }
+
+  dSearch.addEventListener('input', function(){ onSearchInput(dSearch.value); });
+  mSearch.addEventListener('input', function(){ onSearchInput(mSearch.value); });
+  dClear.addEventListener('click', function(){ clearSearch(); dSearch.focus(); });
+  mClear.addEventListener('click', function(){ clearSearch(); mSearch.focus(); });
+
+  function toggleView(){
+    state.view = (state.view === 'list') ? 'grid' : 'list';
+    storageSet(VIEW_KEY, state.view);
+    applyView();
+  }
+  function toggleTheme(){
+    state.theme = (state.theme === 'dark') ? 'light' : 'dark';
+    storageSet(THEME_KEY, state.theme);
+    applyTheme();
+  }
+  if (btnView) btnView.addEventListener('click', toggleView);
+  if (mBtnView) mBtnView.addEventListener('click', toggleView);
+  if (btnTheme) btnTheme.addEventListener('click', toggleTheme);
+  if (mBtnTheme) mBtnTheme.addEventListener('click', toggleTheme);
+  function toggleManageHidden(){
+    state.manageHidden = !state.manageHidden;
+    renderAll();
+  }
+  if (btnHidden) btnHidden.addEventListener('click', toggleManageHidden);
+  if (mBtnHidden) mBtnHidden.addEventListener('click', toggleManageHidden);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== dSearch && document.activeElement !== mSearch && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      var target = (window.innerWidth <= 960) ? mSearch : dSearch;
+      target.focus();
+      target.select();
+    } else if (e.key === 'Escape') {
+      if (state.query) clearSearch();
+      else if (state.filter !== '__all__') setFilter('__all__');
+      if (document.activeElement === dSearch || document.activeElement === mSearch) {
+        document.activeElement.blur();
+      }
+    }
   });
 
-  render();
+  renderAll();
 })();
 </script>
 </body>

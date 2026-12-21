@@ -1,165 +1,212 @@
 {
   "shelf_output": "bookshelf.html",
+  "title": "書架",
+  "subtitle": "跨領域技術、數學、科學與思維書庫",
+  "categories": [
+    { "name": "AI 與大模型", "color": "#2b5b84" },
+    { "name": "後端與分散式系統", "color": "#3d6b59" },
+    { "name": "資安與漏洞挖掘", "color": "#8c3b3b" },
+    { "name": "微積分、代數與幾何", "color": "#5a4b81" },
+    { "name": "數論、集合與邏輯", "color": "#485e74" },
+    { "name": "機率、排隊與混沌", "color": "#b5651d" },
+    { "name": "賽局與決策", "color": "#9a5b32" },
+    { "name": "思考偏誤與說服", "color": "#8a5a75" },
+    { "name": "實驗與科學方法", "color": "#2f6f6d" },
+    { "name": "科學史與概念演變", "color": "#7a6a3f" },
+    { "name": "大腦、記憶與學習", "color": "#5f7350" }
+  ],
   "books": [
     {
       "id": "aiib",
       "title": "從後端到 AI Infra",
-      "config": "web/book.config.json"
-    },
-    {
-      "id": "tla",
-      "title": "把系統寫成定理",
-      "config": "books/tlaplus/web/book.config.json"
-    },
-    {
-      "id": "calc",
-      "title": "馴服無限",
-      "config": "books/calculus/web/book.config.json"
-    },
-    {
-      "id": "trig",
-      "title": "圓的影子",
-      "config": "books/trig/web/book.config.json"
-    },
-    {
-      "id": "swhist",
-      "title": "複雜度守恆",
-      "config": "books/software-history/web/book.config.json"
-    },
-    {
-      "id": "prob",
-      "title": "馴服隨機",
-      "config": "books/probability/web/book.config.json"
-    },
-    {
-      "id": "linalg",
-      "title": "矩陣是動詞",
-      "config": "books/linear-algebra/web/book.config.json"
+      "config": "web/book.config.json",
+      "categories": ["AI 與大模型", "後端與分散式系統"]
     },
     {
       "id": "labs",
       "title": "藍圖之外",
-      "config": "books/model-labs/web/book.config.json"
+      "config": "books/model-labs/web/book.config.json",
+      "categories": ["AI 與大模型"]
     },
     {
       "id": "attn",
       "title": "注意力機制的原理",
-      "config": "books/attention/web/book.config.json"
-    },
-    {
-      "id": "fail",
-      "title": "正常意外",
-      "config": "books/systems-failure/web/book.config.json"
-    },
-    {
-      "id": "queue",
-      "title": "等待的數學",
-      "config": "books/queueing/web/book.config.json"
-    },
-    {
-      "id": "sets",
-      "title": "不只一種無限",
-      "config": "books/set-theory/web/book.config.json"
-    },
-    {
-      "id": "game",
-      "title": "當理性互相碰撞",
-      "config": "books/game-theory/web/book.config.json"
-    },
-    {
-      "id": "chaos-d",
-      "title": "蝴蝶的鐵律",
-      "config": "books/chaos-d/web/book.config.json"
-    },
-    {
-      "id": "expert",
-      "title": "專家是怎麼煉成的",
-      "config": "books/expertise/web/book.config.json"
-    },
-    {
-      "id": "mem",
-      "title": "大腦怎麼編造過去",
-      "config": "books/memory/web/book.config.json"
-    },
-    {
-      "id": "sleep",
-      "title": "大腦每晚的維護工作",
-      "config": "books/sleep/web/book.config.json"
-    },
-    {
-      "id": "addct",
-      "title": "大腦被劫持",
-      "config": "books/addiction/web/book.config.json"
-    },
-    {
-      "id": "primes",
-      "title": "乘法的原子",
-      "config": "books/number-theory/web/book.config.json"
-    },
-    {
-      "id": "godel",
-      "title": "這句話無法被證明",
-      "config": "books/godel/web/book.config.json"
-    },
-    {
-      "id": "bias",
-      "title": "思考的陷阱",
-      "config": "books/fallacies-biases/web/book.config.json"
-    },
-    {
-      "id": "scimethod",
-      "title": "如何不騙自己",
-      "config": "books/scientific-method/web/book.config.json"
-    },
-    {
-      "id": "decide",
-      "title": "在不確定中下注",
-      "config": "books/decision-rationality/web/book.config.json"
-    },
-    {
-      "id": "mech",
-      "title": "機制之下",
-      "config": "books/backend-mechanisms/web/book.config.json"
-    },
-    {
-      "id": "pdox",
-      "title": "沒說出口的那句",
-      "config": "books/paradoxes/web/book.config.json"
-    },
-    {
-      "id": "qgen",
-      "title": "問題誕生之前",
-      "config": "books/question-genesis/web/book.config.json"
-    },
-    {
-      "id": "vuln",
-      "title": "邊界失守",
-      "config": "books/vuln-hunting/web/book.config.json"
+      "config": "books/attention/web/book.config.json",
+      "categories": ["AI 與大模型", "微積分、代數與幾何"]
     },
     {
       "id": "eagent",
       "title": "企業級 Agent 工程",
-      "config": "books/enterprise-agents/web/book.config.json"
+      "config": "books/enterprise-agents/web/book.config.json",
+      "categories": ["AI 與大模型"]
     },
     {
-      "id": "expdes",
-      "title": "干預的藝術",
-      "config": "books/experimental-design/web/book.config.json"
+      "id": "mech",
+      "title": "機制之下",
+      "config": "books/backend-mechanisms/web/book.config.json",
+      "categories": ["後端與分散式系統", "資安與漏洞挖掘"]
     },
     {
-      "id": "wrong",
-      "title": "錯誤理論的解剖",
-      "config": "books/productive-wrongness/web/book.config.json"
+      "id": "tla",
+      "title": "把系統寫成定理",
+      "config": "books/tlaplus/web/book.config.json",
+      "categories": ["後端與分散式系統", "數論、集合與邏輯", "資安與漏洞挖掘"]
+    },
+    {
+      "id": "fail",
+      "title": "正常意外",
+      "config": "books/systems-failure/web/book.config.json",
+      "categories": ["後端與分散式系統"]
+    },
+    {
+      "id": "swhist",
+      "title": "複雜度守恆",
+      "config": "books/software-history/web/book.config.json",
+      "categories": ["後端與分散式系統", "科學史與概念演變"]
+    },
+    {
+      "id": "vuln",
+      "title": "邊界失守",
+      "config": "books/vuln-hunting/web/book.config.json",
+      "categories": ["資安與漏洞挖掘"]
+    },
+    {
+      "id": "calc",
+      "title": "馴服無限",
+      "config": "books/calculus/web/book.config.json",
+      "categories": ["微積分、代數與幾何"]
+    },
+    {
+      "id": "trig",
+      "title": "圓的影子",
+      "config": "books/trig/web/book.config.json",
+      "categories": ["微積分、代數與幾何"]
+    },
+    {
+      "id": "linalg",
+      "title": "矩陣是動詞",
+      "config": "books/linear-algebra/web/book.config.json",
+      "categories": ["微積分、代數與幾何"]
+    },
+    {
+      "id": "primes",
+      "title": "乘法的原子",
+      "config": "books/number-theory/web/book.config.json",
+      "categories": ["數論、集合與邏輯"]
+    },
+    {
+      "id": "sets",
+      "title": "不只一種無限",
+      "config": "books/set-theory/web/book.config.json",
+      "categories": ["數論、集合與邏輯"]
+    },
+    {
+      "id": "godel",
+      "title": "這句話無法被證明",
+      "config": "books/godel/web/book.config.json",
+      "categories": ["數論、集合與邏輯"]
+    },
+    {
+      "id": "prob",
+      "title": "馴服隨機",
+      "config": "books/probability/web/book.config.json",
+      "categories": ["機率、排隊與混沌", "賽局與決策", "實驗與科學方法"]
+    },
+    {
+      "id": "queue",
+      "title": "等待的數學",
+      "config": "books/queueing/web/book.config.json",
+      "categories": ["機率、排隊與混沌", "後端與分散式系統"]
+    },
+    {
+      "id": "chaos-d",
+      "title": "蝴蝶的鐵律",
+      "config": "books/chaos-d/web/book.config.json",
+      "categories": ["機率、排隊與混沌"]
+    },
+    {
+      "id": "game",
+      "title": "當理性互相碰撞",
+      "config": "books/game-theory/web/book.config.json",
+      "categories": ["賽局與決策"]
+    },
+    {
+      "id": "decide",
+      "title": "在不確定中下注",
+      "config": "books/decision-rationality/web/book.config.json",
+      "categories": ["賽局與決策", "機率、排隊與混沌", "思考偏誤與說服"]
+    },
+    {
+      "id": "pdox",
+      "title": "沒說出口的那句",
+      "config": "books/paradoxes/web/book.config.json",
+      "categories": ["賽局與決策", "機率、排隊與混沌", "思考偏誤與說服"]
+    },
+    {
+      "id": "bias",
+      "title": "思考的陷阱",
+      "config": "books/fallacies-biases/web/book.config.json",
+      "categories": ["思考偏誤與說服", "賽局與決策", "實驗與科學方法", "大腦、記憶與學習"]
     },
     {
       "id": "persuade",
       "title": "說服的結構",
-      "config": "books/persuasion-craft/web/book.config.json"
+      "config": "books/persuasion-craft/web/book.config.json",
+      "categories": ["思考偏誤與說服"]
+    },
+    {
+      "id": "expdes",
+      "title": "干預的藝術",
+      "config": "books/experimental-design/web/book.config.json",
+      "categories": ["實驗與科學方法", "機率、排隊與混沌"]
+    },
+    {
+      "id": "scimethod",
+      "title": "如何不騙自己",
+      "config": "books/scientific-method/web/book.config.json",
+      "categories": ["實驗與科學方法", "科學史與概念演變"]
+    },
+    {
+      "id": "qgen",
+      "title": "問題誕生之前",
+      "config": "books/question-genesis/web/book.config.json",
+      "categories": ["科學史與概念演變"]
+    },
+    {
+      "id": "wrong",
+      "title": "錯誤理論的解剖",
+      "config": "books/productive-wrongness/web/book.config.json",
+      "categories": ["科學史與概念演變"]
     },
     {
       "id": "concept",
       "title": "概念誕生史",
-      "config": "books/concept-genesis/web/book.config.json"
+      "config": "books/concept-genesis/web/book.config.json",
+      "categories": ["科學史與概念演變"]
+    },
+    {
+      "id": "expert",
+      "title": "專家是怎麼煉成的",
+      "config": "books/expertise/web/book.config.json",
+      "categories": ["大腦、記憶與學習"]
+    },
+    {
+      "id": "mem",
+      "title": "大腦怎麼編造過去",
+      "config": "books/memory/web/book.config.json",
+      "categories": ["大腦、記憶與學習"]
+    },
+    {
+      "id": "sleep",
+      "title": "大腦每晚的維護工作",
+      "config": "books/sleep/web/book.config.json",
+      "categories": ["大腦、記憶與學習"]
+    },
+    {
+      "id": "addct",
+      "title": "大腦被劫持",
+      "config": "books/addiction/web/book.config.json",
+      "categories": ["大腦、記憶與學習"]
     }
   ]
 }
