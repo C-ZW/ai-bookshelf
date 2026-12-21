@@ -4,6 +4,8 @@
   "subtitle": "後端與分散式系統如何運作、為何如此",
   "footer": "內容基準 2026-06",
   "ui_lang": "zh-TW",
+  "inline_images": true,
+  "math": false,
   "output": "index.html",
   "groups": [
     { "title": "開始", "files": ["../book-src/README.md"] },

@@ -1,6 +1,6 @@
 # 附錄 D — 延伸閱讀總地圖
 
-這張地圖把全書二十一章的延伸閱讀彙整成一份，去掉重複（Harchol-Balter、Adan–Resing、MIT 6.262、Marc Brooker 等貫穿多章的資源各只列一次，附上所有用到它的章），按六個 Part 組織。每筆都標明「是什麼＋什麼時候讀＋哪幾章用過」。連結以 `_meta/landscape-2026-06.md` 驗證過的為主；少數只在某章出現、由該章寫作時自行查證的連結，標「（章驗證）」，待一致性掃描複核。標「（2026-06）」者為時效性條目，版本或可用性會隨時間變動。讀完不知從哪下手，先看最後兩節：「如果只讀三樣」與「想更嚴格時的下一本」。
+這張地圖把全書二十一章的延伸閱讀彙整成一份，去掉重複（Harchol-Balter、Adan–Resing、MIT 6.262、Marc Brooker 等貫穿多章的資源各只列一次，附上所有用到它的章），按六個 Part 組織。每筆都標明「是什麼＋什麼時候讀＋哪幾章用過」。連結以 2026-06 查證可開啟者為主；少數只在某章出現、由該章寫作時自行查證的連結，標「（章驗證）」。標「（2026-06）」者為時效性條目，版本或可用性會隨時間變動。讀完不知從哪下手，先看最後兩節：「如果只讀三樣」與「想更嚴格時的下一本」。
 
 ---
 
@@ -141,7 +141,7 @@
 
 ## 想更嚴格時的下一本
 
-當你覺得 Harchol-Balter 的工程化敘述不夠嚴格、想看「原版的嚴謹」，順著這條路往上走（依 landscape 的階梯）：
+當你覺得 Harchol-Balter 的工程化敘述不夠嚴格、想看「原版的嚴謹」，順著這條路往上走：
 
 1. **MIT OCW 6.262《Discrete Stochastic Processes》(Gallager)** — 先補地基：Markov 過程、renewal theory、heavy-traffic 的真正理論，免費錄影＋講義＋習題解答，研究所級但自學友善。對應教科書是 Gallager《Stochastic Processes: Theory for Applications》(Cambridge, 2013)。
 2. **Kleinrock《Queueing Systems》Vol. 1: Theory（1975）** — 排隊理論本身的嚴謹原版：transform 方法、嚴格推導；Vol. 2 接到電腦/網路應用。無免費 PDF。

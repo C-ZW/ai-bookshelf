@@ -42,7 +42,7 @@ TCInit ==   rmState = [rm \in RM |-> "working"]
 ```text
  ┌─────────┐  Prepare(r)   ┌──────────┐  Decide(r)：commit 分支    ┌───────────┐
  │ working │ ────────────→ │ prepared │ ─────────────────────────→ │ committed │
- └─────────┘               └──────────┘   guard：canCommit          └───────────┘
+ └─────────┘               └──────────┘   guard：canCommit         └───────────┘
       │                         │
       │  Decide(r)：abort 分支  │
       │  guard：notCommitted    │
@@ -275,7 +275,7 @@ TPSpec == TPInit /\ [][TPNext]_<<rmState, tmState, tmPrepared, msgs>>
 THEOREM TPSpec => []TPTypeOK
 ```
 
-狀態空間的帳：上界是 4²（rmState）× 3（tmState）× 2²（tmPrepared）× 2⁴（msgs）= 3072；實際可達 **56 個**（這兩個數字我把 2 RM 的轉移圖完整窮舉後數出來的，上界與前兩層展開你可以在紙上自行複核）。而原檔末尾的註解給了一個更大配置的數字，照引：
+狀態空間的帳：上界是 4²（rmState）× 3（tmState）× 2²（tmPrepared）× 2⁴（msgs）= 3,072；實際可達 **56 個**（這兩個數字我把 2 RM 的轉移圖完整窮舉後數出來的，上界與前兩層展開你可以在紙上自行複核）。而原檔末尾的註解給了一個更大配置的數字，照引：
 
 ```tla
 (***************************************************************************)

@@ -20,7 +20,7 @@
 
 這個設計直接解掉開場的兩個需求。要讓三個下游各自讀同一份資料——給它們三個**不同的 consumer group**，每個 group 維護自己那一份 offset，互不干涉。出貨讀到 offset 5000、發票讀到 4800、推播讀到 5000，三個書籤各夾各的頁，誰都不擋誰。要重放歷史——把發票那個 group 的 offset **往回設**到七天前那一格，它就會把這七天的訊息重新讀一遍。訊息從沒被刪，重放只是把書籤倒退。
 
-那這個「我讀到哪」的整數存在哪？Kafka 把它存進一個**自己的內部 topic**，叫 `__consumer_offsets`——是的，consumer 的進度本身也是寫進一條 Kafka log。當一個 consumer 提交 offset，它其實是往這條內部 topic append 一筆「group G 在 topic T 的 partition P 讀到 offset N」的記錄。這條 topic 是 **compacted（壓實）**的：同一個 key（group + topic + partition）只保留最新一筆，舊的進度記錄被背景清掉，所以它不會無限長大。broker 還把這些 offset 快取在記憶體裡，查進度時不必每次掃 log。consumer 的狀態，最後也是一本 log——這種「萬物皆 log」的自我一致，是 Kafka 設計裡很美的一處。
+那這個「我讀到哪」的整數存在哪？Kafka 把它存進一個**自己的內部 topic**，叫 `__consumer_offsets`——是的，consumer 的進度本身也是寫進一條 Kafka log。當一個 consumer 提交 offset，它其實是往這條內部 topic append 一筆「group G 在 topic T 的 partition P 讀到 offset N」的記錄。這條 topic 是 **compacted**（壓實）的：同一個 key（group + topic + partition）只保留最新一筆，舊的進度記錄被背景清掉，所以它不會無限長大。broker 還把這些 offset 快取在記憶體裡，查進度時不必每次掃 log。consumer 的狀態，最後也是一本 log——這種「萬物皆 log」的自我一致，是 Kafka 設計裡很美的一處。
 
 ## 順序的真相：只在一條 partition 裡
 
@@ -82,7 +82,7 @@ producer 寫入時的 `acks` 設定，決定「leader 要等多確定，才回 p
 
 ## exactly-once 的真相：它只在 Kafka 的邊界內成立
 
-那 Kafka 廣告的 **exactly-once semantics（EOS）**呢？這是最需要把話講精確的地方，因為「exactly-once」這個詞太誘人、太容易被當成「整條業務鏈端到端只執行一次」的萬靈藥——而它不是。
+那 Kafka 廣告的 **exactly-once semantics**（EOS）呢？這是最需要把話講精確的地方，因為「exactly-once」這個詞太誘人、太容易被當成「整條業務鏈端到端只執行一次」的萬靈藥——而它不是。
 
 先看它怎麼做到的。EOS 是三個機制疊起來的，缺一不可（2026-06）：
 

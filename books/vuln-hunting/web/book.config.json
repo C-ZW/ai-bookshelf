@@ -4,6 +4,7 @@
   "subtitle": "從後端系統到獨立漏洞挖掘與資安工程",
   "footer": "內容基準 2026-11（37 章全數完稿＋4 份附錄）",
   "inline_images": true,
+  "math": false,
   "output": "index.html",
   "groups": [
     {
@@ -86,16 +87,6 @@
         "../book-src/appendix-b-audit-checklists.md",
         "../book-src/appendix-c-standards-cheatsheet.md",
         "../book-src/appendix-d-interview-bank.md"
-      ]
-    },
-    {
-      "title": "內部文件（_meta）",
-      "files": [
-        "../book-src/_meta/outline.md",
-        "../book-src/_meta/style-guide.md",
-        "../book-src/_meta/maintenance.md",
-        "../book-src/_meta/landscape-2026-11.md",
-        "../book-src/_meta/terms.md"
       ]
     }
   ]

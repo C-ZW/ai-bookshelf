@@ -262,7 +262,7 @@ arrow = np.array([[0, 0], [1.0, 0], [0.75, 0.12], [1.0, 0], [0.75, -0.12]]).T
 fig, ax = plt.subplots(figsize=(5, 5))
 for deg, color, lab in [(0, "0.6", "original 0 deg"),
                         (30, "C0", "R(30)"),
-                        (90, "C3", "R(30)R(60) = R(90)")]:
+                        (90, "C3", "R(60)R(30) = R(90)")]:
     p = R(deg) @ arrow                         # rotate every point
     ax.plot(p[0], p[1], color=color, lw=2.5, label=lab)
 

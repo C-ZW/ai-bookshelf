@@ -1,4 +1,4 @@
-# 第 6 章 企業級可靠性：重試、熔斷、Checkpoint 與長任務執行
+# 第 6 章：企業級可靠性：重試、熔斷、Checkpoint 與長任務執行
 
 單機跑通一個 Agent Loop 只需要幾十行程式碼，但把這套迴圈放進企業生產環境，面對的卻是完全不同的物理現實：上游 LLM API 會在尖峰時段回傳 `429` 與 `529`、Streaming 回應會在吐出半截 JSON 時斷線、外部 ERP 或金流工具會逾時，而高額退款還必須暫停等待人工審批（Human-in-the-Loop，以下簡稱 **HITL**）。
 
@@ -78,7 +78,7 @@ CREATE INDEX idx_checkpoints_created ON agent_checkpoints (created_at);
 
 ### HITL 審批暫停、超時升級與喚醒續跑
 
-在 `OrderOps` 中，當退款金額超過自動核准上限（`$250`）時，工具回傳 `status: "pending_hitl"`。此時 Agent Loop 必須立刻停止推進，寫入 `hitl_pause` 事件並釋放 Worker 執行緒，同時將 `deadline_at` 寫入 PostgreSQL（搭配 Redis `hitl:deadline:{run_id}` TTL `3600s` 作為快速通知，持久化掃描負責補漏）：
+在 `OrderOps` 中，正式 L3 全自動退款門檻為 `≤ $50`（超過即轉 HITL，見 ch11/ch12）；本章狀態機範例為演示高額暫停／喚醒流程，另行覆寫示例上限為 `$250`。當退款金額超過該上限時，工具回傳 `status: "pending_hitl"`。此時 Agent Loop 必須立刻停止推進，寫入 `hitl_pause` 事件並釋放 Worker 執行緒，同時將 `deadline_at` 寫入 PostgreSQL（搭配 Redis `hitl:deadline:{run_id}` TTL `3600s` 作為快速通知，持久化掃描負責補漏）：
 
 ```text
 running ──(amount > $250)──> waiting_hitl
@@ -98,7 +98,7 @@ running ──(amount > $250)──> waiting_hitl
 以下以 `OrderOps` 基準數據估算容量與退避佇列：
 
 ```text
-1. 基礎負載（對應 running-examples.md）：
+1. 基礎負載（`OrderOps` 基準）：
    - OrderOps 日工單量：50,000 筆／天（1,500,000 筆／月，以 30 天計）
    - OrderOps 尖峰流量：12 req/s（平均 0.5787 req/s，尖峰約 20.7×）
    - 單筆平均 API 呼叫：5 次（5 回合）

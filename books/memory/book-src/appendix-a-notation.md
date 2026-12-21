@@ -67,9 +67,9 @@
 | 誤導訊息效應 | misinformation effect | 事後接觸到含錯誤資訊的問句或說法，會污染對原始事件的記憶；Loftus & Palmer 1974 的經典示範 | ch05 |
 | 假記憶 | false memory | 對從未發生的事件形成的記憶，主觀上與真記憶同樣鮮明且充滿細節 | ch06 |
 | 想像膨脹 | imagination inflation | 只是在腦中想像一個未發生的事件，就會顯著提高「它發生過」的主觀自信（Garry et al. 1996） | ch06 |
-| 關鍵誘餌詞 | critical lure | DRM 典範中，從未出現在詞表裡、但被語意聯想網路自動激活而被誤記成「看過」的詞（如 sleep） | ch07 |
+| 關鍵誘餌詞 | critical lure | DRM 典範中，從未出現在詞表裡、但被語意聯想網路自動活化而被誤記成「看過」的詞（如 sleep） | ch07 |
 | 回想否決 | recollection rejection | DRM 中阻止假記憶的機制：若你還記得「我記得在聽詞表時沒看到 sleep 這個字」的逐字細節，就能否決誘餌——但逐字痕跡衰減後這個否決就失效了 | ch07 |
-| 激活—監控帳 | activation–monitoring framework | 解釋 DRM 假記憶的框架：語意網路自動激活誘餌詞（不可避免），來源監控失敗時就誤記為「看過」 | ch07 |
+| 活化—監控架構 | activation–monitoring framework | 解釋 DRM 假記憶的框架：語意網路自動活化誘餌詞（不可避免），來源監控失敗時就誤記為「看過」 | ch07 |
 | 發展逆轉 | developmental reversal | DRM 研究的反直覺發現：成人的假記憶率反而高於兒童，因為成人的語意基模更發達，要旨主導更強 | ch07 |
 | 記得／知道判斷 | remember / know judgment | 實驗測量主觀記憶品質的二分判斷：「記得」（remember）＝有清晰的情節感；「知道」（know）＝確定見過但無細節 | ch07 |
 | 來源監控 | source monitoring | 判斷一段記憶「從哪裡來」的後設推斷歷程（親眼看到／聽說的／自己想像的）；記憶本身不附來源標籤，是事後推斷的 | ch13 |

@@ -96,7 +96,7 @@ Robinson 與 Berridge 的 2025 回顧明確說：敏化的中腦邊緣系統（m
 
 這就是「更新效應（renewal effect）」。消弱是在這個環境下蓋上去的一層記憶，但你換個環境，那個舊版本的程式碼還在版本史裡——`git log` 找得到，`git checkout old-commit` 就可以把它拉回來執行。
 
-在成癮場景裡，這意味著：**在戒除後的新環境中感覺良好（消弱訓練有效），但一旦回到當初用藥的地點或情境，舊連結可能被重新激活（renewal），即使已經好幾年了。**
+在成癮場景裡，這意味著：**在戒除後的新環境中感覺良好（消弱訓練有效），但一旦回到當初用藥的地點或情境，舊連結可能被重新活化（renewal），即使已經好幾年了。**
 
 這也是為什麼「回老家過節就復發」、「舊朋友一來就回去了」這類模式在臨床上不罕見——這不是「意志力被親情打敗」，而是**脈絡改變觸發了 renewal effect，讓原始 cue→wanting 連結重新主導**。
 
@@ -360,7 +360,7 @@ Lee Robins（李·羅賓斯）的越戰退伍軍人研究（1970s，經典 1977�
 
 ## 延伸閱讀
 
-- **Robinson & Berridge 2025「The Incentive-Sensitization Theory of Addiction 30 Years On」**（*Annual Review of Psychology*, Vol. 76）：誘因敏化理論的 30 週年回顧，直接回應了本章最核心的問題——敏化的持久性、渴求的孵化、以及 wanting 與 liking 的分離在長期戒除後如何呈現。本書 landscape 驗證過的首要閱讀。https://www.annualreviews.org/content/journals/10.1146/annurev-psych-011624-024031
+- **Robinson & Berridge 2025「The Incentive-Sensitization Theory of Addiction 30 Years On」**（*Annual Review of Psychology*, Vol. 76）：誘因敏化理論的 30 週年回顧，直接回應了本章最核心的問題——敏化的持久性、渴求的孵化、以及 wanting 與 liking 的分離在長期戒除後如何呈現。本章最推薦的首要閱讀。https://www.annualreviews.org/content/journals/10.1146/annurev-psych-011624-024031
 
 - **Nestler, Barrot & Self 2001「ΔFosB: A Sustained Molecular Switch for Addiction」**（*PNAS* 98:11042–11046）：本章 ΔFosB 段的原始論文，欣賞層級。理解「為什麼停用後分子層改變仍持續」的入門文件。https://www.pnas.org/doi/10.1073/pnas.191352698
 

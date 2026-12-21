@@ -54,7 +54,7 @@
 | correlation coefficient | 相關係數 | ρ=Cov/(σ_Xσ_Y)∈[−1,1]，標準化過的共變異；只抓**線性**關聯，強非線性關係 ρ 可為 0。 | ch10 |
 | correlation ≠ causation | 相關≠因果 | 兩量一起動不代表誰造成誰——可能是巧合、共同原因（confounder）或反向因果。 | ch10 |
 | confounder | 共同原因（干擾因子） | 同時牽動兩個變數的第三者（如氣溫之於冰淇淋與溺水），製造虛假相關。 | ch10 |
-| Bernoulli distribution | 伯努利分布 | 一次成敗（成功機率 p）的最簡分布；脊椎硬幣單擲就是它。 | ch11 |
+| Bernoulli distribution | 伯努利分布 | 一次成敗（成功機率 p）的最簡分布；主線硬幣單擲就是它。 | ch11 |
 | binomial distribution | 二項分布 | n 次獨立伯努利裡「成功幾次」，PMF C(n,k)pᵏ(1−p)ⁿ⁻ᵏ；硬幣丟 n 次的正面數。 | ch11 |
 | geometric distribution | 幾何分布 | 「第一次成功要等到第幾次」，離散版無記憶性；backoff 重試到第幾次才通。 | ch11 |
 | Poisson distribution | 卜瓦松分布 | 二項在 n→∞、p→0、np=λ 固定下的極限，稀有事件計數的普適形狀；λ 同時是期望也是變異數。 | ch11 |
@@ -108,7 +108,7 @@
 
 | English | 中文（台灣） | 一句話定義 | 首次出現章 |
 |---|---|---|---|
-| random walk | 隨機漫步 | 把脊椎硬幣每擲變 ±1 累積出來的折線；醉漢走路的數學原型。 | ch20 |
+| random walk | 隨機漫步 | 把主線硬幣每擲變 ±1 累積出來的折線；醉漢走路的數學原型。 | ch20 |
 | recurrence | 常返 | 對稱隨機漫步必回原點（機率 1），但期望回返時間無限——「會回家，但別等它」。 | ch20 |
 | gambler's ruin | 賭徒破產 | 本金 i、目標 N、公正賭局的破產機率 (N−i)/N；有莊家優勢時破產近乎必然。 | ch20 |
 | martingale | 鞅 | 期望不變的公平賭局過程；解釋「加倍翻本法」在有限資金下為何必敗。 | ch20 |

@@ -373,5 +373,5 @@ print("wrote", OUT)            # build_figures.py reads this
 
 - **3Blue1Brown，「Trigonometry fundamentals | Lockdown math ep. 2」**（Lockdown Math 系列）——用視覺方式重講單位圓與六函數的關係，與本章「函數即線段」的視角同調；看單位圓那段。系列頁：https://www.3blue1brown.com/topics/lockdown-math （注意：3Blue1Brown 沒有「Essence of trigonometry」系列，別找錯標題。2026-06 確認系列存在）
 - **Eli Maor《Trigonometric Delights》**（Princeton Science Library, ISBN 9780691202198）——數學史與直覺並重的三角函數欣賞書，談六函數的幾何身世與詞源很對味；可讀關於 tangent/secant 作為線段、以及 sine 詞源的章節。2026-06 確認存在。
-- **The Math Doctors，「Trig Terminology: What Do Those Words Mean?」**——把 sine（jya→jaib→sinus）、tangent（tangere）、secant（secare）的詞源與「它們本來是圓上線段」講得很白：https://www.themathdoctors.org/trig-terminology-what-do-those-words-mean/ （2026-06 確認存在；本章詞源即以此與 landscape 對照）
+- **The Math Doctors，「Trig Terminology: What Do Those Words Mean?」**——把 sine（jya→jaib→sinus）、tangent（tangere）、secant（secare）的詞源與「它們本來是圓上線段」講得很白：https://www.themathdoctors.org/trig-terminology-what-do-those-words-mean/ （2026-06 確認存在；本章詞源即以此對照核實）
 - **Keith Conrad，「Etymology of Trigonometric Function Names」**（UConn 講義 PDF）——更學術地追六個函數名的由來與幾何線段對應，含 tangent/secant 線段的歷史構造：https://kconrad.math.uconn.edu/math1131f19/handouts/trigfunctionnames.pdf （2026-06 確認連結存在）

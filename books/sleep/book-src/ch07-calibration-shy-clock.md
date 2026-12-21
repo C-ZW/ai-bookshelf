@@ -308,20 +308,20 @@ CRY（cryptochrome，隱色素）是**哺乳類**分子鐘的核心負向臂成�
 
 ## 延伸閱讀
 
-以下資源以 landscape 驗證或學術原始來源為優先，標「（未驗證）」者請自行確認連結有效性。
+以下資源以學術原始來源與權威綜述為優先。
 
-- **Tononi & Cirelli 2003 原始論文**（landscape 驗證）：Tononi G, Cirelli C, "Sleep and synaptic homeostasis: a hypothesis," *Brain Res. Bull.* 2003, 62:143–150。SHY 的起點，值得看看原始陳述有多謹慎。
+- **Tononi & Cirelli 2003 原始論文**：Tononi G, Cirelli C, "Sleep and synaptic homeostasis: a hypothesis," *Brain Res. Bull.* 2003, 62:143–150。SHY 的起點，值得看看原始陳述有多謹慎。
 
-- **Tononi & Cirelli 2020 綜述**（landscape 驗證）：〈Sleep and synaptic down-selection〉，*European Journal of Neuroscience*。最新版本的 SHY 圖像，把「downscaling」改名為「down-selection」以強調選擇性，回應了部分批評。網址：https://onlinelibrary.wiley.com/doi/abs/10.1111/ejn.14335
+- **Tononi & Cirelli 2020 綜述**：〈Sleep and synaptic down-selection〉，*European Journal of Neuroscience*。最新版本的 SHY 圖像，把「downscaling」改名為「down-selection」以強調選擇性，回應了部分批評。網址：https://onlinelibrary.wiley.com/doi/abs/10.1111/ejn.14335
 
-- **Frank 2013「Why I Am Not SHY」**（landscape 驗證）：這是 SHY 最有名的一篇反駁，值得讀原文看批評論點。讀之前先讀 SHY 本身，更能感受張力。網址：https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3583075/
+- **Frank 2013「Why I Am Not SHY」**：這是 SHY 最有名的一篇反駁，值得讀原文看批評論點。讀之前先讀 SHY 本身，更能感受張力。網址：https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3583075/
 
-- **Physiological Reviews 睡眠記憶綜述**（landscape 驗證；Lutz, Harkotte & Born，2025 年線上、2026 年刊於 Vol. 106）：https://journals.physiology.org/doi/full/10.1152/physrev.00054.2024 這篇對 ASC 與 SHY 的互補性提出了目前最新的整合視角，值得讀它的討論段。
+- **Physiological Reviews 睡眠記憶綜述**（Lutz, Harkotte & Born，2025 年線上、2026 年刊於 Vol. 106）：https://journals.physiology.org/doi/full/10.1152/physrev.00054.2024 這篇對 ASC 與 SHY 的互補性提出了目前最新的整合視角，值得讀它的討論段。
 
-- **2017 諾貝爾獎 Advanced Information**（landscape 驗證）：https://www.nobelprize.org/prizes/medicine/2017/advanced-information/ 諾貝爾委員會的詳細技術說明，果蠅 per/tim 歷史的第一手白話版，物種邊界寫得清楚。
+- **2017 諾貝爾獎 Advanced Information**：https://www.nobelprize.org/prizes/medicine/2017/advanced-information/ 諾貝爾委員會的詳細技術說明，果蠅 per/tim 歷史的第一手白話版，物種邊界寫得清楚。
 
-- **Borbély 2022 Reappraisal**（landscape 驗證）：https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9540767/ 雙歷程模型發明者本人在 40 年後的自我再評估，對照本章的 Process C 機制，可看到「模型」與「實測機制」之間的關係。
+- **Borbély 2022 Reappraisal**：https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9540767/ 雙歷程模型發明者本人在 40 年後的自我再評估，對照本章的 Process C 機制，可看到「模型」與「實測機制」之間的關係。
 
 - **Liu & Sancar 哺乳類分子鐘生化機制**（已驗證，Crossref）：Liu Y, Sancar A,〈Biochemical mechanism of the mammalian circadian clock〉，*FEBS Letters*（2025 年線上發表、2026 年正式刊出），DOI: 10.1002/1873-3468.70150。由諾貝爾獎得主 Aziz Sancar 團隊撰寫的哺乳類 TTFL 機制綜述。網址：https://febs.onlinelibrary.wiley.com/doi/full/10.1002/1873-3468.70150
 
-- **Neuron 2014「Sleep and the Price of Plasticity」**（landscape 驗證）：Tononi G, Cirelli C, *Neuron* 2014, 81(1):12–34。SHY 名言「睡眠是大腦為可塑性付出的代價」的出處，比 2003 原始論文更易讀，附有漂亮的圖示。
+- **Neuron 2014「Sleep and the Price of Plasticity」**：Tononi G, Cirelli C, *Neuron* 2014, 81(1):12–34。SHY 名言「睡眠是大腦為可塑性付出的代價」的出處，比 2003 原始論文更易讀，附有漂亮的圖示。

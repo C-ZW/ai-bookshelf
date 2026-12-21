@@ -542,4 +542,4 @@ done
 - [Kueue 官方文件](https://kueue.sigs.k8s.io/docs/) — ClusterQueue/cohort/preemption/TAS 的概念文件寫得意外地好，本章 worked example 的所有欄位語意都能在這裡查證。
 - [LeaderWorkerSet 文件](https://lws.sigs.k8s.io/) — 多節點推論部署原語的設計動機與 API。
 - [KWOK](https://kwok.sigs.k8s.io/) 與 [run-ai/fake-gpu-operator](https://github.com/run-ai/fake-gpu-operator) — 本章 lab 的兩塊地基；fake-gpu-operator 的 README 含 DRA 與 ComputeDomain 模擬的最新支援狀態。
-- [kubernetes-sigs/dra-driver-nvidia-gpu](https://github.com/NVIDIA/k8s-dra-driver-gpu) — NVIDIA GPU 的 DRA driver（原 NVIDIA org，已移交 kubernetes-sigs），追蹤 GPU allocation 與 ComputeDomain 支援進度的源頭。
+- [kubernetes-sigs/dra-driver-nvidia-gpu](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu) — NVIDIA GPU 的 DRA driver（原 NVIDIA org，已移交 kubernetes-sigs），追蹤 GPU allocation 與 ComputeDomain 支援進度的源頭。

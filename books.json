@@ -155,6 +155,26 @@
       "id": "eagent",
       "title": "企業級 Agent 工程",
       "config": "books/enterprise-agents/web/book.config.json"
+    },
+    {
+      "id": "expdes",
+      "title": "干預的藝術",
+      "config": "books/experimental-design/web/book.config.json"
+    },
+    {
+      "id": "wrong",
+      "title": "錯誤理論的解剖",
+      "config": "books/productive-wrongness/web/book.config.json"
+    },
+    {
+      "id": "persuade",
+      "title": "說服的結構",
+      "config": "books/persuasion-craft/web/book.config.json"
+    },
+    {
+      "id": "concept",
+      "title": "概念誕生史",
+      "config": "books/concept-genesis/web/book.config.json"
     }
   ]
 }

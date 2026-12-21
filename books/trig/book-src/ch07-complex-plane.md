@@ -26,7 +26,7 @@ ch15 雙曲孿生＋收官 ★    ch12 疊加：拍頻/Lissajous  ch11 為什麼
 
 ## 複數是平面上的箭頭：加法平凡，乘法是個謎
 
-把 `a+b·i` 畫到平面上：橫軸放實部 `a`（實軸，real axis，標 Re），縱軸放虛部 `b`（虛軸，imaginary axis，標 Im）。於是 `3+2i` 就是平面上座標 `(3, 2)` 的那個點，或者——更好的講法——是從原點指向 `(3, 2)` 的一支箭頭（向量）。這個平面叫**複數平面（complex plane）**，又稱 Argand 圖（Argand diagram）。歷史上它由三人各自獨立想到（見本章末歷史段）。
+把 `a+b·i` 畫到平面上：橫軸放實部 `a`（實軸，real axis，標 Re），縱軸放虛部 `b`（虛軸，imaginary axis，標 Im）。於是 `3+2i` 就是平面上座標 `(3, 2)` 的那個點，或者——更好的講法——是從原點指向 `(3, 2)` 的一支箭頭（向量）。這個平面叫**複數平面（complex plane）**，又稱 Argand 圖（Argand diagram）。歷史上它由三人各自獨立想到（詳見本章末延伸閱讀：Wessel 1799、Argand 1806、Gauss 1831）。
 
 一旦複數是箭頭，**加法立刻變得平凡**：`(2+3i)+(1−i)=3+2i`，就是兩支箭頭頭尾相接的向量相加——實部加實部、虛部加虛部，跟你在 ch06 對向量做的事一模一樣。沒有任何驚喜。複數的加法就是 2D 向量加法，換了個寫法而已。
 
@@ -109,6 +109,8 @@ z₁·z₂ = r₁·r₂·(cos(α+β) + i·sin(α+β))          ← 模相乘 r�
 回頭看「乘以 i」的小例子，現在它是這條規則的特例：`i` 的模是 1、輻角是 90°；乘上 `i` 等於「模乘以 1（長度不變）、輻角加 90°（轉 90°）」——所以乘以 `i` 就是純旋轉 90°，不縮放。一切自洽。
 
 ![複數乘法＝旋轉加縮放：z₁ 指 45°、z₂ 指 30°，乘積 z₁·z₂ 指 75°（輻角相加 45+30），長度是兩者相乘（模相乘）；右上角副圖是「乘以 i」連轉四次 90°、繞回原點。看點：乘法把兩支箭頭的方向角加起來、把長度乘起來。](figures/out/ch07-complex-mult.svg)
+
+![複數平面上的 Euler 公式與角度相加：單位圓上 z₁ = e^{i·45°} = cos 45° + i sin 45° 乘以 z₂ = e^{i·30°} 得到 z₁·z₂ = e^{i·75°}，直接對應輻角相加。](figures/fig07-euler-complex.png)
 
 ### （見 ch04、ch05）這是同一個和角公式的第三種證法
 
@@ -319,5 +321,5 @@ print("wrote", OUT)            # build_figures.py reads this
 - **Tristan Needham，《Visual Complex Analysis》**（OUP，有 2023 年 25 週年紀念版）。整本書的開場進路就是「複數＝旋轉與縮放」，跟本章論點高度同調；先讀第 1 章 "Geometry and Complex Arithmetic"，看他怎麼把乘法當成一個幾何動作來教，視覺密度遠超一般教科書。https://global.oup.com/academic/product/visual-complex-analysis-9780192868923
 - **3Blue1Brown，「Complex number fundamentals | Lockdown math ep. 3」**（2020-04-24）。把「複數乘法＝旋轉＋縮放」用動畫講一遍，正好對應本章；看他怎麼讓「乘以 i」這支箭頭轉起來。https://www.3blue1brown.com/lessons/ldm-complex-numbers/
 - **Better Explained，「Intuitive Understanding Of Euler's Formula」**。雖然主題是 Euler（ch08 才到），但它對「複數＝在圓上旋轉」的直覺鋪陳，可以當本章往 ch08 的橋；本章看完、進 ch08 前讀它最合適。https://betterexplained.com/articles/intuitive-understanding-of-eulers-formula/
-- **Wikipedia，「Complex plane」**。想看複數平面的歷史（Wessel 1799 先做但被埋沒、Argand 1806 私印、Gauss 1831 使之主流，2026-06 查證與本書一致）與正式定義，從這條讀；本章歷史段的細節在此。https://en.wikipedia.org/wiki/Complex_plane
+- **Wikipedia，「Complex plane」**。想看複數平面的歷史（Wessel 1799 先做但被埋沒、Argand 1806 私印、Gauss 1831 使之主流，2026-06 查證與本書一致）與正式定義，從這條讀；補充本章的複數平面歷史細節。https://en.wikipedia.org/wiki/Complex_plane
 - 往後一步：本章的脊椎第三證在這裡（極式相乘）。ch08 會用 Euler 公式做第四證（`e^{i(α+β)}=e^{iα}·e^{iβ}` 一行收掉），ch09 把「角度翻倍、長度平方」推廣成 de Moivre 定理與單位根——讀完記得回來，把這四張臉並排對帳一次。

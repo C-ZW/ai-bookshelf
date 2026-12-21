@@ -146,19 +146,19 @@ KV_bytes / BW_effective < Prefill_FLOPs / F_effective
 
 ## KV-aware routing：有狀態的負載均衡
 
-現在換到路由層。就算你不做 P/D 分離，只要有超過一個 replica，這個問題就存在:**每個 replica 的 prefix cache 內容不同，而路由決定命中率**。round-robin 是 cache 的天敵——同一個 session 的第二輪被送到另一台，那台沒有它的 KV，整段歷史重新 prefill。llm-d 那個「57 倍 TTFT」的對照組就是 round-robin（專案方自報，但方向毫無疑問）。
+現在換到路由層。就算你不做 P/D 分離，只要有超過一個 replica，這個問題就存在：**每個 replica 的 prefix cache 內容不同，而路由決定命中率**。round-robin 是 cache 的天敵——同一個 session 的第二輪被送到另一台，那台沒有它的 KV，整段歷史重新 prefill。llm-d 那個「57 倍 TTFT」的對照組就是 round-robin（專案方自報，但方向毫無疑問）。
 
 ### 為什麼 session affinity 和 consistent hashing 都不夠
 
 你的第一個方案會是 **session affinity**：sticky 到上次服務的 replica。它能解多輪對話，但解不了三件事：(1) 跨 session 的共享 prefix——同一個 system prompt + 工具描述被一萬個不同使用者共享（agentic 流量的常態，ch17），affinity 看不見這層共享；(2) replica 的 cache 會被 evict，黏過去不保證還在；(3) 熱 session 黏死一台，負載失衡沒有出口。
 
-第二個方案是 **consistent hashing on prefix**：把 prompt 前 N 個 token hash 成 key，釘到固定 replica。比 affinity 進一步（共享 prefix 自動聚合），但還是錯在兩處:prefix 是**階層式**的——A 請求命中 B 請求的前半段也有價值，hash 一個定長前綴會把「部分命中」全部歸零；而且 hash 是無視負載的，熱 prefix（比如全公司共用的 RAG system prompt）會把一台 replica 打爆，其他閒置。
+第二個方案是 **consistent hashing on prefix**：把 prompt 前 N 個 token hash 成 key，釘到固定 replica。比 affinity 進一步（共享 prefix 自動聚合），但還是錯在兩處：prefix 是**階層式**的——A 請求命中 B 請求的前半段也有價值，hash 一個定長前綴會把「部分命中」全部歸零；而且 hash 是無視負載的，熱 prefix（比如全公司共用的 RAG system prompt）會把一台 replica 打爆，其他閒置。
 
 業界收斂的答案：**為每個候選 replica 打分，在 cache 命中價值與負載之間做顯式的權衡**。這是一個 scoring 問題，不是 hashing 問題。三家的真實設計：
 
 ### 三家路由器的 scoring 設計（2026-06）
 
-**llm-d inference scheduler**（基於 Gateway API Inference Extension 的 EPP，v0.7.1）：插件化的 filter → score → pick 管線，每個 scorer 對候選 pod 給 0–1 分，加權求和。官方範例配置：`prefix-cache-scorer` 權重 3（這個 pod 上已快取的 prompt 前綴比例，有兩種實作:用路由歷史近似，或訂閱引擎 KV events 做精確索引）、`kv-cache-utilization-scorer` 權重 2（KV 池水位，越空越高分）、`queue-scorer` 權重 2（等待佇列深度）。v0.7.1 新增 active-request-scorer、no-hit-lru-scorer 等插件。設計哲學:把權衡暴露成可配置的權重，讓平台團隊按流量調。
+**llm-d inference scheduler**（基於 Gateway API Inference Extension 的 EPP，v0.7.1）：插件化的 filter → score → pick 管線，每個 scorer 對候選 pod 給 0–1 分，加權求和。官方範例配置：`prefix-cache-scorer` 權重 3（這個 pod 上已快取的 prompt 前綴比例，有兩種實作：用路由歷史近似，或訂閱引擎 KV events 做精確索引）、`kv-cache-utilization-scorer` 權重 2（KV 池水位，越空越高分）、`queue-scorer` 權重 2（等待佇列深度）。v0.7.1 新增 active-request-scorer、no-hit-lru-scorer 等插件。設計哲學：把權衡暴露成可配置的權重，讓平台團隊按流量調。
 
 **Dynamo KV router**：worker 透過 KVPublisher 廣播 KV cache 事件，router 端的 KVIndexer 維護一棵全域 radix tree（branch-sharded 並行結構）。路由用一條成本函數（官方文件，2026-06）：
 
@@ -166,9 +166,9 @@ KV_bytes / BW_effective < Prefill_FLOPs / F_effective
 cost = kv_overlap_score_weight × potential_prefill_blocks + potential_active_blocks
 ```
 
-選 cost 最低的 worker。漂亮之處在於量綱統一:`potential_prefill_blocks` 是「去這台要重算多少 block 的 prefill」（cache 命中越多，這項越小），`potential_active_blocks` 是「這台已經背著多少 decode 工作」——兩項都以 KV block 計，本質上都是 GPU 時間。`kv_overlap_score_weight` 是唯一的旋鈕:prefill-heavy 流量調高（衝 TTFT），decode-heavy 調低（保 ITL、攤平負載）。
+選 cost 最低的 worker。漂亮之處在於量綱統一：`potential_prefill_blocks` 是「去這台要重算多少 block 的 prefill」（cache 命中越多，這項越小），`potential_active_blocks` 是「這台已經背著多少 decode 工作」——兩項都以 KV block 計，本質上都是 GPU 時間。`kv_overlap_score_weight` 是唯一的旋鈕：prefill-heavy 流量調高（衝 TTFT），decode-heavy 調低（保 ITL、攤平負載）。
 
-**SGLang router / model gateway**：Rust 實作，router 在本地維護一棵**近似 radix tree**——不訂閱事件，而是用「我把什麼路由到哪」的歷史去模擬每個 worker 的 cache 內容，lazy 更新、零同步開銷。決策是雙模式:負載失衡超過閾值（`balance-abs-threshold`、`balance-rel-threshold`）時退化成最短佇列模式；否則走 cache-aware，prefix 匹配率超過 `cache-threshold`（預設 0.3）就選匹配最高的 worker。官方數字（v0.4 blog，專案方自報）:cache hit rate 20% → 75%，吞吐 1.9 倍。
+**SGLang router / model gateway**：Rust 實作，router 在本地維護一棵**近似 radix tree**——不訂閱事件，而是用「我把什麼路由到哪」的歷史去模擬每個 worker 的 cache 內容，lazy 更新、零同步開銷。決策是雙模式：負載失衡超過閾值（`balance-abs-threshold`、`balance-rel-threshold`）時退化成最短佇列模式；否則走 cache-aware，prefix 匹配率超過 `cache-threshold`（預設 0.3）就選匹配最高的 worker。官方數字（v0.4 blog，專案方自報）：cache hit rate 20% → 75%，吞吐 1.9 倍。
 
 | | llm-d scheduler | Dynamo KV router | SGLang router |
 |---|---|---|---|
@@ -177,9 +177,9 @@ cost = kv_overlap_score_weight × potential_prefill_blocks + potential_active_bl
 | 權衡旋鈕 | 各 scorer 權重 | `kv-overlap-score-weight` | cache/balance 三個閾值 |
 | 站位 | K8s 標準路由層（IGW/EPP） | 框架自帶，引擎無關 | SGLang 生態自帶 |
 
-三家殊途同歸的共識值得劃線：**精確的 cache 視圖不是必需品**（SGLang 的近似樹效果就很好，llm-d 把兩種都做成插件讓你選），但**負載分量是必需品**——任何只看 cache 命中的路由器都會自毀，因為 cache affinity 的自然動力學是正回饋:命中越多的 replica 越被選中、cache 越熱、越被選中……直到它 KV 池滿、ITL 崩潰，而其他 replica 在旁邊閒著。scoring 函數裡的負載項就是這個正回饋的阻尼器。你在 ch06 看過引擎內的 preemption storm，這是它的叢集版本，只是這次點火的是路由器自己。
+三家殊途同歸的共識值得劃線：**精確的 cache 視圖不是必需品**（SGLang 的近似樹效果就很好，llm-d 把兩種都做成插件讓你選），但**負載分量是必需品**——任何只看 cache 命中的路由器都會自毀，因為 cache affinity 的自然動力學是正回饋：命中越多的 replica 越被選中、cache 越熱、越被選中……直到它 KV 池滿、ITL 崩潰，而其他 replica 在旁邊閒著。scoring 函數裡的負載項就是這個正回饋的阻尼器。你在 ch06 看過引擎內的 preemption storm，這是它的叢集版本，只是這次點火的是路由器自己。
 
-最後把這層放回全局:在 P/D 分離的部署裡，路由是**兩段決策**——先選 prefill 實例（cache 命中主導，因為 prefill 最貴），再選 decode 實例（KV 容量與負載主導，還要考慮「離 prefill 節點的傳輸距離」）。Mooncake 的 Conductor、Dynamo 的 router + planner 做的就是這個聯合決策。路由器在 K8s 上怎麼部署、InferencePool 怎麼配，屬 ch12；這裡你要帶走的是決策邏輯本身。
+最後把這層放回全局：在 P/D 分離的部署裡，路由是**兩段決策**——先選 prefill 實例（cache 命中主導，因為 prefill 最貴），再選 decode 實例（KV 容量與負載主導，還要考慮「離 prefill 節點的傳輸距離」）。Mooncake 的 Conductor、Dynamo 的 router + planner 做的就是這個聯合決策。路由器在 K8s 上怎麼部署、InferencePool 怎麼配，屬 ch12；這裡你要帶走的是決策邏輯本身。
 
 ## 誠實的反面：什麼規模以下不要碰 P/D 分離
 
@@ -189,37 +189,37 @@ cost = kv_overlap_score_weight × potential_prefill_blocks + potential_active_bl
 |---|---|---|---|
 | 1 | **雙 SLO 都緊**：TTFT 與 ITL 同時有嚴格目標 | 看你的 SLO 文件——只有吞吐目標或單邊延遲目標? | 分離的全部收益（解耦兩個 SLO）不存在，colocated + chunked prefill 就是最優解 |
 | 2 | **單機優化已榨乾**：chunked prefill 調過 token budget、prefix caching 已開且命中率已優化、量化已上（ch05–ch08） | 拿 ch14 的方法 benchmark 過 | 你在用分散式複雜度掩蓋單機調參債，先還債 |
-| 3 | **規模夠大**：每個池子都能獨立餵飽——粗準則:總量 ≥ 16 卡、且 xPyD 推演出來的 x 和 y 都 ≥ 2 | 用本章 xPyD 框架算 | 池子整數性吃掉收益（1.3P 進位成 2P）；單池 batch 變淺，decode 吞吐反而掉。llm-d 的 P/D path 範例是 16×16 B200，不是 4 張卡 |
-| 4 | **網路在 crossover 右側**：節點間有 ≥400G RDMA（IB/RoCE），理想上 GPU 各配 NIC | 本章公式:BW_eff > KV_bytes × F_eff / Prefill_FLOPs，對你的模型算一次 | 100GbE 以下搬運稅吃掉大半收益；25GbE 以下物理上不成立，重算更快 |
+| 3 | **規模夠大**：每個池子都能獨立餵飽——粗準則：總量 ≥ 16 卡、且 xPyD 推演出來的 x 和 y 都 ≥ 2 | 用本章 xPyD 框架算 | 池子整數性吃掉收益（1.3P 進位成 2P）；單池 batch 變淺，decode 吞吐反而掉。llm-d 的 P/D path 範例是 16×16 B200，不是 4 張卡 |
+| 4 | **網路在 crossover 右側**：節點間有 ≥400G RDMA（IB/RoCE），理想上 GPU 各配 NIC | 本章公式：BW_eff > KV_bytes × F_eff / Prefill_FLOPs，對你的模型算一次 | 100GbE 以下搬運稅吃掉大半收益；25GbE 以下物理上不成立，重算更快 |
 | 5 | **流量形態受益**：輸入顯著長於輸出（RAG、長文件、agentic 的未命中部分），或 prefill 干擾已被量測證實是 ITL 尾延遲主因 | ITL p99 尖刺與長 prompt 到達的相關性分析（ch06 教過） | 短問答流量下 prefill 本來就便宜，分離是搬石頭砸自己的 TTFT |
 | 6 | **運維面積養得起**：兩種 deployment、兩套容量模型、一個傳輸層、一個有狀態路由層，全部要有人 on-call | 誠實評估團隊 | 每個新元件都是新的故障面（見下節故障表），人不夠時複雜度殺死可用性 |
 
-我的判斷，直說:**單一 replica 到 8 卡之間的部署，P/D 分離不在你的選項清單上**；16–32 卡、雙緊 SLO、長輸入流量、有 RDMA，開始值得 PoC；到了三位數卡的規模、流量形態極端（Mooncake 那種長 context 主導的服務），它就不是選項而是必然。還有一個常被忽略的中間態:**先上 KV-aware routing，再考慮 P/D 分離**——路由層的收益（prefix cache 命中）不需要分離也能拿到，複雜度低一個量級，而且它本來就是分離架構的前置元件。llm-d 把 routing 列為 Path 1、P/D 列為 Path 2，順序就是這個意思。
+我的判斷，直說：**單一 replica 到 8 卡之間的部署，P/D 分離不在你的選項清單上**；16–32 卡、雙緊 SLO、長輸入流量、有 RDMA，開始值得 PoC；到了三位數卡的規模、流量形態極端（Mooncake 那種長 context 主導的服務），它就不是選項而是必然。還有一個常被忽略的中間態：**先上 KV-aware routing，再考慮 P/D 分離**——路由層的收益（prefix cache 命中）不需要分離也能拿到，複雜度低一個量級，而且它本來就是分離架構的前置元件。llm-d 把 routing 列為 Path 1、P/D 列為 Path 2，順序就是這個意思。
 
 ## 故障模式與防禦
 
-P/D 分離 + KV 路由比 colocated 部署多出三類故障面:傳輸層、配比、路由狀態。Murphy 清單：
+P/D 分離 + KV 路由比 colocated 部署多出三類故障面：傳輸層、配比、路由狀態。Murphy 清單：
 
 | 故障 | 症狀（你會看到什麼） | 觀測訊號 | 防禦 |
 |---|---|---|---|
 | KV 傳輸失敗/逾時（RDMA link flap、NIXL 後端錯誤、block 對位失敗） | 零星請求 TTFT 暴增或 5xx；請求卡在「prefill 已完成、decode 未接手」 | 傳輸層錯誤計數、P→D 交接延遲的 p99、孤兒 KV 的量 | 交接設逾時預算；fallback 路徑 = decode 端重算（prompt 必須隨請求傳遞，不能只傳 KV 引用）；傳輸重試要冪等 |
 | D 池 KV 池滿，P 池仍持續灌入 | decode preemption 飆升、ITL 全面惡化——ch06 的 preemption storm 跨節點版，但點火的是上游 | D 池 KV utilization、preemption rate、P→D 佇列深度 | D 端 admission control（KV 有位才接收）；P 池產出對 D 池容量做 backpressure；告警設在 KV 水位而非延遲（延遲是落後指標） |
 | xPyD 配比失配（流量形態漂移） | 一個池排長隊、另一個池利用率 30%；TTFT 或 ITL 單邊惡化 | 分池的佇列深度與利用率**必須分開看板**（ch14） | planner/獨立 autoscaling（ch13）；產品上新功能（如 agentic）前重跑配比推演 |
-| 路由器 cache 視圖漂移（KV events 丟失、近似樹與現實脫節） | 路由器以為命中、引擎實際 miss:路由命中預估與引擎 `prefix_cache_hit_rate` 背離 | 兩個指標的差值做對帳告警 | 索引 TTL/定期重建；事件流斷線時降級為純負載路由而非帶病決策 |
+| 路由器 cache 視圖漂移（KV events 丟失、近似樹與現實脫節） | 路由器以為命中、引擎實際 miss：路由命中預估與引擎 `prefix_cache_hit_rate` 背離 | 兩個指標的差值做對帳告警 | 索引 TTL/定期重建；事件流斷線時降級為純負載路由而非帶病決策 |
 | cache affinity 熱點 | 一台 replica ITL 崩、KV 滿，其他閒置；整體 p99 由熱點決定 | per-replica 負載方差、單 replica KV 水位 | scoring 的負載項權重調高；熱 prefix 識別後允許複製到多台（用一次重算換掉熱點） |
 | D 實例故障的爆炸半徑 | 該實例上所有 in-flight 串流全斷；若 P→D 綁定早、佇列深，殃及尚未開始的請求 | 實例存活 + in-flight 計數 | 交接綁定盡量晚（late binding）；斷流重試的成本意識（重試 = 全部重算，retry budget 見 ch15） |
 | 路由器本身成為瓶頸/單點 | 所有請求 TTFT 均勻墊高；路由決策延遲進入請求路徑 | 路由決策耗時的 histogram（它在 critical path 上!） | scoring 計算要 O(候選數)；radix tree 操作 sharding（Dynamo 的做法）；EPP 水平擴展(ch12) |
 
-共同主題:這套架構把「一個請求」變成「一次分散式交易」（prefill、傳輸、decode 三個參與者），你在 SQS pipeline 學到的所有紀律——冪等、逾時、補償路徑、backpressure——原封不動適用，只是補償動作從「重發訊息」變成「重算 2 秒的 prefill」，貴了很多，所以更要算著用。
+共同主題：這套架構把「一個請求」變成「一次分散式交易」（prefill、傳輸、decode 三個參與者），你在 SQS pipeline 學到的所有紀律——冪等、逾時、補償路徑、backpressure——原封不動適用，只是補償動作從「重發訊息」變成「重算 2 秒的 prefill」，貴了很多，所以更要算著用。
 
 ## 動手做
 
 ### Lab 10-1 [M1]：用 llm-d-inference-sim 模擬 P/D 分離與路由差異
 
-llm-d-inference-sim 可以模擬 vLLM 的延遲特性（TTFT/ITL 可配置）而不需要 GPU。目標:親手量出「路由策略」對 TTFT 的影響。
+llm-d-inference-sim 可以模擬 vLLM 的延遲特性（TTFT/ITL 可配置）而不需要 GPU。目標：親手量出「路由策略」對 TTFT 的影響。
 
 1. 起兩個 sim 實例當作兩個 replica（docker 跑兩個 port，設定相同的延遲參數、開啟模擬的 prefix cache 行為）。
-2. 寫一個 50 行的 Python 路由器（FastAPI，你在 ch04 寫過同款），實作三種策略:round-robin、session sticky（按 header hash）、prefix-aware（對 prompt 前綴做最長匹配記錄，模仿 SGLang 的近似樹，加上「佇列深度超過閾值就 fallback 最短佇列」）。
+2. 寫一個 50 行的 Python 路由器（FastAPI，你在 ch04 寫過同款），實作三種策略：round-robin、session sticky（按 header hash）、prefix-aware（對 prompt 前綴做最長匹配記錄，模仿 SGLang 的近似樹，加上「佇列深度超過閾值就 fallback 最短佇列」）。
 3. 用 k6 打多輪對話形態的流量（同 session 重複前綴)，量三種策略的 TTFT p50/p99。
 4. **成功標準**:prefix-aware 的 TTFT p99 顯著優於 round-robin；能解釋為什麼 sticky 介於兩者之間；把負載閾值調到 0（純 cache affinity），觀察熱點形成——單一 replica 佇列爆掉，p99 反超 round-robin。親眼看到那個正回饋，比讀十遍文字有用。
 
@@ -227,30 +227,30 @@ llm-d-inference-sim 可以模擬 vLLM 的延遲特性（TTFT/ITL 可配置）而
 
 用本章框架，對三種流量各算一份配比（硬體統一假設 TP4 H100 實例，模型 Llama-3.3-70B，數字自訂但要寫明）：
 
-1. 短問答:輸入 500 / 輸出 300、200 req/s。
-2. 長文件 RAG:輸入 16k / 輸出 500、30 req/s、prefix cache 命中率 20%。
-3. Agentic:名目輸入 40k / 輸出 2k、20 req/s、prefix cache 命中率 90%（ch05 的 agentic 計算可複用）。
+1. 短問答：輸入 500 / 輸出 300、200 req/s。
+2. 長文件 RAG：輸入 16k / 輸出 500、30 req/s、prefix cache 命中率 20%。
+3. Agentic：名目輸入 40k / 輸出 2k、20 req/s、prefix cache 命中率 90%（ch05 的 agentic 計算可複用）。
 
-**成功標準**:每種形態給出 xPyD（或「不要分離」的結論）與兩行辯護；agentic 那題要能說出「名目 prefill 需求與有效 prefill 需求差 10 倍」對配比的顛覆；短問答那題的正確答案是不分離——如果你算出來要分離，回去檢查 P 池需求。
+**成功標準**：每種形態給出 xPyD（或「不要分離」的結論）與兩行辯護；agentic 那題要能說出「名目 prefill 需求與有效 prefill 需求差 10 倍」對配比的顛覆；短問答那題的正確答案是不分離——如果你算出來要分離，回去檢查 P 池需求。
 
 ### Lab 10-3 [紙上推演]：對你自己的假想叢集算 crossover
 
-假設你只租得起 4×A100 80GB（NVLink 域內）+ 節點間 100GbE 的雲環境，模型換成 Llama-3.1-8B（每 token KV = 128 KiB，ch03 算過）。重走一遍 worked example 的五步:8k context 的 KV 多大、各路徑搬多久、重算多久、crossover 在哪。**成功標準**:得出「8B 模型 + 小 context 下重算門檻更低、搬運更不划算」的結論並能解釋為什麼（KV bytes/token 與 FLOP/token 的比值隨模型架構變，GQA 比例、層數都影響）；順手回答:如果換成 FP8 KV，結論翻轉嗎？
+假設你只租得起 4×A100 80GB（NVLink 域內）+ 節點間 100GbE 的雲環境，模型換成 Llama-3.1-8B（每 token KV = 128 KiB，ch03 算過）。重走一遍 worked example 的五步：8k context 的 KV 多大、各路徑搬多久、重算多久、crossover 在哪。**成功標準**：得出「8B 模型 + 小 context 下重算門檻更低、搬運更不划算」的結論並能解釋為什麼（KV bytes/token 與 FLOP/token 的比值隨模型架構變，GQA 比例、層數都影響）；順手回答：如果換成 FP8 KV，結論翻轉嗎？
 
 ## 這個領域往哪走
 
-兩個方向值得盯。第一，**NVLink 域的擴張正在改寫 crossover 的物理**:NVL72 把 72 張卡放進同一個 450 GB/s 級的域（ch02），Rubin 世代繼續加倍（2026 H2 起）——當「跨節點」搬 KV 也能走 NVLink 級頻寬，傳輸稅趨近於零，P/D 分離從「要精算的取捨」變成「近乎免費的排程自由度」，反對它的最強論點被硬體拆掉一半。第二，路由層的標準化:Gateway API Inference Extension 已 GA、llm-d/KServe/各家 gateway 都站上去（2026-06），scoring 演算法正在變成可插拔的商品——這對你的職涯訊號是:**理解 scoring 的設計空間比會配某一家的 YAML 值錢**。至於「KV cache 會不會徹底變成一個獨立儲存層、讓 P/D 分離退化成它的一個讀寫模式」，這是 ch17 的辯題。
+兩個方向值得盯。第一，**NVLink 域的擴張正在改寫 crossover 的物理**:NVL72 把 72 張卡放進同一個 450 GB/s 級的域（ch02），Rubin 世代繼續加倍（2026 H2 起）——當「跨節點」搬 KV 也能走 NVLink 級頻寬，傳輸稅趨近於零，P/D 分離從「要精算的取捨」變成「近乎免費的排程自由度」，反對它的最強論點被硬體拆掉一半。第二，路由層的標準化：Gateway API Inference Extension 已 GA、llm-d/KServe/各家 gateway 都站上去（2026-06），scoring 演算法正在變成可插拔的商品——這對你的職涯訊號是：**理解 scoring 的設計空間比會配某一家的 YAML 值錢**。至於「KV cache 會不會徹底變成一個獨立儲存層、讓 P/D 分離退化成它的一個讀寫模式」，這是 ch17 的辯題。
 
 ## 自我檢核
 
 1. prefill 與 decode 的資源畫像衝突具體指什麼？chunked prefill 為什麼是緩解不是根治？（兩個結構性天花板）
-2. 不看書，重算一遍:Llama-3.3-70B、32k context 的 KV 多大？走 400G IB 單 NIC 要多久？對比 TP4 H100 重算 prefill，結論是什麼？
+2. 不看書，重算一遍：Llama-3.3-70B、32k context 的 KV 多大？走 400G IB 單 NIC 要多久？對比 TP4 H100 重算 prefill，結論是什麼？
 3. 寫出「搬 KV vs 重算 prefill」的 crossover 公式，並說出為什麼這個比值近乎與 context 長度無關、attention 的 O(n²) 項又怎麼打破這個無關性。
 4. xPyD 配比由哪兩個需求公式決定？prefix cache 命中率為什麼會顛覆配比？流量形態漂移時靠什麼機制調整？
 5. 為什麼 session affinity 和 consistent hashing 都不足以做 KV-aware routing？（三個與兩個理由）
 6. 寫出 Dynamo KV router 的成本函數，解釋兩項的量綱為什麼統一、唯一的旋鈕往哪邊調會發生什麼。
 7. 純 cache affinity 路由的正回饋失控是怎麼發生的？路由器用什麼當阻尼器？你會設什麼告警在它失控前抓到它？
-8. 面試官問:「我們有 8 張 H100 跑一個 70B 模型服務內部工具，要不要上 P/D 分離？」給出你的完整判斷過程（提示:六項前提清單，這個場景至少倒在三項上）。
+8. 面試官問：「我們有 8 張 H100 跑一個 70B 模型服務內部工具，要不要上 P/D 分離？」給出你的完整判斷過程（提示：六項前提清單，這個場景至少倒在三項上）。
 
 ## 延伸閱讀
 

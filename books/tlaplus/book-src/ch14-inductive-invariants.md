@@ -138,7 +138,7 @@ IndV1 ≜ TypeOK ∧ NoDoublePay ∧ DedupCovers
 
 ### 這份證明在說什麼
 
-**Crash 與 redelivery 是免費的 case。**整個 v1 的戲劇性——crash 在入帳與確認之間插刀、訊息帶著舊身世回佇列（ch08 的六步危險路徑）——在證明裡只值兩行「ledger、dedup 未動，照搬」。這不是證明偷懶，是防線位置的精確刻畫：**`NoDoublePay` 的承重牆只有兩塊磚——dedup 只進不出，加上 Credit 拿它當門票**。ch08 預告過的那句話現在是定理級的：把「活著的 consumer 處理太慢、visibility timeout 重投遞」加回模型（同一訊息兩個 consumer 同持，copies = 2），Fetch 與 Crash 的 case 要改寫，但 ⟨2⟩2 的核心三步——guard 給 ∉ dedup、DedupCovers 給 = 0、加一得 1——一字不動。
+**Crash 與 redelivery 是免費的 case。**整個 v1 的戲劇性——crash 在入帳與確認之間插刀、訊息帶著舊身世回佇列（ch08 的五步（六狀態）危險路徑）——在證明裡只值兩行「ledger、dedup 未動，照搬」。這不是證明偷懶，是防線位置的精確刻畫：**`NoDoublePay` 的承重牆只有兩塊磚——dedup 只進不出，加上 Credit 拿它當門票**。ch08 預告過的那句話現在是定理級的：把「活著的 consumer 處理太慢、visibility timeout 重投遞」加回模型（同一訊息兩個 consumer 同持，copies = 2），Fetch 與 Crash 的 case 要改寫，但 ⟨2⟩2 的核心三步——guard 給 ∉ dedup、DedupCovers 給 = 0、加一得 1——一字不動。
 
 **規模無關。**證明裡的量詞全是 ∀ m、∀ c，沒有任何一步用到「兩則訊息、兩個 consumer」。每季三十萬筆、兩百個 consumer，同一份證明。這就是 THEOREM 字據的真正兌現——TLC 給不了的那種。
 

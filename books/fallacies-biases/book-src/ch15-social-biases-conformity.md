@@ -189,7 +189,7 @@
 
 ## 直覺的陷阱
 
-社會偏誤這塊地雷特別多，因為它的素材（從眾、旁觀者、團體迷思）大多來自社會心理學最戲劇化、也最常被通俗化扭曲的那批研究。逐個拆，守住 landscape 的正確版。
+社會偏誤這塊地雷特別多，因為它的素材（從眾、旁觀者、團體迷思）大多來自社會心理學最戲劇化、也最常被通俗化扭曲的那批研究。逐個拆，守住正確版。
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
@@ -217,7 +217,7 @@
 │           但它主要建立在歷史個案分析、缺乏強的對照實驗支持,      │
 │           核心概念(凝聚力、指導型領導)定義模糊、難以嚴格檢驗,    │
 │           學界對其實證地位有不少批評(2026-06)。當隱喻可以,       │
-│           當「已證實的因果機制」引用要 hedge。                   │
+│           當「已證實的因果機制」引用要保留餘地。                 │
 │                                                                  │
 │ 陷阱 ④ 行為者—觀察者不對稱被當鐵律                               │
 │   正確版：Malle 2006(173 研究)整合分析顯示平均效果趨近零、       │
@@ -314,7 +314,7 @@
 
 ## 延伸閱讀
 
-- **Asch, S. E., 1956,「Studies of independence and conformity: A minority of one against a unanimous majority」, *Psychological Monographs* 70(9):1–70**（原始專論，simplypsychology.org 有清楚的二手整理）——線段實驗的原始出處；重點讀「一個暗樁倒戈／私下作答時從眾如何崩塌」那部分，這比 37% 那個數字更有用。（2026-06 查證，與 landscape §9 第 6 項一致。）
+- **Asch, S. E., 1956,「Studies of independence and conformity: A minority of one against a unanimous majority」, *Psychological Monographs* 70(9):1–70**（原始專論，simplypsychology.org 有清楚的二手整理）——線段實驗的原始出處；重點讀「一個暗樁倒戈／私下作答時從眾如何崩塌」那部分，這比 37% 那個數字更有用。（2026-06 查證。）
 - **Bond, R. & Smith, P. B., 1996,「Culture and conformity: A meta-analysis of studies using Asch's line judgment task」, *Psychological Bulletin* 119(1):111–137**——133 個研究、17 國的跨文化整合分析；讀它校準「從眾有多強」會隨年代與文化大幅變動，正是本章誠實版的依據。（2026-06 查證。）
 - **Manning, R., Levine, M. & Collins, A., 2007,「The Kitty Genovese murder and the social psychology of helping: The parable of the 38 witnesses」, *American Psychologist* 62(6):555–562**（PubMed 17874896）——用檔案材料拆穿「38 個袖手目擊者」的失實之處；本章陷阱①的依據，讀它你會對「生動但失實的研究故事」永久免疫一點。（2026-06 查證。）
 - **Malle, B. F., 2006,「The actor–observer asymmetry in attribution: A (surprising) meta-analysis」, *Psychological Bulletin* 132(6):895–919**（research.clps.brown.edu 有 PDF）——173 個研究的整合分析，發現這個「教科書定律」修正後趨近於零；本章行為者—觀察者誠實版的直接來源，也是 ch17 態度的好範例。（2026-06 查證。）

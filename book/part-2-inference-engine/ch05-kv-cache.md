@@ -14,7 +14,9 @@
 
 ## 問題定義：naive 配置會浪費 60–80% 的記憶體
 
-先回顧 ch03 的結論：KV cache 隨 context 線性成長，每個 token 的大小由模型結構決定（2 × layers × kv_heads × head_dim × bytes）。對 Llama-3.3-70B（GQA，80 層、8 個 KV head、head_dim 128、FP16）是每 token 約 320 KB；一條 32k context 的對話約 10.5 GB（見 ch03，全書反覆引用這組數字）。
+先回顧 ch03 的結論：KV cache 隨 context 線性成長，每個 token 的大小由模型結構決定（2 × layers × kv_heads × head_dim × bytes）。對 Llama-3.3-70B（GQA，80 層、8 個 KV head、head_dim 128、FP16）是每 token 約 320 KB；一條 32k context 的對話約 10.7 GB（見 ch03，全書反覆引用這組數字）。
+
+![70B 模型 KV Cache 隨上下文長度與並發數的成長對照（標出 69 GB 可用池上限）](../figures/fig05-kv-cache-growth.png)
 
 vLLM 之前的服務系統（FasterTransformer、Orca 世代）怎麼放這塊記憶體？最直觀的做法：**每個請求預先配置一塊連續的記憶體，大小按可能的最大長度算**。你一眼就能看出這會發生什麼——這正是「每個連線預先 malloc 最大 buffer」的老問題，只是單位從 KB 變成 GB。具體有三種浪費：
 

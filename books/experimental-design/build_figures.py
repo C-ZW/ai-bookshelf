@@ -277,10 +277,262 @@ def build_fig12():
     save_figure(fig, OUT_DIR / "fig12-did-parallel-trends.png")
 
 
+def _gsd_crossing_prob(bounds, k_looks=5):
+    """Exact two-sided crossing probability for Brownian motion at t_k = k / K."""
+    from scipy import stats
+
+    dt = 1.0 / k_looks
+    sd = math.sqrt(dt)
+    w = np.array([0.0])
+    p = np.array([1.0])
+    for k in range(1, k_looks + 1):
+        tk = k / k_looks
+        lim = bounds[k - 1] * math.sqrt(tk)
+        n_grid = 1601
+        w_next = np.linspace(-lim, lim, n_grid)
+        dw = w_next[1] - w_next[0]
+        wt = np.full(n_grid, dw)
+        wt[0] *= 0.5
+        wt[-1] *= 0.5
+        if k == 1:
+            p_next = stats.norm.pdf(w_next, 0.0, sd) * wt
+        else:
+            diff = w_next[:, None] - w[None, :]
+            kern = np.exp(-0.5 * (diff / sd) ** 2) / (sd * math.sqrt(2.0 * math.pi))
+            p_next = (kern @ p) * wt
+        w, p = w_next, p_next
+    return 1.0 - float(p.sum())
+
+
+def build_fig09_sequential_bounds():
+    from scipy import optimize
+
+    k_looks = 5
+    looks = np.arange(1, k_looks + 1)
+    c_poc = optimize.brentq(
+        lambda c: _gsd_crossing_prob([c] * k_looks, k_looks) - 0.05, 2.0, 3.0
+    )
+    c_obf = optimize.brentq(
+        lambda c: _gsd_crossing_prob(
+            [c * math.sqrt(k_looks / k) for k in range(1, k_looks + 1)], k_looks
+        )
+        - 0.05,
+        1.8,
+        2.5,
+    )
+    pocock = np.full(k_looks, c_poc)
+    obf = np.array([c_obf * math.sqrt(k_looks / k) for k in range(1, k_looks + 1)])
+
+    fig, ax = new_figure(
+        "群組序貫停損邊界：Pocock vs O'Brien–Fleming（K = 5 等距檢查）",
+        "雙尾總 α = 0.05：OBF 前緊後鬆，終點臨界值 2.040 幾乎貼近固定樣本的 1.960",
+        figsize=(8.6, 4.6),
+    )
+
+    ax.axhline(
+        1.96,
+        color=PALETTE["red"],
+        ls="--",
+        lw=1.5,
+        label="固定樣本單次門檻 (|Z| = 1.960，偷看會膨脹)",
+    )
+    ax.plot(
+        looks,
+        pocock,
+        color=PALETTE["accent"],
+        lw=2.3,
+        marker="s",
+        ms=6.0,
+        label=f"Pocock 邊界（固定 |Z| = {c_poc:.3f}）",
+    )
+    ax.plot(
+        looks,
+        obf,
+        color=PALETTE["blue"],
+        lw=2.6,
+        marker="o",
+        ms=6.8,
+        label="O'Brien–Fleming 邊界（前緊後鬆）",
+    )
+
+    # Direct value labels for OBF
+    for idx, (lk, val) in enumerate(zip(looks, obf)):
+        if idx == 3:
+            ax.text(
+                lk,
+                val - 0.13,
+                f"{val:.3f}",
+                ha="center",
+                va="top",
+                fontsize=9.2,
+                color=PALETTE["blue"],
+                fontweight=600,
+            )
+        elif idx == 4:
+            ax.annotate(
+                f"{val:.3f}",
+                xy=(lk, val),
+                xytext=(lk - 0.06, val + 0.14),
+                ha="right",
+                va="bottom",
+                fontsize=9.2,
+                color=PALETTE["blue"],
+                fontweight=600,
+            )
+        else:
+            ax.text(
+                lk + 0.04,
+                val + 0.13,
+                f"{val:.3f}",
+                ha="center",
+                va="bottom",
+                fontsize=9.2,
+                color=PALETTE["blue"],
+                fontweight=600,
+            )
+
+    # Label Pocock constant level once on the right-mid side
+    ax.text(
+        1.0,
+        c_poc + 0.12,
+        f"{c_poc:.3f}",
+        ha="center",
+        va="bottom",
+        fontsize=9.0,
+        color=PALETTE["accent"],
+        fontweight=600,
+    )
+    ax.text(
+        5.0,
+        c_poc + 0.13,
+        f"{c_poc:.3f}",
+        ha="center",
+        va="bottom",
+        fontsize=9.0,
+        color=PALETTE["accent"],
+        fontweight=600,
+    )
+    ax.text(
+        5.02,
+        1.96 - 0.16,
+        "1.960",
+        ha="center",
+        va="top",
+        fontsize=8.8,
+        color=PALETTE["red"],
+        fontweight=600,
+    )
+
+    # Shaded callout for early strictness
+    ax.annotate(
+        "早期極嚴格：\n僅壓倒性證據才提前中止",
+        xy=(1.0, obf[0]),
+        xytext=(1.55, 4.38),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["blue"], lw=1.1),
+        fontsize=9.0,
+        color=PALETTE["blue"],
+        va="center",
+    )
+
+    ax.set_xticks(looks)
+    ax.set_xticklabels(
+        [f"第 {k} 次\n({k * 20}%)" for k in looks], fontsize=9.5, color=PALETTE["ink"]
+    )
+    ax.set_xlabel("等距期中檢查點（資訊進度 t = n / N_max）", fontsize=10, color=PALETTE["muted"])
+    ax.set_ylabel("雙尾拒絕臨界值 |Z|", fontsize=10, color=PALETTE["muted"])
+    ax.set_xlim(0.68, 5.32)
+    ax.set_ylim(1.45, 5.15)
+    ax.legend(
+        loc="upper right",
+        frameon=True,
+        facecolor=PALETTE["bg"],
+        edgecolor=PALETTE["grid"],
+        fontsize=8.9,
+    )
+    save_figure(fig, OUT_DIR / "fig09-sequential-bounds.png")
+
+
+def build_fig13_fwer_inflation():
+    fig, ax = new_figure(
+        "多重比較危機：家族錯誤率 FWER = 1 − (1 − 0.05)^m 隨檢定數暴增",
+        "即使全部虛無假設都成立且檢定彼此獨立，同時看 20 個指標仍有 64.2% 機率出現至少一次假陽性",
+        figsize=(8.6, 4.5),
+    )
+    m_curve = np.arange(1, 56)
+    fwer = (1.0 - 0.95**m_curve) * 100.0
+
+    ax.fill_between(m_curve, 5.0, fwer, color=PALETTE["red"], alpha=0.09)
+    ax.axhline(
+        5.0,
+        color=PALETTE["teal"],
+        ls="--",
+        lw=2.0,
+        label="Bonferroni 校正控制上界（α_adj = 0.05 / m → FWER ≤ 5%）",
+    )
+    ax.plot(
+        m_curve,
+        fwer,
+        color=PALETTE["red"],
+        lw=2.6,
+        label="未校正家族錯誤率 1 − (1 − 0.05)^m",
+    )
+
+    highlights = [
+        (1, 5.0, "m = 1\n5.0%", (0.8, 25.0), PALETTE["teal"]),
+        (10, (1.0 - 0.95**10) * 100.0, "m = 10\n40.1%", (12.8, 25.0), PALETTE["red"]),
+        (20, (1.0 - 0.95**20) * 100.0, "m = 20\n64.2%", (24.0, 48.0), PALETTE["red"]),
+        (50, (1.0 - 0.95**50) * 100.0, "m = 50\n92.3%", (41.5, 76.0), PALETTE["red"]),
+    ]
+    for m_val, y_val, label, xy_txt, col in highlights:
+        ax.scatter([m_val], [y_val], color=col, s=64, zorder=6)
+        ax.annotate(
+            label,
+            xy=(m_val, y_val),
+            xytext=xy_txt,
+            arrowprops=dict(arrowstyle="->", color=col, lw=1.15),
+            fontsize=9.2,
+            color=col,
+            fontweight=600,
+        )
+
+    ax.text(
+        35,
+        8.6,
+        "Bonferroni 嚴格守住 ≤ 5% 線",
+        fontsize=9.0,
+        color=PALETTE["teal"],
+        fontweight=600,
+        ha="center",
+    )
+
+    ax.set_xlabel("同時進行的獨立檢定數量 m（指標數 × 分群數）", fontsize=10, color=PALETTE["muted"])
+    ax.set_ylabel("至少出現一次偽陽性的機率 FWER (%)", fontsize=10, color=PALETTE["muted"])
+    ax.set_xlim(0, 56)
+    ax.set_ylim(0, 108)
+    ax.set_xticks([1, 10, 20, 30, 40, 50])
+    ax.legend(
+        loc="upper left",
+        frameon=True,
+        facecolor=PALETTE["bg"],
+        edgecolor=PALETTE["grid"],
+        fontsize=8.9,
+    )
+    save_figure(fig, OUT_DIR / "fig13-fwer-inflation.png")
+
+
 def main():
     font = apply_editorial_style()
     print("Editorial font:", font)
-    for fn in (build_fig02, build_fig07, build_fig08, build_fig09, build_fig10, build_fig12):
+    for fn in (
+        build_fig02,
+        build_fig07,
+        build_fig08,
+        build_fig09,
+        build_fig09_sequential_bounds,
+        build_fig10,
+        build_fig12,
+        build_fig13_fwer_inflation,
+    ):
         fn()
         print("Built:", fn.__name__)
 

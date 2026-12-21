@@ -21,7 +21,7 @@ CPU 你熟。一顆 CPU 取一個資料，做的是兩件可以分開講的事�
 
 Anthropic 2021 的關鍵洞見就是：**一顆注意力頭，骨子裡也是「定址」加「搬運」這兩套可以拆開的電路。** 定址那套叫 QK 電路（決定看序列的哪一格），搬運那套叫 OV 電路（決定從那一格搬什麼內容過來）。本章要把這兩套拆給你看，然後給你看一個用它們組裝出來的、真實存在於模型裡的小程式：induction head。
 
-> 一句性質標示（照 landscape §6）：本章主要依據 **Anthropic 的 Transformer Circuits Thread**——Elhage et al. 2021「A Mathematical Framework for Transformer Circuits」（2021-12-22）與 Olsson et al. 2022「In-context Learning and Induction Heads」（arXiv 2209.11895）。這條線**不是傳統同儕評審期刊**，但在機制可解釋性領域影響極大（2026-06 查證）。引用時我會標清楚哪些是它們的實證發現、哪些只是我給你的直覺講法。
+> 一句性質標示：本章主要依據 **Anthropic 的 Transformer Circuits Thread**——Elhage et al. 2021「A Mathematical Framework for Transformer Circuits」（2021-12-22）與 Olsson et al. 2022「In-context Learning and Induction Heads」（arXiv 2209.11895）。這條線**不是傳統同儕評審期刊**，但在機制可解釋性領域影響極大（2026-06 查證）。引用時我會標清楚哪些是它們的實證發現、哪些只是我給你的直覺講法。
 
 ## 把一顆頭拆成兩半：QK 決定看哪裡，OV 決定搬什麼
 
@@ -78,7 +78,7 @@ Elhage 2021 先從最簡單的模型熱身：**只有一層、只有 attention�
 
 ## induction head：學出來的「照抄上次的下一個」
 
-**induction head**（Olsson et al. 2022，照 landscape §6）是一顆注意力頭，它在序列裡執行這個補全：
+**induction head**（Olsson et al. 2022）是一顆注意力頭，它在序列裡執行這個補全：
 
 ```text
 [A][B] ...... [A] → [B]
@@ -127,7 +127,7 @@ token:     A    B    x    y    A    ?
 
 **in-context learning（脈絡內學習，ICL）**：你不重新訓練模型，只在 prompt 裡給它幾個例子，它就「現學現賣」。給它 `海→sea, 山→mountain, 河→river, 雲→?`，它接 `cloud`。模型的權重一個字節都沒變，它純粹靠**讀當前這段脈絡**就學會了「中翻英」這個臨時規則。這是 GPT-3 以降「few-shot prompting」之所以能成立的根。
 
-Olsson 2022 的核心實證（照 landscape §6，2026-06 查證）：**訓練過程中存在一個「phase change（相變）」**——在訓練早期某個點，loss 曲線會出現一個小小的「鼓包（bump）」，而就在這個窗口裡，兩件事**同時**發生：
+Olsson 2022 的核心實證（2026-06 查證）：**訓練過程中存在一個「phase change（相變）」**——在訓練早期某個點，loss 曲線會出現一個小小的「鼓包（bump）」，而就在這個窗口裡，兩件事**同時**發生：
 
 1. 模型的 in-context learning 能力**突然大幅變強**（給它脈絡、它開始會現學）。
 2. 模型裡**形成了 induction heads**。
@@ -218,7 +218,7 @@ OV 電路的搬運（加權混合 value）：
 | **把脊椎那張 it→animal 電路當成真實發現** | 「書上畫了電路，所以模型真的有顆 it→animal 頭」 | 脊椎向量是手編的教學範例，不是逆向出來的真實權重；真實 coreference 機制要做實際電路分析才知道 | 問：「這些數字是從訓練好的模型量出來的，還是為了好算硬編的？」本書的是後者，是框架示範 |
 | **以為 induction head 只會死板照抄字面** | 「它就是個字串比對、`[A][B]…[A]→[B]` 的硬規則」 | 真實 induction heads 會做**fuzzy/抽象**的 pattern 補全（Olsson 2022 明說），不只字面重複；它的泛化能力正是它和 in-context learning 掛鉤的原因 | 問：「它對訓練沒見過的新 token、隨機字串還成立嗎？」成立——這證明它學的是『複製上次的下一個』這個運算，不是某張查找表 |
 | **把「相關」當「因果」（沒做消融就下結論）** | 「這顆頭看起來在做 X，所以模型靠它做 X」 | 這正是 ch20 的老毛病在機制層復發；induction head 之所以站得住，是因為 Olsson **真的做了 ablation**（敲掉它、能力就掉），不是光看它「看起來像」 | 問：「有人**介入**過嗎（剪掉/改掉這顆頭看能力變化），還是只觀察了它的行為？」沒介入就只是合理性，不是忠實性 |
-| **把 Transformer Circuits 當已蓋棺定論的同儕評審結論** | 「Anthropic 說的，就是定論」 | Transformer Circuits Thread **不是傳統同儕評審期刊**（landscape §6）；影響力大，但仍是一條活躍演進、會被後續工作修正的研究線 | 問：「這是被獨立複現、寫進教科書的定論，還是某個研究團隊的奠基性提案？」induction head 已被廣泛複現，但整套電路框架仍在發展 |
+| **把 Transformer Circuits 當已蓋棺定論的同儕評審結論** | 「Anthropic 說的，就是定論」 | Transformer Circuits Thread **不是傳統同儕評審期刊**；影響力大，但仍是一條活躍演進、會被後續工作修正的研究線 | 問：「這是被獨立複現、寫進教科書的定論，還是某個研究團隊的奠基性提案？」induction head 已被廣泛複現，但整套電路框架仍在發展 |
 
 第一個陷阱是這章最該防的，它和 ch20 那場嘴仗其實是同一條斷層的兩側。ch20 教你「別把熱圖當解釋」；本章給了你比熱圖強得多的工具（拆電路、做消融），很容易讓你矯枉過正、以為「現在模型已經透明了」。沒有。**機制可解釋性是一門很年輕、進展很快、但離『完整理解一個前沿大模型』還非常遠的學科（2026-06）。** 我們手上有的是：幾個被乾淨逆向的小電路（induction head 是最漂亮的一個）、一套拆頭的框架（QK/OV）、和一些工具（消融、後來的 sparse autoencoder/superposition 那條線，本章不展開、見延伸閱讀）。這比 ch20 的「看熱圖瞎猜」強太多了——但它是「我們讀懂了幾段反組譯」，不是「我們有完整原始碼」。誠實地拿著這個工具，它很有力；把它吹成「LLM 已是白盒」，你就從 ch20 的坑跳進另一個坑。
 

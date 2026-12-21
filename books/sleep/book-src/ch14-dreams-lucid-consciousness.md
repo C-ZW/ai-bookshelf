@@ -24,7 +24,7 @@
 
 **從 REM 期喚醒的人，有 70–95% 回報自己在做夢。** 這個比例非常高，而且夢的品質通常很鮮明、情節連貫、有強烈的感官細節與情緒內容。
 
-**從 NREM 期喚醒的人，有 43–50% 能回報某種「心智活動」**，但其中只有 5–10% 是像 REM 那樣的鮮明敘事夢。NREM 的心智活動更像「我在想一件事」或「有一些模糊的印象」，而不是一段故事。
+**從 NREM 期喚醒的人，約 40–50% 能回報某種「心智活動」**，但其中只有 5–10% 是像 REM 那樣的鮮明敘事夢。NREM 的心智活動更像「我在想一件事」或「有一些模糊的印象」，而不是一段故事。
 
 但重點在於：**NREM 也有「夢」，只是品質不同**。研究者把這個區別叫做「睡眠心智活動（sleep mentation）」，刻意不說「夢」，正是因為 REM 和 NREM 的體驗屬性差異很大，硬用同一個字容易誤導。
 
@@ -32,7 +32,7 @@
 
 | 特徵 | REM 心智活動 | NREM 心智活動 |
 |------|-------------|--------------|
-| 發生頻率（喚醒報告率）| ~70–95% | ~5–10%（鮮明敘事），~43–50%（廣義回憶） |
+| 發生頻率（喚醒報告率）| ~70–95% | ~5–10%（鮮明敘事），~40–50%（廣義回憶） |
 | 敘事性 | 高，通常有情節連貫的故事 | 低，偏向思維碎片、概念性 |
 | 感官鮮明度 | 高，多模態（視覺、聽覺、觸覺） | 低，偏向語言或概念 |
 | 情緒強度 | 高，杏仁核活躍 | 低，情緒性較弱 |
@@ -196,7 +196,7 @@ Process S 與 Process C 對夢的分布也有跡可循：前半夜 Process S 高
 
 | 常見迷思 | 實際狀況 | 哪裡錯了 |
 |---------|---------|---------|
-| 「REM 就是做夢期，NREM 不會做夢」 | NREM（尤其 N2）也有心智活動，43–50% 的 NREM 喚醒有某種回憶 | 把「REM 夢較鮮明」誤讀成「NREM 沒有夢」；夢的回憶取決於醒來時機而非夢是否存在 |
+| 「REM 就是做夢期，NREM 不會做夢」 | NREM（尤其 N2）也有心智活動，約 40–50% 的 NREM 喚醒有某種回憶 | 把「REM 夢較鮮明」誤讀成「NREM 沒有夢」；夢的回憶取決於醒來時機而非夢是否存在 |
 | 「我不做夢，所以我睡得很死」 | 記不住夢只代表「記憶沒有被捕捉到」，不代表「沒有做夢」 | 把編碼失敗（記憶沒被留下）當成事件不存在；多數人若在 REM 中被叫醒都能報告夢境 |
 | 「夢一定有隱藏意義，因為大腦不會隨便產生東西」 | 夢更符合「replay/情緒重標記的意識副產品」或「前額葉靜默時皮質活動的碎片化拼接」 | 「大腦不隨機」是真的，但「有因果機制」≠「有詮釋意義」；維護 log 有原因，但不是給你解讀的訊息 |
 | 「清醒夢就是一種做白日夢或半夢半醒的狀態」 | 清醒夢已被 EEG 確認發生在客觀 REM 睡眠期間，不是清醒 | 把「感覺上似清醒」誤認為「生理上接近清醒」；眼動信號已在 REM 期內被 EOG 記錄 |
@@ -318,10 +318,10 @@ Process S 與 Process C 對夢的分布也有跡可循：前半夜 Process S 高
 
 - **van der Helm & Walker 2009 "Overnight Therapy?" 綜述**（*Psychological Bulletin*；PMC 開放存取，https://pmc.ncbi.nlm.nih.gov/articles/PMC2890316/）：情緒記憶處理與 REM 睡眠的完整文獻梳理，是「overnight therapy 假說」最完整的第一手文獻，支持與反駁都收入其中。值得讀它如何誠實標注自身假說的限制。
 
-- **Revonsuo 2000 威脅模擬假說原始論文**（Behavioral and Brain Sciences）：提出假說的核心文獻，同期也有其他學者的公開評論，是看「科學假說如何在同儕社群中被質疑」的好範本。（未驗證，請自行查閱 Behavioral and Brain Sciences 2000 年卷）
+- **Revonsuo 2000 威脅模擬假說原始論文**（*Behavioral and Brain Sciences*）：提出假說的核心文獻，同期也有其他學者的公開評論，是看「科學假說如何在同儕社群中被質疑」的好範本（請自行查閱 *Behavioral and Brain Sciences* 2000 年卷）。
 
 - **"The neuroscience of lucid dreaming: Past, present, future"，ScienceDirect，2024**（https://www.sciencedirect.com/science/article/pii/S0896627324001624）：清醒夢神經科學的完整近況綜述，含 EEG、fMRI、誘導方法的最新進展，是本章 worked example 的延伸閱讀。
 
 - **DREAM 資料庫報導**（psypost.org，2025）：關於全球最大夢境 EEG 資料庫的科普介紹，示範「怎麼用大規模資料回答夢境的系統性問題」，也呈現了夢研究在方法論上的挑戰（https://www.psypost.org/a-massive-new-dream-database-reveals-clues-about-consciousness-during-sleep/）。
 
-- **睡眠中的意識光譜討論**（Consciousness and Cognition，相關綜述）：如果對「睡眠中的意識為何不是全有全無」這個問題有興趣深入，搜尋 "sleep mentation neurocognitive perspective" 能找到系統性的文獻梳理。（未驗證，建議以 PubMed 搜尋確認）
+- **睡眠中的意識光譜討論**（*Consciousness and Cognition*，相關綜述）：如果對「睡眠中的意識為何不是全有全無」這個問題有興趣深入，搜尋 "sleep mentation neurocognitive perspective" 能找到系統性的文獻梳理（建議以 PubMed 搜尋確認）。

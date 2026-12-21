@@ -20,7 +20,7 @@
 
 先給名字和證據。
 
-偏誤盲點（bias blind spot）這個詞和系統性的證據來自普羅寧、林與羅斯（Emily Pronin, Daniel Lin & Lee Ross）2002 年的研究（*Personality and Social Psychology Bulletin*，照 landscape §5.8）。他們做的事情很簡單，簡單到讓結論更難堪：給受試者描述一串眾所周知的認知偏誤（比如自利歸因、月暈效應），然後問兩個問題——
+偏誤盲點（bias blind spot）這個詞和系統性的證據來自普羅寧、林與羅斯（Emily Pronin, Daniel Lin & Lee Ross）2002 年的研究（*Personality and Social Psychology Bulletin*）。他們做的事情很簡單，簡單到讓結論更難堪：給受試者描述一串眾所周知的認知偏誤（比如自利歸因、月暈效應），然後問兩個問題——
 
 1. 一般美國人（或你的同學、機場同班機的旅客）有多容易受這個偏誤影響？
 2. 你自己有多容易受這個偏誤影響？
@@ -117,7 +117,7 @@
 
 本章還要收一個名氣大到失真的效應——鄧寧–克魯格效應（Dunning–Kruger effect）。你一定看過那張圖：橫軸是能力，縱軸是自評，最不行的人把自己評得最高（「愚昧之巔」），高手反而略低估自己。這張「剪刀圖」是網路上引用最濫的心理學梗之一。
 
-問題是：**那張經典曲線，有一大半是統計假象。** 這是 landscape T9/§5.7 標記、本書必須誠實面對的一項，因為它正好示範了「連研究偏誤的人都會被自己的圖騙到」。
+問題是：**那張經典曲線，有一大半是統計假象。** 這是本書必須誠實面對的一項，因為它正好示範了「連研究偏誤的人都會被自己的圖騙到」。
 
 先講原始研究。克魯格與鄧寧（Justin Kruger & David Dunning）1999 年的論文是真的、設計也認真，結論是「能力差的人往往高估自己、能力強的人略低估自己」。爭議不在他們做了實驗，而在那張圖**長那個樣子，有多少是真的心理效應、有多少是畫圖方式自動造出來的**。
 
@@ -153,7 +153,9 @@
 
 把兩個機制疊起來，那張人人傳的剪刀曲線，大半可以不靠任何「無能者特別自負」的心理效應就生出來。
 
-**但——誠實的邊界在這裡，不能滑過去。** 這不代表「鄧寧–克魯格整個是假的」，那是另一種過度解讀。守住 landscape T9 的正確版：
+![蒙地卡羅模擬鄧寧–克魯格剪刀圖：在零心理偏誤假設下，單次測驗分數與無偏自評分數依四分位分箱仍出現明顯假象落差](figures/fig19-dunning-kruger-sim.png)
+
+**但——誠實的邊界在這裡，不能滑過去。** 這不代表「鄧寧–克魯格整個是假的」，那是另一種過度解讀。守住正確版：
 
 ```text
 鄧寧–克魯格:該打折什麼、不該打折什麼（2026-06）
@@ -305,9 +307,9 @@
 
 ## 延伸閱讀
 
-- Pronin, Lin & Ross (2002),〈The Bias Blind Spot: Perceptions of Bias in Self Versus Others〉，*Personality and Social Psychology Bulletin*。偏誤盲點的原始系統性證據；讀「即使被提示也堅持自己客觀」那組後續實驗，那是本章最刺的一段。（landscape §5.8 驗證）
+- Pronin, Lin & Ross (2002),〈The Bias Blind Spot: Perceptions of Bias in Self Versus Others〉，*Personality and Social Psychology Bulletin*。偏誤盲點的原始系統性證據；讀「即使被提示也堅持自己客觀」那組後續實驗，那是本章最刺的一段。
 - West, Meserve & Stanovich (2012),〈Cognitive Sophistication Does Not Attenuate the Bias Blind Spot〉，*Journal of Personality and Social Psychology*。標題就是結論——聰明救不了你；讀它測了哪些偏誤、認知能力為何反而沒幫助。（2026-06 驗證）
 - Nisbett & Wilson (1977),〈Telling More Than We Can Know: Verbal Reports on Mental Processes〉，*Psychological Review* 84:231–259。內省錯覺的奠基文獻；讀絲襪位置效應那個示範，理解「我們報告的理由是事後編的」。（2026-06 驗證為該領域被引最廣文獻之一）
-- Nuhfer et al. (2016/2017),《Numeracy》兩篇；以及 Gignac & Zajenkowski (2020),〈The Dunning-Kruger effect is (mostly) a statistical artefact〉，*Intelligence*。鄧寧–克魯格剪刀圖如何被自相關＋回歸均值造出；讀「用隨機數據也畫得出同一張圖」的模擬。注意這批批評本身 2026-06 仍有反批評，別當蓋棺論定。（landscape §5.7/T9 驗證）
+- Nuhfer et al. (2016/2017),《Numeracy》兩篇；以及 Gignac & Zajenkowski (2020),〈The Dunning-Kruger effect is (mostly) a statistical artefact〉，*Intelligence*。鄧寧–克魯格剪刀圖如何被自相關＋回歸均值造出；讀「用隨機數據也畫得出同一張圖」的模擬。注意這批批評本身 2026-06 仍有反批評，別當蓋棺論定。
 - 回歸均值的統計機制（見《馴服隨機》談回歸均值）——本章只用直覺，「為什麼極端值會回中、為什麼這會被誤讀成假效果」的完整推導在那裡。
 - 「知道≠免疫、改環境 > 改人」的去偏誤真實邊界（見 ch18）；確認偏誤與動機性推理「為何聰明人更會替自己辯護」的心理面（見 ch13）。

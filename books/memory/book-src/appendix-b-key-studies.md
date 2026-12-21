@@ -1,6 +1,6 @@
 # 附錄 B — 關鍵研究與人物速查表
 
-> 本附錄從 ch01–ch16 實際內容萃取，供快速查閱。數字、年份、歸屬以 `_meta/landscape-2026-06.md` 為基準（標注 2026-06）。研究欄位格式：「作者（年）期刊／出處 — 推翻什麼直覺 / 留下什麼結論 — 對應章」。
+> 本附錄從 ch01–ch16 實際內容萃取，供快速查閱。數字、年份、歸屬標注基準為 2026-06。研究欄位格式：「作者（年）期刊／出處 — 推翻什麼直覺 / 留下什麼結論 — 對應章」。
 
 ---
 
@@ -54,8 +54,8 @@
 | 研究 | 期刊／出處 | 推翻什麼直覺 / 留下什麼結論 | 對應章 |
 |---|---|---|---|
 | **Deese (1959)**「On the prediction of occurrence of particular verbal intrusions in immediate recall」| *Journal of Experimental Psychology* | **直覺**（當時）：假記憶需要外部暗示。**結論**：語意相關詞表中，未出現的關鍵詞會被「記起」——但這個發現沉寂三十年才被重新發掘 | ch07 |
-| **Roediger & McDermott (1995)**「Creating False Memories: Remembering Words Not Presented in Lists」——DRM 典範；24 串 × 15 詞 | *JEP: Learning, Memory, and Cognition* | **直覺**：沒有人在外部誤導我，我就不會有假記憶。**結論**：自由回憶誤記率約 **40–55%**（依清單而異），再認誤判率可達 **80% 以上**，且受試者對假記憶極度自信（「記得」判斷高達約 72%）——**假記憶不需要外部誤導，光靠語意激活就能產生** | ch07 |
-| **Brainerd et al. (2011)**「Developmental Reversals in False Memory」——55 個 DRM 實驗統合 | *Current Directions in Psychological Science* | **直覺**：成長讓人更能抵抗假記憶。**結論**：成人假記憶率**反而高於兒童**（發展逆轉），55 個 DRM 實驗中 53 個複製——因為成人語意基模更發達，要旨激活更強，假記憶更容易被「要旨滋生」 | ch07 |
+| **Roediger & McDermott (1995)**「Creating False Memories: Remembering Words Not Presented in Lists」——DRM 典範；24 串 × 15 詞 | *JEP: Learning, Memory, and Cognition* | **直覺**：沒有人在外部誤導我，我就不會有假記憶。**結論**：自由回憶誤記率約 **40–55%**（依清單而異），再認誤判率可達 **80% 以上**，且受試者對假記憶極度自信（「記得」判斷高達約 72%）——**假記憶不需要外部誤導，光靠語意活化就能產生** | ch07 |
+| **Brainerd et al. (2011)**「Developmental Reversals in False Memory」——55 個 DRM 實驗統合 | *Current Directions in Psychological Science* | **直覺**：成長讓人更能抵抗假記憶。**結論**：成人假記憶率**反而高於兒童**（發展逆轉），55 個 DRM 實驗中 53 個複製——因為成人語意基模更發達，要旨活化更強，假記憶更容易被「要旨滋生」 | ch07 |
 
 ---
 
@@ -148,11 +148,11 @@
 |---|---|---|
 | **艾賓浩斯（Hermann Ebbinghaus, 1850–1909）** | 以自身為唯一受試者發明無意義音節與節省法，1885 年量化出人類歷史第一條遺忘曲線（先快後慢），把記憶從哲學帶進實驗科學 | ch03 |
 | **巴特利特（Frederic Bartlett, 1886–1969）** | 1932 年提出記憶的重建論（reconstructive memory）與基模（schema）概念；War of the Ghosts 示範大腦用文化基模補洞造成扭曲，核心洞見成立但原始實驗方法鬆散 | ch04 |
-| **高爾德（Alan Gauld）＋史蒂芬森（G. M. Stephenson）** | 1967 年概念性複製巴特利特實驗，發現只要「明確要求準確」扭曲就大幅縮小，証明巴特利特原始設計混入了「禮貌填空」而非純記憶重建 | ch04 |
+| **高爾德（Alan Gauld）＋史蒂芬森（G. M. Stephenson）** | 1967 年概念性複製巴特利特實驗，發現只要「明確要求準確」扭曲就大幅縮小，證明巴特利特原始設計混入了「禮貌填空」而非純記憶重建 | ch04 |
 | **蘿芙托斯（Elizabeth Loftus, 1944–）** | 誤導訊息效應（Loftus & Palmer 1974）、lost-in-the-mall 假記憶植入（Loftus & Pickrell 1995）、記憶戰爭核心人物；確立「事後措辭與暗示可污染及植入記憶」的實驗基礎 | ch05, ch06, ch12, ch14 |
 | **帕爾默（John Palmer）** | Loftus & Palmer 1974 共同作者，碎玻璃實驗（smashed 32% vs hit 14%）共同設計者 | ch05 |
 | **皮克瑞爾（Jacqueline Pickrell）** | Loftus & Pickrell 1995 共同作者，lost-in-the-mall 原始研究（n=24，約 25% 植入）執行者 | ch06 |
-| **加里（Maryanne Garry）** | Garry, Manning, Loftus & Sherman 1996 想像膨脹實驗共同作者；2001 年回應回歸均值批評，証明想像膨脹升幅超過統計偽像 | ch06 |
+| **加里（Maryanne Garry）** | Garry, Manning, Loftus & Sherman 1996 想像膨脹實驗共同作者；2001 年回應回歸均值批評，證明想像膨脹升幅超過統計偽像 | ch06 |
 | **麥克洛斯基（Michael McCloskey）** | 1985 年改良誤導訊息測試設計，提出「no-impairment（無損害）」立場，挑戰 Loftus 的「覆寫」詮釋；爭論至今未定論 | ch05, ch13 |
 | **迪斯（James Deese, 生卒不詳）** | 1959 年首次觀察到語意聯想詞表產生的未出現詞誤記現象（DRM 的 D），成果沉寂三十年後被 Roediger & McDermott 復活 | ch07 |
 | **羅迪格（Henry "Roddy" Roediger III）** | DRM 典範（Roediger & McDermott 1995）共同創立者；測試效應現代引爆點（Roediger & Karpicke 2006）共同作者；記憶社會傳染（Roediger, Meade & Bergman 2001）的核心貢獻者 | ch07, ch12, ch15 |
@@ -166,18 +166,18 @@
 | **沙菲（Glenn Schafe）** | Nader, Schafe & LeDoux 2000 共同作者 | ch09 |
 | **勒杜（Joseph LeDoux, 1949–）** | Nader, Schafe & LeDoux 2000 共同通訊作者；恐懼記憶與杏仁核研究的核心實驗室負責人 | ch09 |
 | **布魯內（Alain Brunet）** | 2008 年起用 propranolol 搭配創傷記憶提取進行人體 PTSD 再鞏固療法研究；結果至今有爭議（2022 否定 meta-analysis） | ch09 |
-| **奈瑟（Ulric Neisser, 1928–2012）** | 提倡記憶研究的「生態效度」；Neisser & Harsch 1992 挑戰者號研究以「原始問卷 vs 2.5 年後重測」的 ground truth 對比，第一次嚴格証明閃光燈記憶**自信與準確脫鉤** | ch10 |
+| **奈瑟（Ulric Neisser, 1928–2012）** | 提倡記憶研究的「生態效度」；Neisser & Harsch 1992 挑戰者號研究以「原始問卷 vs 約 32 個月後重測」的 ground truth 對比，第一次嚴格證明閃光燈記憶**自信與準確脫鉤** | ch10 |
 | **哈許（Nicole Harsch）** | Neisser & Harsch 1992 共同作者 | ch10 |
 | **赫斯特（William Hirst）** | 9/11 十年追蹤研究（Hirst, Phelps et al. 2015）牽頭者；7 城市逾 3,000 人規模複製並強化 Neisser 的「鮮明 ≠ 準確」結論 | ch10, ch11 |
 | **費爾普斯（Elizabeth Phelps）** | Hirst & Phelps 9/11 研究共同核心作者；情緒與記憶研究者 | ch10, ch11 |
-| **麥高夫（James McGaugh, 1931–）** | 記憶調節假說（memory modulation hypothesis）核心建立者；数十年大鼠研究確認杏仁核是情緒鞏固的調節樞紐而非儲存體；2006 年與 Parker、Cahill 報告第一個 HSAM 案例「AJ」（吉兒·普萊斯） | ch11, ch14 |
-| **卡希爾（Larry Cahill）** | Cahill & McGaugh 1994（*Nature*）共同作者；首次以 propranolol 實驗証明情緒記憶優勢有可阻斷的生化路徑；Parker, Cahill & McGaugh 2006 第一個 HSAM 案例報告共同作者 | ch11, ch14 |
+| **麥高夫（James McGaugh, 1931–）** | 記憶調節假說（memory modulation hypothesis）核心建立者；數十年大鼠研究確認杏仁核是情緒鞏固的調節樞紐而非儲存體；2006 年與 Parker、Cahill 報告第一個 HSAM 案例「AJ」（吉兒·普萊斯） | ch11, ch14 |
+| **卡希爾（Larry Cahill）** | Cahill & McGaugh 1994（*Nature*）共同作者；首次以 propranolol 實驗證明情緒記憶優勢有可阻斷的生化路徑；Parker, Cahill & McGaugh 2006 第一個 HSAM 案例報告共同作者 | ch11, ch14 |
 | **強生（Marcia Johnson）** | Johnson, Hashtroudi & Lindsay 1993 來源監控框架（source monitoring framework）提出者；確立「記憶無 provenance、來源是現推的 metadata」這一統一解釋 | ch13 |
 | **普萊斯（Jill Price，案例代號「AJ」）** | 第一個被正式報告的 HSAM 案例（McGaugh 等人 2006 年報告，生前代號 AJ）；死記能力並不優於常人、學業成績普通，示範 HSAM 嚴格侷限於自傳式領域 | ch14 |
 | **勒波特（Aurora LePort）** | LePort et al. 2012 正式命名 HSAM 的行為神經解剖研究第一作者；Patihis et al. 2013 HSAM 假記憶研究共同作者 | ch14 |
-| **帕提希斯（Lawrence Patihis）** | Patihis et al. 2013 PNAS 第一作者；設計 DRM ＋ 誤導訊息測試，証明 HSAM 者照樣被植入假記憶——脊椎「重建是本質」的實驗化身 | ch14 |
+| **帕提希斯（Lawrence Patihis）** | Patihis et al. 2013 PNAS 第一作者；設計 DRM ＋ 誤導訊息測試，證明 HSAM 者照樣被植入假記憶——脊椎「重建是本質」的實驗化身 | ch14 |
 | **卡皮克（Jeffrey Karpicke）** | Roediger & Karpicke 2006 共同作者；測試效應（retrieval practice）現代研究核心人物 | ch15 |
-| **德雷斯勒（Martin Dresler）** | Dresler et al. 2017 Neuron 第一作者，以 RCT 設計証明六週位置記憶法訓練可大幅提升普通人記憶廣度且效果持久 | ch14, ch15 |
+| **德雷斯勒（Martin Dresler）** | Dresler et al. 2017 Neuron 第一作者，以 RCT 設計證明六週位置記憶法訓練可大幅提升普通人記憶廣度且效果持久 | ch14, ch15 |
 | **羅蘭（Rowland）** | Rowland 2014 Psychological Bulletin meta-analysis（159 研究），量化測試效應 g=0.50、81% 研究提取練習勝出，並指出「初次提取成功率 >75% 效應更強」 | ch15 |
 | **賽門斯（Daniel Simons）＋查布里斯（Christopher Chabris）** | Simons & Chabris 2011 全美調查（n=1,838），記錄「大眾 63% 認為記憶像攝影機、記憶專家 0/16 同意」的巨大落差 | ch01 |
 | **穆雷（Jacobus Murre）＋德羅斯（Joeri Dros）** | Murre & Dros 2015 PLOS ONE，以單名受試者（約 70 小時）複製艾賓浩斯遺忘曲線；發現 24 小時小上揚可能與睡眠鞏固有關 | ch03 |

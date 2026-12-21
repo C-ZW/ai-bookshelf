@@ -86,11 +86,11 @@ ch09 說過，行為成癮不需要外來化學物質——任何能可靠且強
 
 機制對照：多巴胺不是一個靜止在容器裡等待被清空的液體。它是由中腦多巴胺神經元（主要在 VTA）**持續合成、釋放、回收**的訊號分子，大腦的正常運作——包括你在「禁絕刺激」期間的走路、呼吸調節、眼球追蹤——本身就在持續使用多巴胺。你沒有辦法靠靜坐降低「多巴胺水位」，就像你沒辦法靠靜止讓你的 TCP/IP stack 停止處理封包一樣——它是基礎設施，不是排隊中的請求。
 
-哈佛健康（Harvard Health）2020 年的文章把這點寫得很清楚：「多巴胺並非如燃料槽般可排空後再重新注滿。」（landscape §十二已確認此來源。）
+哈佛健康（Harvard Health）2020 年的文章把這點寫得很清楚：「多巴胺並非如燃料槽般可排空後再重新注滿。」
 
 **宣稱二：「過度刺激讓你的多巴胺受體疲勞了，斷捨離一天可以讓受體重置。」**
 
-機制對照：「受體疲勞」這個概念本身有一定神經生物學基礎——**D2 受體下調**（見 landscape 補充）：長期的強烈刺激確實可能讓 DA 受體密度降低（如 Volkow 的 PET 影像所示）。但這個過程不是 24 小時靜坐能「重置」的。受體調節（receptor regulation）是突觸可塑性的一部分，其時間尺度是天到週，而且是活動依賴的（activity-dependent）——根本不是「禁絕快樂一天」觸發的機制。
+機制對照：「受體疲勞」這個概念本身有一定神經生物學基礎——**D2 受體下調**（ch06）：長期的強烈刺激確實可能讓 DA 受體密度降低（如 Volkow 的 PET 影像所示）。但這個過程不是 24 小時靜坐能「重置」的。受體調節（receptor regulation）是突觸可塑性的一部分，其時間尺度是天到週，而且是活動依賴的（activity-dependent）——根本不是「禁絕快樂一天」觸發的機制。
 
 把「D2 受體下調」簡化成「多巴胺疲勞，要排毒」，相當於把資料庫的連線池耗盡說成「資料庫累了，要休息一天」——這個類比很形象，但從機制上說完全錯位。真正的 D2 下調需要的是習慣性高強度刺激的**長期停止**，而不是 24 小時奇觀。
 
@@ -255,7 +255,7 @@ Sepah 原版的核心——把某些特定的成癮行為（過度使用社群�
   https://medium.com/swlh/dopamine-fasting-2-0-the-hot-silicon-valley-trend-7c4dc3ba2213
   讀 Sepah 的原始版本，比對他說的是什麼、後來被扭曲成什麼——這個比對本身就是一堂關於「科學概念如何在科普傳播中失真」的課。
 
-- **Fei et al. 2022「Maladaptive or misunderstood? Dopamine fasting as a potential intervention for behavioral addiction」（*Lifestyle Medicine*）**（未在本書 landscape 核心驗證，引用時請自行對照原文）
+- **Fei et al. 2022「Maladaptive or misunderstood? Dopamine fasting as a potential intervention for behavioral addiction」（*Lifestyle Medicine*）**（引用時建議自行對照原文）
   學術層面對「多巴胺排毒」的評估，分離「刺激控制有效」和「DA 排毒宣稱無效」這兩個面向。適合想進一步看學術分析的讀者。
 
 - **Wikipedia「Dopamine fasting」**

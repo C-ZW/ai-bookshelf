@@ -167,13 +167,13 @@ GCH 我只在這裡點一句、不展開（它的命運和 CH 同類，留給 ch
 
 時間回到 1900 年。地點巴黎，第二屆國際數學家大會。希爾伯特（David Hilbert）站上講台，端出一份後來主宰了二十世紀數學走向的清單——**二十三個問題**，他認為這些是新世紀數學最該攻克的難關。
 
-清單的**第一題**，標題叫「Cantor's problem of the cardinal number of the continuum」（康托爾關於連續統基數的問題）。它就是 CH（2026-06，依 landscape）。
+清單的**第一題**，標題叫「Cantor's problem of the cardinal number of the continuum」（康托爾關於連續統基數的問題）。它就是 CH（2026-06 查證）。
 
 我想讓你感受這個「第一」的份量。希爾伯特不是隨手把 CH 丟在某個角落——他把它放在**所有問題的最前面**，放在黎曼猜想、放在那些日後讓無數數學家折腰的難題**之前**。在 1900 年的希爾伯特眼裡，「ℕ 和 ℝ 之間有沒有東西」是新世紀數學的頭號懸案。
 
 而且要看清楚希爾伯特的態度：他列出這些問題，是因為他**相信它們有答案、且終將被解決**。希爾伯特那句著名的樂觀宣言——「Wir müssen wissen, wir werden wissen」（我們必須知道，我們將會知道）——正是這份清單背後的信念。對他來說，CH 不是「會不會有答案」的問題，是「什麼時候、被誰證出來」的問題。把它放第一，等於宣告：**這是一道一定能攻下、且非攻下不可的山頭。**
 
-康托爾自 1878 年提出 CH（landscape §十四）以來，屢試屢敗、終生想證它是定理。我要在這裡守住一條寫作戒律，也請你守住它：**康托爾晚年確實飽受精神疾病所苦（雙相情感障礙，病因在生理），CH 久攻不下、克羅內克的攻擊這類壓力可能是發作的誘因，但不是病因。** 不要把這段寫成「天才被一道不可能的題目逼瘋」的浪漫悲劇——那是被科普反覆渲染、且學界已考據駁正的迷思（landscape §十九）。把它分開講：一邊是一個人的健康，一邊是一道數學問題的難度，兩者有相關、沒有那種戲劇化的因果。CH 之所以攻不下，原因比「太難」深得多——但那個原因，要等 ch15 才揭曉，而它和任何人的才智或意志都無關。
+康托爾自 1878 年提出 CH 以來，屢試屢敗、終生想證它是定理。我要在這裡守住一條寫作戒律，也請你守住它：**康托爾晚年確實飽受精神疾病所苦（雙相情感障礙，病因在生理），CH 久攻不下、克羅內克的攻擊這類壓力可能是發作的誘因，但不是病因。** 不要把這段寫成「天才被一道不可能的題目逼瘋」的浪漫悲劇——那是被科普反覆渲染、且學界已考據駁正的迷思。把它分開講：一邊是一個人的健康，一邊是一道數學問題的難度，兩者有相關、沒有那種戲劇化的因果。CH 之所以攻不下，原因比「太難」深得多——但那個原因，要等 ch15 才揭曉，而它和任何人的才智或意志都無關。
 
 所以站在 1900 年的山腳下，所有人——康托爾、希爾伯特、整個數學界——都望著同一個方向：上面一定有一個答案，2^ℵ₀ 要嘛等於 ℵ₁，要嘛不等於，總之是個確定的事實，只等一個夠聰明的人爬上去把它取下來。
 
@@ -291,7 +291,7 @@ CH 的水很深，下面這幾條是最常見、也最該正面拆掉的錯路�
 ## 延伸閱讀
 
 - Stanford Encyclopedia of Philosophy,〈The Continuum Hypothesis〉：https://plato.stanford.edu/entries/continuum-hypothesis/ ——（2026-06 確認在線）CH 的權威哲學與數學總覽。本章只問問題、不答；想先嘗一口答案的形狀，讀開頭幾節對「CH 為什麼是 ZFC 管不到的問題」的鋪陳（ch15 會正式處理）。
-- Wikipedia,〈Continuum hypothesis〉：https://en.wikipedia.org/wiki/Continuum_hypothesis ——（2026-06 確認在線）標準入口。讀「The continuum hypothesis」與「Cantor's belief」兩節對照本章對「𝔠 = ℵ₁」與「康托爾屢試屢敗」的敘述；歷史年份（Cantor 1878、Hilbert 1900）與 landscape 一致。
+- Wikipedia,〈Continuum hypothesis〉：https://en.wikipedia.org/wiki/Continuum_hypothesis ——（2026-06 確認在線）標準入口。讀「The continuum hypothesis」與「Cantor's belief」兩節對照本章對「𝔠 = ℵ₁」與「康托爾屢試屢敗」的敘述；歷史年份（Cantor 1878、Hilbert 1900）與本章敘述一致。
 - Wikipedia,〈First uncountable ordinal〉：https://en.wikipedia.org/wiki/First_uncountable_ordinal ——（2026-06 確認在線）本章 worked example 的正式版：ω₁ 作為「所有可數序數的集合」、ℵ₁ = |ω₁|。讀「Topological properties」之前的定義段即可，對照本章第二、三步的反證法。
 - Wikipedia,〈Perfect set property〉：https://en.wikipedia.org/wiki/Perfect_set_property ——（2026-06 確認在線）「為什麼博雷爾集都服從 CH」背後的機制（Cantor–Bendixson 與完美集性質）。本章只給結論，這裡看它怎麼證閉集「不可數就含一份 𝔠」，理解「能描述的全乖」這道伏筆的硬底。
 - Hilbert,〈Mathematical Problems〉（1900 巴黎演講英譯，多處線上有全文）：搜尋「Hilbert Mathematical Problems 1900 first problem」——（2026-06）讀第一問題原文，感受希爾伯特把 CH 擺第一位、且預設它有答案的語氣（呼應本章「應該有答案」的主線）。

@@ -191,6 +191,8 @@ int main(void) {
     顯著降低新邊緣的辨識度。此時應切換至 afl-clang-lto（無碰撞連續索引）或搭配 PCGUARD 調大 AFL_MAP_SIZE。
 ```
 
+![AFL++ 邊緣覆蓋率位圖雜湊碰撞損失率（64 KiB / 256 KiB / 1 MiB 對照）](figures/fig29-afl-bitmap-collision.png)
+
 ---
 
 ### Sanitizers 原理與開銷：ASan、UBSan 與 MSan

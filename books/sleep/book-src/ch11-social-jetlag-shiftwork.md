@@ -288,23 +288,23 @@ SJL 大的工作日幾乎都伴隨睡眠不足（晚型者被早鬧鐘截斷睡�
 
 - **Wittmann, Roenneberg et al.「Social Jetlag: Misalignment of Biological and Social Time」(2006)**
   [https://www.tandfonline.com/doi/abs/10.1080/07420520500545979](https://www.tandfonline.com/doi/abs/10.1080/07420520500545979)
-  社會性時差的原始奠基論文，提出 MCTQ 框架與 SJL 定義；理解概念從哪裡來，讀第一段和討論部分最有收穫。（landscape 驗證）
+  社會性時差的原始奠基論文，提出 MCTQ 框架與 SJL 定義；理解概念從哪裡來，讀第一段和討論部分最有收穫。
 
 - **Roenneberg 等「Chronotype and Social Jetlag: A (Self-) Critical Review」(2019, *Biology*)**
   [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6784249/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6784249/)
-  本章最重要的一篇延伸讀物：提出社會性時差概念的人本人，15 年後回頭審視自己的研究有哪些方法論限制。如果只看一篇，看這篇。（landscape 驗證）
+  本章最重要的一篇延伸讀物：提出社會性時差概念的人本人，15 年後回頭審視自己的研究有哪些方法論限制。如果只看一篇，看這篇。
 
 - **AAP「School Start Times for Adolescents」(2014, *Pediatrics*)**
   [https://publications.aap.org/pediatrics/article/134/3/642/74175/](https://publications.aap.org/pediatrics/article/134/3/642/74175/)
-  美國兒科學會建議國中高中上學時間不早於 08:30 的立場文件；清楚說明青少年相位延遲的生理基礎以及早上學的健康代價。（landscape 驗證）
+  美國兒科學會建議國中高中上學時間不早於 08:30 的立場文件；清楚說明青少年相位延遲的生理基礎以及早上學的健康代價。
 
 - **Charoenthammanon & Gooley「The adolescent circadian clock entrains to social time rather than sun time」(2025, *Current Biology*)**
   [https://www.cell.com/current-biology/fulltext/S0960-9822(25)00375-6](https://www.cell.com/current-biology/fulltext/S0960-9822(25)00375-6)
-  2025 年的新研究，指出青少年時鐘主要被社會行為模式而非日照授時——這個結論很反直覺，值得帶著批判眼光讀一遍設計與樣本限制。（landscape 驗證）
+  2025 年的新研究，指出青少年時鐘主要被社會行為模式而非日照授時——這個結論很反直覺，值得帶著批判眼光讀一遍設計與樣本限制。
 
 - **Boivin & Boudreau「Disturbance of the Circadian System in Shift Work and Its Health Impact」(2022, *J Biological Rhythms*)**
   [https://journals.sagepub.com/doi/10.1177/07487304211064218](https://journals.sagepub.com/doi/10.1177/07487304211064218)
-  輪班工作對晝夜節律的擾亂機制及健康後果的綜合回顧，比新聞稿更細緻地呈現混淆因子與方法論挑戰。（未驗證，標記後查詢確認可取得）
+  輪班工作對晝夜節律的擾亂機制及健康後果的綜合回顧，比新聞稿更細緻地呈現混淆因子與方法論挑戰。
 
 - **Depner et al.「Ad libitum Weekend Recovery Sleep Fails to Prevent Metabolic Dysregulation during a Repeat of Chronic Sleep Restriction」(2019, *Current Biology*)**
-  週末補眠無法完全逆轉慢性睡眠不足代謝損害的研究；與本章「補眠就解決了」迷思直接相關，也呼應 ch08 的脊椎歸位。（未驗證，讀者可搜尋 Depner 2019 Current Biology 確認）
+  週末補眠無法完全逆轉慢性睡眠不足代謝損害的研究；與本章「補眠就解決了」迷思直接相關，也呼應 ch08 的脊椎歸位（可搜尋 Depner 2019 *Current Biology* 查閱）。

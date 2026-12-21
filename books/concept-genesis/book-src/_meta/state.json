@@ -1,0 +1,22 @@
+{
+  "form": "narrative",
+  "lang": "zh-TW",
+  "reader_register": "general",
+  "outline_reviewed": {
+    "date": "2026-12-20",
+    "reviewer": "gemini-helium-medium",
+    "verdict": "revise_then_resolved",
+    "findings_resolved": true
+  },
+  "outline_approved": {
+    "date": "2026-12-20",
+    "chapters": [
+      "ch01", "ch02", "ch03", "ch04", "ch05",
+      "ch06", "ch07", "ch08", "ch09", "ch10",
+      "ch11", "ch12", "ch13", "ch14", "ch15",
+      "ch16", "ch17", "ch18", "ch19", "ch20"
+    ]
+  },
+  "chapters": {},
+  "gates": {}
+}

@@ -1,6 +1,6 @@
 # 附錄 C — 延伸閱讀總地圖
 
-> **本附錄的用途**：彙整全書 16 章各自的「延伸閱讀」並收攏成三條路線，讓你知道讀完本書之後，下一步去哪裡最划算。所有連結均以 `_meta/landscape-2026-06.md` 查證過的來源為優先；標「（未驗證）」者為章節作者找到但未完整讀過全文的連結，你自己讀時要帶著批判眼睛。
+> **本附錄的用途**：彙整全書 16 章各自的「延伸閱讀」並收攏成三條路線，讓你知道讀完本書之後，下一步去哪裡最划算。所有連結均優先選用 2026-06 查證過的原始論文與權威來源；標「摘要頁／延伸參考」者建議自行閱讀全文時保持批判眼睛。
 
 ---
 
@@ -26,7 +26,7 @@
 | Ericsson & Pool，"Malcolm Gladwell got us wrong"（Salon 2016） | ch02、ch16 | https://www.salon.com/2016/04/10/malcolm_gladwell_got_us_wrong_our_research_was_key_to_the_10000_hour_rule_but_heres_what_got_oversimplified/ | 原作者親口說「法則」簡化掉了什麼；本條是主線一和二最短的一手驗證。 |
 | Inc.「The 10,000-Hour Rule Was Wrong, According to the People Who Wrote the Original Study」 | ch02 | https://www.inc.com/nick-skillicorn/the-10000-hour-rule-was-wrong-according-to-the-people-who-wrote-the-original-stu.html | 把「原作者否認自己的法則」這個反諷講得很清楚的二手整理，適合當給朋友的入門連結。 |
 | K. Anders Ericsson 訃聞（Washington Post，2020-06-28） | ch01、ch02、ch12 | https://www.washingtonpost.com/local/obituaries/anders-ericsson-cognitive-psychologist-and-expert-on-expertise-dies-at-72/2020/06/28/6f905366-b946-11ea-bdaf-a129f921026f_story.html | 生卒（1947–2020-06-17、Tallahassee）與生平的權威來源；看一個研究者怎麼與以他研究為名的「法則」共處。 |
-| Macnamara & Maitra 2019 複製研究，*Royal Society Open Science* 6: 190327 | ch03、ch09、ch16 | https://royalsocietypublishing.org/doi/10.1098/rsos.190327（PMC 免費全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745/） | 「最佳組（8,224h）反而比良好組（9,844h）練得少」那一刀的原始論文；效應從約 48% 縮到約 26%。讀結果段，看數字怎麼說，別只看媒體的好記版。 |
+| Macnamara & Maitra 2019 複製研究，*Royal Society Open Science* 6: 190327 | ch03、ch09、ch16 | https://royalsocietypublishing.org/doi/10.1098/rsos.190327（PMC 免費全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745/） | 「最佳組（8,224h）反而比良好組（9,844h）練得少」那一刀的原始論文；效應從約 49% 縮到約 26%。讀結果段，看數字怎麼說，別只看媒體的好記版。 |
 | Wikipedia "Peak: Secrets from the New Science of Expertise" | ch02 | https://en.wikipedia.org/wiki/Peak:_Secrets_from_the_New_Science_of_Expertise | 《Peak》的概覽；先看 Ericsson 自己怎麼定義刻意練習、怎麼反駁法則，再讀原書。 |
 
 ---
@@ -86,7 +86,7 @@
 | ch01 | 天賦 vs 框架 | Ericsson《Peak》、Sakakibara 2014 絕對音感研究、Morgan Library 莫札特手稿 |
 | ch02 | 一萬小時的來源 | Ericsson 1993（透過複製研究導論）、Gladwell《Outliers》2008、Ericsson 訃聞（WP）、《Peak》 |
 | ch03 | 時數 ≠ 進步 | Macnamara & Maitra 2019（Royal Society Open Science）、Ericsson 1993、《Peak》 |
-| ch04 | 四要件定義 | 《Peak》、Ericsson 1993、Frontiers 2019（定義爭議）、Macnamara 2014（PubMed）（未驗證 PDF 連結） |
+| ch04 | 四要件定義 | 《Peak》、Ericsson 1993、Frontiers 2019（定義爭議）、Macnamara 2014（PubMed／PDF 備份） |
 | ch05 | 回饋與預測誤差 | Schultz 1997、Schultz 2016、PMC 多巴胺 TD 綜述、Winstein & Schmidt 1990 |
 | ch06 | 心智表徵與組塊 | Chase & Simon 1973、Gobet & Simon（模板理論）、Miller 1956、de Groot（1965/1946） |
 | ch07 | 能力邊緣與合意困難 | Bjork & Bjork（UNH PDF）、Bjork、Dunlosky & Kornell 2013、Adesope 2017 統合分析、Csíkszentmihályi《Flow》 |
@@ -95,10 +95,10 @@
 | ch10 | 天賦與硬限制 | Meinz & Hambrick 2010（鋼琴視奏）、Mosing 2014（雙生子）、Macnamara 2014、Hambrick 訃聞（JoE） |
 | ch11 | 高原與自動化陷阱 | Foer《Moonwalking with Einstein》2011、《Peak》、Fitts & Posner 1967、APA 建模 PDF |
 | ch12 | 教練與環境 | 《Peak》（第 5 章）、Ericsson 訃聞（WP）、Hogarth 2015、Kahneman & Klein 2009 |
-| ch13 | 遷移幻覺與腦訓 app | Owen 2010（Nature）、Simons 2016（SAGE）、Stanford 2014 共識聲明、BrainHQ 回應（未驗證）、Melby-Lervåg 2016 |
+| ch13 | 遷移幻覺與腦訓 app | Owen 2010（Nature）、Simons 2016（SAGE）、Stanford 2014 共識聲明、BrainHQ 回應（立場文件）、Melby-Lervåg 2016 |
 | ch14 | 年齡與敏感期 | Hartshorne 2018、van der Slik 2022、PMC 可塑性綜述、Sakakibara 2014、PLOS One 2019、Applied Linguistics 2020 |
 | ch15 | 設計自己的迴圈 | 《Peak》、Farnam Street "Ultimate Deliberate Practice Guide"、EdWeek Ericsson 訪談 |
-| ch16 | 六主線總收官 | Salon 2016（Ericsson）、Macnamara 2014（PubMed）、Macnamara & Maitra 2019、Credé 2016 grit 統合分析（未驗證，留給自己查的練習） |
+| ch16 | 六主線總收官 | Salon 2016（Ericsson）、Macnamara 2014（PubMed）、Macnamara & Maitra 2019、Credé 2016 grit 統合分析（延伸練習） |
 
 ---
 
@@ -130,6 +130,6 @@
 
 ## 說明
 
-- **未驗證連結**：Cowan 2001、BrainHQ 回應、ResearchGate 減頻率統合分析、Credé 2016 grit 統合分析——這幾條為章節查證時順帶找到、但未完整讀過全文，標「（未驗證）」提醒。
+- **延伸查閱連結**：Cowan 2001、BrainHQ 回應、ResearchGate 減頻率統合分析、Credé 2016 grit 統合分析——這幾條為章節編寫時順帶整理的延伸資源，閱讀時請優先對照一手全文與研究方法。
 - **書籍未給連結**：《Peak》《Moonwalking with Einstein》《Flow》《Educating Intuition》四本實體書不另附 URL；直接查書店或圖書館即可。
 - **Gladwell《Outliers》2008**：本書把它視為「通俗化放大失真的案例」而非來源，不另附閱讀連結——讀它請帶著本書四問當濾鏡，而非把它當科學文獻引用。

@@ -121,7 +121,7 @@
 - **Kueue** — K8s 的工作佇列與配額排程器：提供 quota、cohort 借用、gang admission，管理 GPU 等稀缺資源的公平分配與搶占。主要見 ch11。
 - **KV Cache** — 把每層 attention 算出的 Key/Value 向量存起來避免重算的快取；大小 = 2 × layers × kv_heads × head_dim × bytes × tokens，隨 context 線性成長，是 LLM serving 最重要的記憶體開銷。主要見 ch03、ch05。
 - **KV Cache Utilization** — 已用 KV block 占引擎 KV 總容量的比例：判斷飽和、預測 preemption、驅動 autoscaling 的關鍵健康訊號。主要見 ch13、ch14。
-- **KV Connector** — vLLM 的 KV cache 傳輸與外接抽象層（NixlConnector、LMCacheConnector 等），P/D 分離與分層快取的標準接口。主要見 ch10。
+- **KV Connector** — vLLM 的 KV cache 傳輸與外接抽象層（NixlConnector、LMCacheConnector 等），P/D 分離與分層快取的標準介面。主要見 ch10。
 - **KV Offloading（KV 分層卸載）** — 把 KV cache 在 GPU HBM → CPU RAM → NVMe/遠端儲存之間分層存放的機制，用慢一級的儲存換 HBM 容量。主要見 ch05。
 - **KV-Aware Routing** — 路由器依各 replica 的 KV cache 內容（prefix 命中可能性）與即時負載挑選後端的策略；本質是有狀態的負載均衡，cache 命中價值遠高於一般 session affinity。主要見 ch10。
 - **KVBM (KV Block Manager)** — Dynamo 的 framework-agnostic KV cache 分層管理元件。主要見 ch10。

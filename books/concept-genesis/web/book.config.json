@@ -1,0 +1,61 @@
+{
+  "id": "concept",
+  "title": "概念誕生史",
+  "subtitle": "發明一把切開世界的刀",
+  "footer": "內容基準 2026-12",
+  "output": "index.html",
+  "inline_images": true,
+  "math": false,
+  "groups": [
+    {
+      "title": "Part I — 給「不存在的東西」一個名字",
+      "files": [
+        "../book-src/ch01-the-concept-knife.md",
+        "../book-src/ch02-zero.md",
+        "../book-src/ch03-negative-and-imaginary.md"
+      ]
+    },
+    {
+      "title": "Part II — 把「看不見的東西」撈成實體",
+      "files": [
+        "../book-src/ch04-the-field.md",
+        "../book-src/ch05-energy.md",
+        "../book-src/ch06-entropy.md",
+        "../book-src/ch07-algorithm.md"
+      ]
+    },
+    {
+      "title": "Part III — 在「流動的生命」裡畫界線",
+      "files": [
+        "../book-src/ch08-species.md",
+        "../book-src/ch09-the-gene.md",
+        "../book-src/ch10-immunity.md"
+      ]
+    },
+    {
+      "title": "Part IV — 替「無形的社會」造尺與圈地",
+      "files": [
+        "../book-src/ch11-risk.md",
+        "../book-src/ch12-inflation.md",
+        "../book-src/ch13-gdp.md",
+        "../book-src/ch14-intellectual-property.md"
+      ]
+    },
+    {
+      "title": "Part V — 當這把刀切歪了",
+      "files": [
+        "../book-src/ch15-phlogiston-and-caloric.md",
+        "../book-src/ch16-race-and-iq.md",
+        "../book-src/ch17-dsm-and-madness.md"
+      ]
+    },
+    {
+      "title": "Part VI — 磨刀與換刀",
+      "files": [
+        "../book-src/ch18-recasting-concepts.md",
+        "../book-src/ch19-concepts-in-the-making.md",
+        "../book-src/ch20-auditing-your-knives.md"
+      ]
+    }
+  ]
+}

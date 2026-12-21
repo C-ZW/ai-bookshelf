@@ -5,6 +5,7 @@
   "footer": "內容基準 2026-07",
   "output": "index.html",
   "inline_images": true,
+  "math": false,
   "groups": [
     { "title": "Part I — 悖論的解剖學", "files": [
       "../book-src/ch01-anatomy-of-a-paradox.md"
@@ -53,13 +54,6 @@
       "../book-src/appendix-a-notation.md",
       "../book-src/appendix-b-glossary.md",
       "../book-src/appendix-c-reading-map.md"
-    ] },
-    { "title": "內部文件（_meta）", "files": [
-      "../book-src/_meta/style-guide.md",
-      "../book-src/_meta/outline.md",
-      "../book-src/_meta/running-examples.md",
-      "../book-src/_meta/landscape-history.md",
-      "../book-src/_meta/maintenance.md"
     ] }
   ]
 }

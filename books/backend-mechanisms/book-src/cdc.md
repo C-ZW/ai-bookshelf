@@ -28,7 +28,7 @@
 
 CDC 做的事，一句話就講完：**不去輪詢表的當前快照，改去讀這份 log，把它解析成一串「哪一列、做了什麼、前值是什麼、後值是什麼」的事件，餵給下游。** 輪詢的三個結構性漏洞，在這裡一次補齊——不是因為 CDC 更聰明，而是因為它讀的是「事實發生的順序」，而不是「事實沉澱後的殘影」。
 
-這個讀 log 的動作有個正式名字。在 PostgreSQL 上叫 **logical decoding（邏輯解碼）**：WAL 原本記的是「第幾個資料區塊的第幾個位元組改成什麼」這種貼著儲存格式的物理變更，logical decoding 把它翻譯回「`orders` 表這一列的 `status` 從 `paid` 變成 `shipped`」這種你看得懂的行級變更。翻譯的規則由一個叫**輸出外掛（output plugin）**的東西決定，PostgreSQL 10 之後內建的、也是現在的標準選擇是 **pgoutput**（隨 PostgreSQL 核心維護、不必另外裝、邏輯複製本身也用它）。MySQL 那邊則是直接讀 row 格式的 binlog——這裡有個前提條件，常被忽略：binlog 必須設成 **`binlog_format = ROW`**，CDC 才看得到行級的前後值；如果是 `STATEMENT` 格式，binlog 記的是「執行了這條 SQL」而不是「這幾列變成了這樣」，CDC 就無從解析（MySQL 8.0.34 起 `binlog_format` 已標記為 deprecated、ROW 也已是預設，但接手既有系統時這仍是要先確認的一格設定）。實務上最常見的工具是 **Debezium**（開源，跑在 Kafka Connect 上，最新穩定版約 3.5.2，2026-06）。
+這個讀 log 的動作有個正式名字。在 PostgreSQL 上叫 **logical decoding（邏輯解碼）**：WAL 原本記的是「第幾個資料區塊的第幾個位元組改成什麼」這種貼著儲存格式的物理變更，logical decoding 把它翻譯回「`orders` 表這一列的 `status` 從 `paid` 變成 `shipped`」這種你看得懂的行級變更。翻譯的規則由一個叫**輸出外掛**（output plugin）的東西決定，PostgreSQL 10 之後內建的、也是現在的標準選擇是 **pgoutput**（隨 PostgreSQL 核心維護、不必另外裝、邏輯複製本身也用它）。MySQL 那邊則是直接讀 row 格式的 binlog——這裡有個前提條件，常被忽略：binlog 必須設成 **`binlog_format = ROW`**，CDC 才看得到行級的前後值；如果是 `STATEMENT` 格式，binlog 記的是「執行了這條 SQL」而不是「這幾列變成了這樣」，CDC 就無從解析（MySQL 8.0.34 起 `binlog_format` 已標記為 deprecated、ROW 也已是預設，但接手既有系統時這仍是要先確認的一格設定）。實務上最常見的工具是 **Debezium**（開源，跑在 Kafka Connect 上，最新穩定版約 3.5.2，2026-06）。
 
 ## logical decoding 的兩個沉默規則，決定了你看到什麼
 
@@ -73,7 +73,7 @@ slot 記的是一個 LSN（log sequence number，WAL 裡的位置）。消費者
 
 正確的接法是**先確定 log 的起點、再做快照**：消費者先在 log 上記下一個精確的位置（snapshot 開始那一刻的 LSN / binlog offset），然後做一致性快照，快照完成後**從先前記下的那個位置**開始讀 log。這樣快照期間的任何變更，要嘛已被快照的一致性視圖涵蓋，要嘛落在 log 起點之後會被重放——沒有縫隙，頂多是接縫附近同一筆變更被快照和 log 各帶一次（重複，下游靠冪等吸收，比漏掉好太多）。Debezium 就是這個模型：每筆事件都記下對應的 WAL 位置，崩潰重啟後從上次記住的位置接著讀，快照與串流之間不留洞。
 
-更講究的做法能讓快照和串流**同時進行**而不是先後——這就是 Netflix 的 DBLog 論文（Andreakis 與 Papapanagiotou）提出、Debezium 採用的**增量快照（incremental snapshot）**：把表切成小塊（chunk），一塊一塊地快照，而在快照每一塊之前與之後，往 log 裡寫入一個**低水位（low watermark）**和一個**高水位（high watermark）**做標記。在這兩個水位之間，log 串流照常進行；演算法用這兩個水位界定一個窗口，如果某一列既被這塊快照讀到、又在窗口內被 log 改動，就以 log 的版本為準、把快照裡的舊版本去重掉。這套水位機制讓 CDC 能邊串流邊補存量、能中途加表、能在崩潰後從上一塊接著續——而不必停下串流去做一次冗長的全表快照。它的優雅之處在於：**用「往 log 裡插兩個標記」這個動作，把『快照讀到的舊值』和『串流看到的新值』之間的競態，變成一個可以精確裁決的去重問題。**
+更講究的做法能讓快照和串流**同時進行**而不是先後——這就是 Netflix 的 DBLog 論文（Andreakis 與 Papapanagiotou）提出、Debezium 採用的**增量快照（incremental snapshot）**：把表切成小塊（chunk），一塊一塊地快照，而在快照每一塊之前與之後，往 log 裡寫入一個**低水位**（low watermark）和一個**高水位**（high watermark）做標記。在這兩個水位之間，log 串流照常進行；演算法用這兩個水位界定一個窗口，如果某一列既被這塊快照讀到、又在窗口內被 log 改動，就以 log 的版本為準、把快照裡的舊版本去重掉。這套水位機制讓 CDC 能邊串流邊補存量、能中途加表、能在崩潰後從上一塊接著續——而不必停下串流去做一次冗長的全表快照。它的優雅之處在於：**用「往 log 裡插兩個標記」這個動作，把『快照讀到的舊值』和『串流看到的新值』之間的競態，變成一個可以精確裁決的去重問題。**
 
 ## 一筆訂單改三次，輪詢與 CDC 各看到什麼：把數字攤開
 

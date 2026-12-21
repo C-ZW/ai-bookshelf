@@ -1,11 +1,11 @@
 # 附錄 C — 延伸閱讀總地圖
 
-> **本附錄是什麼**：ch01–ch18 各章「延伸閱讀」的全部條目，去重後按類別重排，再加上事實基準（2026-06 landscape）已驗證的少數生態入口。收錄規則：**只收各章已列出、或 landscape 已驗證的資源**，本附錄不新增任何未經查證的連結；原章與 landscape 的驗證註記（「2026-06 開頁核對」「未逐字核對」「未開原文」等）一律保留。每條格式：名稱—連結—一句話（沿用原章的推薦語）—出現章。
+> **本附錄是什麼**：ch01–ch18 各章「延伸閱讀」的全部條目，去重後按類別重排，再加上 2026-06 事實基準已驗證的少數生態入口。收錄規則：**只收各章已列出、或經 2026-06 查證基準驗證的資源**，本附錄不新增任何未經查證的連結；原章與查證紀錄的驗證註記（「2026-06 開頁核對」「未逐字核對」「未開原文」等）一律保留。每條格式：名稱—連結—一句話（沿用原章的推薦語）—出現章。
 
 ## C.1 書
 
 - **Specifying Systems**（Leslie Lamport，Addison-Wesley，2002）：`https://lamport.azurewebsites.net/tla/book.html`（官方頁免費 PDF；頁面驗證於 2026-06）— 全書的最終參考書，讀原文最大的收穫是 Lamport 對每個設計決定的辯護。各章指路：第 1 章〈A Little Simple Math〉複習本書 ch03–04 的全部數學；第 2 章是時鐘例子（HourClock）的原始出處；第一部分（第 1–7 章，約 83 頁）是本書整個 Part III 的原典；第 8 章〈Liveness and Fairness〉是 WF/SF 的教科書版；第 14 章〈The TLC Model Checker〉是 TLC 的官方原典；第 4 章是 INSTANCE／substitution 的官方語意。（出現章：ch01、ch02、ch03、ch04、ch06、ch07、ch08、ch09、ch15）
-- **Practical TLA+**（Hillel Wayne，Apress，2018）：未附連結（landscape 經 learntla.com 證實作者身分；出版社與年份為常識性事實、未另行查證）— learntla 作者的紙本入門書，走「動手跑工具」路線，與本書的紙上推演路線互補。（出現章：無，僅 landscape §3）
+- **Practical TLA+**（Hillel Wayne，Apress，2018）：未附連結（經 learntla.com 證實作者身分；出版社與年份為常識性事實、未另行查證）— learntla 作者的紙本入門書，走「動手跑工具」路線，與本書的紙上推演路線互補。（出現章：無，僅 2026-06 查證基準補充）
 - **A Science of Concurrent Programs**（Leslie Lamport，Cambridge University Press，2026）：`https://lamport.azurewebsites.net/tla/science-book.html`（官網提供免費 PDF；2026-06 開頁核對）— Lamport 晚期的集大成之作；歸納不變量與 refinement 在完整理論裡的位置都在這裡，建議讀完 ch15、ch16 再回來啃。（出現章：ch14）
 - **The Art of Multiprocessor Programming**（M. Herlihy & N. Shavit）：未附連結 — 第 2 章系統性地講互斥：Peterson、filter lock（n-process 推廣）、Lamport bakery，以及這些演算法在真實硬體（弱記憶體模型、cache）上的命運；本書「每步原子」假設之外的世界，從這裡開始。（出現章：ch10）
 - **Software Abstractions**（Daniel Jackson）：未附連結（書本身未另行查證版次）— Alloy 思維的原典；線上入口見 C.6 的 Alloy 官網。（出現章：ch18）
@@ -42,7 +42,7 @@
 ### 業界案例論文與報告
 
 - **Newcombe 等六人，“How Amazon Web Services Uses Formal Methods”（*CACM* 58(4)，2015）**：DOI `https://doi.org/10.1145/2699417`（正式版有付費牆）— 本書所有 AWS 數字與引文的原典；先讀 Table 1 與 DynamoDB「35 步」一節。（2026-06 已對照 PDF 原文逐字核對）（出現章：ch01、ch17）
-- **“Use of Formal Methods at Amazon Web Services”（2014 技術報告）**：`https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf`（Lamport 網站存檔；landscape 標注未開頁）— CACM 版的免費前身，內容高度重疊；引用數字時以 CACM 版為準。（出現章：ch01）
+- **“Use of Formal Methods at Amazon Web Services”（2014 技術報告）**：`https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf`（Lamport 網站存檔；2026-06 未開頁）— CACM 版的免費前身，內容高度重疊；引用數字時以 CACM 版為準。（出現章：ch01）
 - **Lamport，“Who Builds a House Without Drawing Blueprints?”（*CACM* 58(4)，2015）**：DOI `https://doi.org/10.1145/2736348` — 「寫 spec 的最大價值是先想清楚」論點的原典，四頁，一杯咖啡的長度。（出現章：ch01）
 - **“Systems Correctness Practices at Amazon Web Services”（*CACM* 68(6)，2025-06；ACM Queue 版 22(6)）**：`https://queue.acm.org/detail.cfm?id=3712057` — 2015 的十年後續篇，AWS 正確性工具箱的全景。（2026-06 查證時點全文受取用限制，ch17 僅依摘要與二手轉述引用其框架）（出現章：ch17）
 - **“Using Lightweight Formal Methods to Validate a Key-Value Storage Node in Amazon S3”（SOSP 2021）**：DOI `https://dl.acm.org/doi/10.1145/3477132.3483540` — ShardStore 的輕量方法論文（Rust 參考模型＋property-based testing）——讀它最重要的理由是搞清楚它**不是** TLA+ 案例。（2026-06 未開原文，存在性經多來源確認）（出現章：ch17）
@@ -51,7 +51,7 @@
 
 ## C.3 spec 原文
 
-GitHub `tlaplus/Examples` repo 為活躍維護（有 CI 驗證工作流程；landscape 2026-06 開頁驗證），以下 Examples 內的路徑全部經 GitHub API 確認存在。
+GitHub `tlaplus/Examples` repo 為活躍維護（有 CI 驗證工作流程；2026-06 開頁驗證），以下 Examples 內的路徑全部經 GitHub API 確認存在。
 
 - **DieHard.tla（＋DieHarder.tla）**：`https://github.com/tlaplus/Examples/blob/master/specifications/DieHard/DieHard.tla` — ch08 精讀的原文，註解比程式碼多三倍，Lamport 式教學的標本；DieHarder.tla 把壺的數量與容量推廣成 CONSTANTS。（連結驗證於 2026-06）（出現章：ch08）
 - **DieHard_proof.tla**：`https://github.com/tlaplus/Examples/blob/master/specifications/DieHard/DieHard_proof.tla` — ch16 精讀的原檔，全文 81 行；BigToSmall 那個對稱案是現成的自我測驗。（2026-06 開頁下載，引文逐字一致）（出現章：ch16）
@@ -67,8 +67,8 @@ GitHub `tlaplus/Examples` repo 為活躍維護（有 CI 驗證工作流程；lan
 
 ## C.4 課程、教材與 Lamport 講義
 
-- **TLA+ Video Course**（Lamport 親自錄製）：`https://lamport.azurewebsites.net/video/videos.html` — 共 10 講（部分分上下集），開場自述「These videos are not light entertainment. They require careful viewing and actual thinking.」——名不虛傳，搭配紙筆服用。各章指路：Lecture 1–2 對應 ch02、Lecture 4 “Die Hard” 是 ch08 精讀的影片版、第 5–6 講是 ch11 兩份 spec 的作者導讀。（連結與講次驗證於 2026-06；landscape 開頁驗證）（出現章：ch02、ch06、ch08、ch11、ch18）
-- **learntla.com**（Hillel Wayne）：`https://learntla.com` — 免費線上教材，偏實作操作路線，與本書互為對照組；哪天想動手跑 TLC，從這裡開始最快（landscape 2026-06 開頁驗證，站點持續維護）。各章指過的小節：〈Operators and Values〉（ch03、ch04）、〈Structured Data〉（ch04）、〈Writing an Invariant〉（ch02、ch05）、〈TLA+〉（ch06）、〈Temporal Properties〉（ch07）、〈PlusCal〉（ch08）、Topics 部的〈Optimizing Model Checking〉（ch09）。（出現章：ch01–ch09、ch18）
+- **TLA+ Video Course**（Lamport 親自錄製）：`https://lamport.azurewebsites.net/video/videos.html` — 共 10 講（部分分上下集），開場自述「These videos are not light entertainment. They require careful viewing and actual thinking.」——名不虛傳，搭配紙筆服用。各章指路：Lecture 1–2 對應 ch02、Lecture 4 “Die Hard” 是 ch08 精讀的影片版、第 5–6 講是 ch11 兩份 spec 的作者導讀。（連結與講次驗證於 2026-06；開頁驗證）（出現章：ch02、ch06、ch08、ch11、ch18）
+- **learntla.com**（Hillel Wayne）：`https://learntla.com` — 免費線上教材，偏實作操作路線，與本書互為對照組；哪天想動手跑 TLC，從這裡開始最快（2026-06 開頁驗證，站點持續維護）。各章指過的小節：〈Operators and Values〉（ch03、ch04）、〈Structured Data〉（ch04）、〈Writing an Invariant〉（ch02、ch05）、〈TLA+〉（ch06）、〈Temporal Properties〉（ch07）、〈PlusCal〉（ch08）、Topics 部的〈Optimizing Model Checking〉（ch09）。（出現章：ch01–ch09、ch18）
 - **A PlusCal User's Manual**：P-syntax 版 `https://lamport.azurewebsites.net/tla/p-manual.pdf`、C-syntax 版 `https://lamport.azurewebsites.net/tla/c-manual.pdf` — 讀前幾節就夠「看得懂」；兩份手冊對照翻兩頁，你就知道兩種語法真的只是換皮。（連結驗證於 2026-06）（出現章：ch08）
 - **Lamport，“Safety, Liveness, and Fairness”（2019-05-26 講義）**：`https://lamport.azurewebsites.net/tla/safety-liveness.pdf` — ch07 的 safety/liveness 定義與 WF/SF 等價讀法的直接出處，短短 8 頁；把第 4 節 WF 的五種等價說法讀到「顯然等價」是最好的自測。（2026-06 開頁核對）（出現章：ch07）
 - **Lamport，“Using TLC to Check Inductive Invariance”（2018-08-23）**：`https://lamport.azurewebsites.net/tla/inductive-invariant.pdf` — 兩頁紙把 ch14 的三個義務一字不差地寫出來，然後教你讓 TLC 當歸納步快篩。（2026-06 開頁核對）（出現章：ch14）
@@ -83,7 +83,7 @@ GitHub `tlaplus/Examples` repo 為活躍維護（有 CI 驗證工作流程；lan
 - **Hillel Wayne，“Weak and Strong Fairness”**：`https://www.hillelwayne.com/post/fairness/` — 用一個 succeed/fail/retry 的 worker 把「WF 救不了反覆失敗、SF 可以」演了一遍，與 ch07 的 Requeue 攻防互為印證。（2026-06 開頁核對）（出現章：ch07）
 - **Jack Vanlightly，“An introduction to symmetry in TLA+”（2024-12）**：`https://jack-vanlightly.com/blog/2024/12/5/an-introduction-to-symmetry-in-tla` — 用視覺化把軌道坍縮講透，含「對稱與 liveness 不合」的警告與隱性不對稱的踩坑案例。（開頁驗證於 2026-06）（出現章：ch09）
 - **raft.github.io**（Raft 官網）：未附獨立連結（與上方 raft.pdf 同站）— 內建 5 節點選舉與複製的互動視覺化（把 ch13 的 worked example 動起來），另收錄各語言實作清單與歷年演講。（出現章：ch13）
-- **Nathan VanBenschoten，“Parallel Commits”（CockroachDB blog，2019-11-07）**：`https://www.cockroachlabs.com/blog/parallel-commits/` — 讀協議設計，更要讀文末 TLA+ 驗證一節——AckImpliesCommit 與 ImplicitCommitLeadsToExplicitCommit 兩條性質的命名就是一堂「怎麼把保證說清楚」的課。（2026-06 開頁查證；landscape 開頁驗證）（出現章：ch17）
+- **Nathan VanBenschoten，“Parallel Commits”（CockroachDB blog，2019-11-07）**：`https://www.cockroachlabs.com/blog/parallel-commits/` — 讀協議設計，更要讀文末 TLA+ 驗證一節——AckImpliesCommit 與 ImplicitCommitLeadsToExplicitCommit 兩條性質的命名就是一堂「怎麼把保證說清楚」的課。（2026-06 開頁查證驗證）（出現章：ch17）
 - **P language 官方案例頁**：`https://p-org.github.io/P/casestudies/` — S3 strong consistency 遷移如何用 P 驗證的第一手簡述。（2026-06 開頁查證）（出現章：ch17）
 - **“Using Kani to Validate Security Boundaries in AWS Firecracker”（Kani 官方部落格，2023）**：`https://model-checking.github.io/kani-verifier-blog/2023/08/31/using-kani-to-validate-security-boundaries-in-aws-firecracker.html` — rate limiter 與 virtio 驗證的細節與 bug 清單，程式碼級驗證長什麼樣的最佳速寫。（2026-06 開頁查證）（出現章：ch17）
 - **FoundationDB，“Simulation and Testing”**：`https://apple.github.io/foundationdb/testing.html` — deterministic simulation testing 的原典文件，「unlikely that we would have been able to build FoundationDB without this technology」的出處。（2026-06 開頁驗證）（出現章：ch18）
@@ -92,8 +92,8 @@ GitHub `tlaplus/Examples` repo 為活躍維護（有 CI 驗證工作流程；lan
 
 ## C.6 工具與社群入口
 
-- **Lamport 的 TLA+ Home Page**：`https://lamport.azurewebsites.net/tla/tla.html` — Lamport 個人網站的 TLA+ 入口；頁面明示官方資源已移交 TLA+ Foundation。（landscape 2026-06 開頁驗證）
-- **TLA+ Foundation**：`https://foundation.tlapl.us/` — 官方（基金會）入口。（landscape：連結經 Lamport 首頁證實）
+- **Lamport 的 TLA+ Home Page**：`https://lamport.azurewebsites.net/tla/tla.html` — Lamport 個人網站的 TLA+ 入口；頁面明示官方資源已移交 TLA+ Foundation。（2026-06 開頁驗證）
+- **TLA+ Foundation**：`https://foundation.tlapl.us/` — 官方（基金會）入口。（連結經 Lamport 首頁證實）
 - **TLAPS 官網與 tlapm repo**：`https://proofs.tlapl.us/` 與 `https://github.com/tlaplus/tlapm` — 文件、教學與原始碼；後端組成與預設策略的權威出處。本書不裝工具，但哪天你想動手，入口在這裡。（2026-06 開頁）（出現章：ch16）
 - **Quint 官網**：`https://quint.sh`（2026-06 開頁驗證；原 quint-lang.org 已轉址）— 首頁十分鐘看完語法長相，判斷它是不是你團隊的入口。（出現章：ch18）
 - **Alloy 官網**：`https://alloytools.org`（2026-06 開頁驗證）— Overview 與文件入口。（出現章：ch18）

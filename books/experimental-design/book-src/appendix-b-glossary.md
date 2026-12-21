@@ -49,7 +49,7 @@
 | ch07 | 最陡上升步長比例 | \(\Delta x_j / \Delta x_i = b_j / b_i\) | 在編碼空間裡，哪個方向坡度愈陡就往哪個方向跨更大步，最快逼近山頂。 |
 | ch07 | 二階反應曲面駐點 | \(\mathbf{x}_s = -\frac{1}{2}\mathbf{B}^{-1}\mathbf{b}\) | 令所有方向一階導數同時為零的極值點；由矩陣 \(\mathbf{B}\) 的特徵值判定山頂、山谷或馬鞍點。 |
 | ch07 | 混料約束與 D-optimal 準則 | \(\sum_{i=1}^q x_i = 1,\; x_i \ge 0\)；\(\max_{\mathbf{X}} \det(\mathbf{X}^\top \mathbf{X})\) | 配方比例受限於單純形空間；若可行域不規則，改由演算法挑出參數誤差體積最小的點集。 |
-| ch08 | SRM 卡方檢定 | \(\chi^2 = (N_A - E_A)^2 / E_A + (N_B - E_B)^2 / E_B\) | 檢驗實測分流人數是否偏離預期比例；一旦顯著失衡即整場作廢。 |
+| ch08 | SRM 卡方檢定 | \(\chi^2 = (N_A - E_A)^2 / E_A + (N_B - E_B)^2 / E_B\) | 檢驗實測分流人數是否偏離預期比例；一旦顯著失衡即暫停判讀、排查分流根因，待釐清前不可採信結果。 |
 | ch08 | CUPED 調整與變異數縮減 | \(Y_{\text{cv}} = Y - \theta(X - \mathbb{E}[X])\)；\(\text{Var}(Y_{\text{cv}}) = \text{Var}(Y)(1 - \rho^2)\) | 取最佳係數 \(\theta^* = \text{Cov}(Y, X)/\text{Var}(X)\) 扣除實驗前基線差異；\(\rho = 0.7\) 時變異數剩 \(51\%\)，近似樣本翻倍。 |
 | ch09 | 隨時有效 \(p\) 值保證 | \(\mathbb{P}_{H_0}(p_T^{\text{av}} \le \alpha) \le \alpha\) | 不論於哪個隨機停止時間 \(T\) 收手，第一型錯誤率皆守住 \(\alpha\)，代價是門檻較寬。 |
 | ch09 | 累積後悔值與 UCB1 分數 | \(R_T = T\mu^* - \sum_{t=1}^T \mu_{A_t}\)；\(\text{UCB}_k(t) = \hat{\mu}_k(t) + c\sqrt{\ln t / N_k(t)}\) | 老虎機以最小化次優選擇損失為目標；UCB1 把不確定性折算成樂觀加分，自動平衡探索與利用。 |
@@ -151,7 +151,7 @@
 |---|---|---|---|
 | 線上受控實驗／A/B 測試 | Online Controlled Experiments / A/B Testing | 在大流量數位產品裡隨機分流用戶，用來驗證極微小改動效應的常態化實驗。 | ch08 |
 | A/A 測試 | A/A Testing | 給兩組完全相同版本跑實驗，用來檢查分流系統與統計工具本身有沒有生病。 | ch08 |
-| 樣本比例失衡 | Sample Ratio Mismatch, SRM | 兩組實際人數比例顯著偏離設定值，代表分流或埋點損毀、整場結果立刻作廢。 | ch08 |
+| 樣本比例失衡 | Sample Ratio Mismatch, SRM | 兩組實際人數比例顯著偏離設定值，代表分流或埋點可能損毀，須暫停判讀、排查分流根因，待釐清前不可採信結果。 | ch08 |
 | 分層抽樣／事後分層 | Stratification / Post-stratification | 先按已知特徵把用戶切層再分流（或事後加權），把已知群體差異從雜訊中扣掉。 | ch08 |
 | 離群值截尾 | Winsorization | 用同一上限把極端大戶的數值壓平，避免少數離群值綁架整場實驗的平均數。 | ch08 |
 | CUPED | Controlled-Experiment Using Pre-Experiment Data | 用實驗前歷史資料扣除每個人原本的高低差，不花流量就把變異數縮成 \((1 - \rho^2)\) 倍。 | ch08 |

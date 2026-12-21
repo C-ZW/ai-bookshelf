@@ -60,7 +60,7 @@ ch01 的地圖用兩個軸把大陸劃開：驗哪個層次（設計 vs 程式�
 
 **Alloy：關係邏輯，結構優先。**Daniel Jackson（MIT）的 Alloy 把世界建模成「集合與關係」：signature 宣告原子的種類，關係把它們連起來，約束用關係邏輯寫。Analyzer 把問題翻成 SAT，在你指定的 small scope 內（每種 signature 至多幾個原子）窮舉所有結構，找到滿足（或違反）約束的**實例**畫成圖給你看。它的賭注是 small scope hypothesis 的結構版：設計層的錯，幾乎都能在很小的實例上現形（這個賭注的限度，ch09 討論過）。第 6 版起合併了 Electrum 路線的時序運算子，也能寫 behavior 了（2026-06 開頁查證，官方 model finding 引擎為 Kodkod）——但它的甜蜜點仍是結構，不是交錯。什麼問題會讓你選它：「在我們 org × 群組 × 個人覆寫三層權限規則疊加之下，**存不存在**一個使用者能同時通過 A 檢查又繞過 B？」——狀態的**形狀**比狀態的**演化**更複雜的問題：權限模型、schema 與遷移、組態空間、網路 ACL。一句話對比：TLA+ 問「會不會走到壞狀態」，Alloy 問「存不存在壞結構」。
 
-**P：事件驅動，可執行。**P 把系統寫成一組互傳事件的 communicating state machines——你的微服務心智模型的形式化版，官網的自述就是「a state machine based programming language for formally modeling and specifying complex distributed systems」（2026-06 開頁查證）。跟 TLA+ 最大的差異是「可執行」：P 程式不只是紙上模型，配套的 checker 會系統性地探索訊息交錯與故障注入去找深層 bug。AWS 從 2019 年起把它納入主力工具箱、用在 S3 等旗艦服務（採用脈絡與工程帳見 ch17——這裡只談語言定位）。什麼問題會讓你選它：「我的系統就是一堆異步收發事件的服務，我要的不是一份文件型 spec，而是一個能直接跑、能餵故障的模型。」它把 spec 從文件變成可執行的測試資產——代價是你多了一份要跟實作同步的程式，ch17 的 spec 腐化問題照樣適用。
+**P：事件驅動，可執行。**P 把系統寫成一組互傳事件的 communicating state machines——你的微服務心智模型的形式化版，官網的自述就是「a state machine based programming language for formally modeling and specifying complex distributed systems」（2026-06 開頁查證）。跟 TLA+ 最大的差異是「可執行」：P 程式不只是紙上模型，配套的 checker 會系統性地探索訊息交錯與故障注入去找深層 bug。AWS 從 2019 年起把它納入主力工具箱、用在 S3 等旗艦服務（採用脈絡與工程帳見 ch17——這裡只談語言定位）。什麼問題會讓你選它：「我的系統就是一堆非同步收發事件的服務，我要的不是一份文件型 spec，而是一個能直接跑、能餵故障的模型。」它把 spec 從文件變成可執行的測試資產——代價是你多了一份要跟實作同步的程式，ch17 的 spec 腐化問題照樣適用。
 
 **Quint：TLA+ 語意的現代外衣。**Informal Systems 開發的規格語言，官網自介是「executable specification language for reliable systems」（2026-06 開頁查證；網址已遷至 quint.sh）。語意就是 TLA+ 那一套——state、action、不變量、時序性質——但語法長得像現代程式語言：有型別、有像樣的 CLI 與編輯器整合、錯誤訊息說人話；內建模擬器能隨機跑 trace，要做真正的模型檢查時接 Apalache 當後端（Apalache 對 TLA+ 與 Quint 都支援，如今由原核心開發者獨立維護，見 ch16）。什麼問題會讓你選它：「我想把這本書的思維帶進團隊，但我很確定同事看到 `/\` 跟 `ENABLED` 就會關掉視窗。」本書教你的每一個概念在 Quint 裡原樣成立——它換的是皮，不是骨。
 
@@ -262,7 +262,7 @@ fc.assert(fc.asyncProperty(
 先把話說明白：這本書不碰鍵盤是刻意的——紙上推演逼你把每一步想穿，而不是讓工具替你想。但十八章下來，「想親眼看 TLC 打出反例」是健康的癮。從你的現狀出發，路徑長這樣：
 
 1. **第一步是編輯器，不是安裝包。**VSCode 的 TLA+ extension 是目前社群的主流入口（老牌的 Eclipse Toolbox 已進入維護模式——此為 2026-06 時點的社群觀察，措辭保守）。
-2. **第一份 spec 不要寫新的。**把 ch08 的 SettlementV1 打進去，基準參數跑 TLC：先看 `NoDoublePay` 全綠，再把 Credit 的 dedup guard 刪掉，親眼看你在紙上手推過的那條六步反例被機器印出來。紙上走過的東西第一次自己動起來，那個瞬間值回整本書。
+2. **第一份 spec 不要寫新的。**把 ch08 的 SettlementV1 打進去，基準參數跑 TLC：先看 `NoDoublePay` 全綠，再把 Credit 的 dedup guard 刪掉，親眼看 TLC 印出那條更短的三步（四狀態）反例（同一個 consumer 連按兩次 Credit），對照 ch08 手推的那條五步（六狀態）crash 重投遞路徑（詳見 ch09）。紙上走過的東西第一次自己動起來，那個瞬間值回整本書。
 3. **系統性教材兩條，互補著用。**learntla.com（Hillel Wayne，免費，The Core 從零帶到能跑，行文最像工程師對工程師）；Lamport 的 TLA+ Video Course（10 講，開場自己警告「These videos are not light entertainment.」）。前者快，後者深。
 4. **然後才輪到自己的系統。**挑一個「協議級、故障 × 併發、錯誤代價高」的角落（判準見 ch17），照 ch08 的解剖學寫第一份 spec。
 5. **要拉團隊一起？**Quint 是更平滑的入口（同一套語意、現代語法）；系統是事件驅動服務群、想要可執行的模型，看 P。

@@ -1,6 +1,6 @@
 # 附錄 B — 關鍵研究與人物速查表
 
-> **本附錄用途**：全書共 16 章涉及大量研究與人物，閱讀時常需要「這個人是誰、那份研究說什麼、出自哪一章」的速查。本表從各章實際內容萃取，所有數字與年份照 `_meta/landscape-2026-06.md` 基準，不得憑記憶。表格分兩節：A 節「關鍵研究」、B 節「關鍵人物」。
+> **本附錄用途**：全書共 16 章涉及大量研究與人物，閱讀時常需要「這個人是誰、那份研究說什麼、出自哪一章」的速查。本表從各章實際內容萃取，所有數字與年份依本書查證基準（2026-06）。表格分兩節：A 節「關鍵研究」、B 節「關鍵人物」。
 
 ---
 
@@ -13,7 +13,7 @@
 | 研究 | 作者 | 年份 | 期刊 | 推翻什麼直覺 / 留下什麼結論 | 對應章 |
 |------|------|------|------|------------------------------|--------|
 | 〈The Role of Deliberate Practice in the Acquisition of Expert Performance〉 | Ericsson, Krampe & Tesch-Römer | 1993 | *Psychological Review* 100(3): 363–406 | 推翻「專家是天生的」直覺：留下結論是「最佳小提琴組到 20 歲的**平均**累積獨自練習時數約 10,000 小時」——這是「一萬小時」的**唯一出處**；原文無「法則」一詞，數字是相關而非門檻 | ch02、ch03、ch09、ch16 |
-| 〈The role of deliberate practice in expert performance: revisiting Ericsson, Krampe and Tesch-Römer (1993)〉（2019 概念性複製） | Macnamara & Maitra | 2019 | *Royal Society Open Science* 6: 190327 | 推翻「練習時數乾淨對應水準」強版本：最佳組到 18 歲累積約 8,224 小時，反而比良好組約 9,844 小時少、差異不顯著；效應量從約 48% 縮到約 26%——留下結論是「原研究效應被高估、刻意練習仍重要但非唯一」 | ch03、ch09 |
+| 〈The role of deliberate practice in expert performance: revisiting Ericsson, Krampe and Tesch-Römer (1993)〉（2019 概念性複製） | Macnamara & Maitra | 2019 | *Royal Society Open Science* 6: 190327 | 推翻「練習時數乾淨對應水準」強版本：最佳組到 18 歲累積約 8,224 小時，反而比良好組約 9,844 小時少、差異不顯著；效應量從約 49%（r ≈ 0.70；部分文獻記為約 48%）縮到約 26%——留下結論是「原研究效應被高估、刻意練習仍重要但非唯一」 | ch03、ch09 |
 
 ### A-2 統合分析：刻意練習解釋多少
 
@@ -57,8 +57,9 @@
 |------|------|------|------|------------------------------|--------|
 | 《Human Performance》（技能習得三階段：認知→聯結→自動化） | Fitts & Posner | 1967 | 專書 | 建立技能自動化的標準框架：日常技能在少於 50 小時的練習後到達自動化，之後純重複不再產生進步（「arrested development，發展停滯」） | ch03、ch11 |
 | 《Moonwalking with Einstein》（「OK Plateau」一詞出處） | Joshua Foer | 2011 | 專書 | 命名「OK 高原（OK Plateau）」：自動化的技能在「夠用」水準上凍結，純重複只是在舒適區磨光滑，出路是把自己推回不適的邊緣——機制來自 Ericsson 的研究 | ch11 |
-| 合意困難（desirable difficulties）概念提出 | Robert A. Bjork & Elizabeth L. Bjork | 1994 | 學術文獻 | 推翻「練起來越順 = 學得越好」直覺：合意的困難（spacing、interleaving、testing）會減慢當下習得但換來更強的長期保留；間隔練習效應量約 g ≈ 0.56–0.82（中到大效應） | ch07 |
-| 提取練習（測試效應）統合分析 | Adesope, Trevisan & Sundararajan | 2017 | ResearchGate | 提取練習效應量約 g ≈ 0.61（中到大），跨七份獨立統合分析、十二萬名以上學生，是教育心理學最穩健的發現之一 | ch07 |
+| 合意困難（desirable difficulties）概念提出 | Robert A. Bjork & Elizabeth L. Bjork | 1994 | 學術文獻 | 推翻「練起來越順 = 學得越好」直覺：合意的困難（spacing、interleaving、testing）會減慢當下習得但換來更強的長期保留 | ch07 |
+| 間隔練習（分散練習）統合分析 | Cepeda, Pashler, Vul, Wixted & Rohrer | 2006 | *Psychological Bulletin* 132(3): 354–380 | 271 次等時比較中，259 次（約 96%）由間隔組勝過集中組；最優間隔隨最終保留間隔拉長而增加 | ch07 |
+| 提取練習（測試效應）統合分析 | Adesope, Trevisan & Sundararajan | 2017 | *Review of Educational Research* / ResearchGate | 提取練習整體效應量約 g ≈ 0.61；依保留間隔不同，g ≈ 0.56（小於一天）至 0.82（一至六天），中到大效應，是教育心理學最穩健的發現之一 | ch07 |
 | 多巴胺預測誤差編碼（神經基礎） | Schultz, Dayan & Montague | 1997 | *Science* 275: 1593–1599 | 奠定多巴胺編碼「預測誤差」的神經機制：意外的好→訊號升、如預期→不變、意外的壞→訊號降；這正是回饋驅動修正的大腦底層機制 | ch05 |
 
 ### A-8 敏感期與年齡
@@ -94,7 +95,7 @@
 | **蔡斯（William G. Chase）** | 與 Simon 合作 1973 年〈Perception in Chess〉，設計「隨機盤面對照實驗」，第一次乾淨地證明棋盤優勢是領域特定（大師在隨機盤面上優勢幾乎消失） | ch06 |
 | **德赫羅特（Adriaan de Groot，1914–2006）** | 荷蘭心理學家兼西洋棋大師；1946/1965 年研究發現大師與業餘者搜尋深度差異不大，關鍵在「一眼看對該往哪算」——奠定「專家優勢在感知非計算」這條線的基礎 | ch06 |
 | **霍加斯（Robin M. Hogarth，1942–2024）** | 《Educating Intuition》（2001）提出 kind（友善）vs wicked（險惡）學習環境區分；2015 年與 Lejarraga & Soyer 系統化——kind/wicked 歸屬是 Hogarth，不是 Ericsson | ch08、ch12 |
-| **康納曼（Daniel Kahneman，1934–2024）** | 捷思與偏誤（heuristics and biases）研究傳統代表；與 Klein 於 2009 年合著〈Conditions for Intuitive Expertise〉，提出「高效度環境才有可靠直覺」的兩個條件；「偽專業（pseudo-expertise）」一詞常溯及 Kahneman | ch08 |
+| **康納曼（Daniel Kahneman，1934–2024）** | 捷思與偏誤（heuristics and biases）研究傳統代表；與 Tversky (1973) 提出「效度錯覺（illusion of validity）」（Einhorn & Hogarth 1978 討論缺乏回饋如何維持，本書以「偽專業」作為描述性用語）；與 Klein 於 2009 年合著〈Conditions for Intuitive Expertise〉，提出「高效度環境才有可靠直覺」的兩個條件 | ch08 |
 | **克萊恩（Gary Klein）** | 自然決策（naturalistic decision making）研究傳統代表；與 Kahneman 2009 年「合意的不同意」論文，從對立立場共同導出「可靠直覺的兩條件」——兩人結論：差別在環境效度，不在信不信任直覺 | ch08 |
 | **歐文（Adrian Owen）** | 2010 年〈Putting brain training to the test〉主要作者，招募 11,430 人做六週腦力訓練——受訓任務進步、未受訓任務零遷移；是「遠遷移幾乎不存在」最常被引用的大樣本陰性結果 | ch13 |
 | **賽門斯（Daniel J. Simons）** | 2016 年七人系統回顧論文主要作者，梳理腦力訓練文獻成三級（受訓任務 / 密切相關 / 遠端），結論：遠端改善幾乎沒有證據 | ch13 |
@@ -113,6 +114,6 @@
 ---
 
 > **使用說明**：
-> - 查數字前請先對照 `_meta/landscape-2026-06.md`，本表是摘要而非完整錨點。
+> - 查數字前請先對照對應章節與原始論文，本表是摘要而非完整錨點。
 > - 本表**不**涵蓋書中所有引用，僅收對全書論點最關鍵的研究與人物。
 > - 完整閱讀路線（按概念而非章序）見附錄 C。

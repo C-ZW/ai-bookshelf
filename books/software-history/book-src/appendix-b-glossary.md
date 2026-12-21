@@ -7,15 +7,15 @@
 | 原文名 | 中譯（書中用法） | 一句話貢獻 | 首次出現章 |
 |---|---|---|---|
 | Charles Babbage | Babbage | 構思分析機（Analytical Engine, 1837 起），第一個把「通用可程式化機器」當成設計來畫的人——但機器從未完整建成，留下的是設計不是機器。 | ch02 |
-| Ada Lovelace | Lovelace | 為分析機寫下含 Bernoulli 數演算法的 Note G（1843）；「第一位程式設計師」是有爭議的後世標籤（Note G 嚴格說更像執行軌跡），本書照 landscape 寫「常被譽為」而非斷言。 | ch02 |
+| Ada Lovelace | Lovelace | 為分析機寫下含 Bernoulli 數演算法的 Note G（1843）；「第一位程式設計師」是有爭議的後世標籤（Note G 嚴格說更像執行軌跡），本書寫「常被譽為」而非斷言。 | ch02 |
 | Alan Turing | 圖靈 | 1936《On Computable Numbers》用圖靈機（一個思想實驗、不是機器）劃出「可計算」的邊界，奠定計算的理論地基。 | ch02 |
-| John von Neumann | 馮紐曼 | 1945 EDVAC 報告單獨署名，使「程式與資料同住一個記憶體」的儲存程式概念以他冠名（馮紐曼架構）——但功勞歸屬對 Eckert/Mauchly 有爭議，本書照 landscape 帶出。 | ch02 |
+| John von Neumann | 馮紐曼 | 1945 EDVAC 報告單獨署名，使「程式與資料同住一個記憶體」的儲存程式概念以他冠名（馮紐曼架構）——但功勞歸屬對 Eckert/Mauchly 有爭議，本書在 ch02 帶出。 | ch02 |
 | J. Presper Eckert | Eckert | 與 Mauchly 共同設計 ENIAC（1945–46）；儲存程式概念的早期討論者，是馮紐曼署名爭議裡被蓋過功勞的一方。 | ch02 |
 | John Mauchly | Mauchly | ENIAC 的另一位主設計者；與 Eckert 同為儲存程式信用爭議的當事人。 | ch02 |
 | Herman Goldstine | Goldstine | 1945 把馮紐曼署名的 EDVAC 報告分發出去的人，這份「形同公開發表」的動作正是命名爭議的引爆點。 | ch02 |
 | Maurice Wilkes | Wilkes | 主持 EDSAC（1949），第一台實用的完整儲存程式電腦；其 Initial Orders 把儲存程式從理論變成日常可操作的機器。 | ch02 |
 | David Wheeler | Wheeler | EDSAC 的 Initial Orders（1949）作者——史上第一個組譯器系統，讓人用助記符而非二進位寫指令，並奠基副程式（Wheeler Jump）概念。 | ch03 |
-| Grace Hopper | Hopper（多用原文） | A-0（1951–52）與 FLOW-MATIC——把「英語化、自動串接副程式」推上路，深刻影響 COBOL；「第一個編譯器」之說以現代定義更像連結載入器，本書照 landscape 校準。 | ch02 |
+| Grace Hopper | Hopper（多用原文） | A-0（1951–52）與 FLOW-MATIC——把「英語化、自動串接副程式」推上路，深刻影響 COBOL；「第一個編譯器」之說以現代定義更像連結載入器，本書已作校準。 | ch02 |
 | John Backus | Backus | 領導 IBM 做出 FORTRAN（1957），第一個廣泛使用的高階語言，賭贏了「機器產生的碼能不能跟手寫一樣快」這場效能↔生產力之爭；後又提出 BNF。 | ch03 |
 | John McCarthy | McCarthy | 1958–60 設計 LISP，引入 S-expression、程式即資料（homoiconicity）與 garbage collection——把「記得釋放記憶體」這個複雜度永久搬給 runtime。 | ch04 |
 | Steve Russell | Russell | 發現 McCarthy 紙上的 eval 可直接寫成機器碼，做出第一個 LISP 直譯器，令 McCarthy 自己都吃驚——「理論被人手工變成可跑的程式」的經典一幕。 | ch04 |
@@ -87,7 +87,7 @@
 | Ben Treynor Sloss | Treynor | 約 2003 在 Google 創立 SRE：「叫軟體工程師去做維運會得到的東西」；error budget／SLO 由 2016 SRE book 普及。 | ch18 |
 | Matthew Skelton | Skelton | 與 Pais 合著《Team Topologies》（2019），平台工程運動的奠基文本（cognitive load、stream-aligned/platform team）。 | ch18 |
 | Manuel Pais | Pais | 《Team Topologies》共同作者（2019）。 | ch18 |
-| Donald Knuth | Knuth | 「過早最佳化是萬惡之源」（1974）——但完整脈絡是「97% 的時候別過早最佳化，但要抓住關鍵 3%」，常被斷章取義成「不要優化」（見 ch19）。 | ch01 |
+| Donald Knuth | Knuth | 「過早最佳化是萬惡之源」（1974）——但完整脈絡是「97% 的時候別過早最佳化，但要抓住關鍵 3%」，常被斷章取義成「不要最佳化」（見 ch19）。 | ch01 |
 | Phil Karlton | Karlton | 一般歸於他的名言「CS 兩大難事：cache invalidation 與命名」——本書用它示範「連人人會背的話，認真考據都站不太穩」的態度。 | ch01 |
 | Joel Spolsky | Spolsky | 〈The Law of Leaky Abstractions〉（2002）：「所有非平凡的抽象在某種程度上都會洩漏」——複雜度守恆的必然結果（見 ch19）。 | ch01 |
 | Richard P. Gabriel | Gabriel | 「Worse is Better」（1989–91）：把「夠用、簡單、先出貨」為何常勝過「正確、完整、優雅」寫成一條反覆應驗的觀察。 | ch19 |
@@ -155,6 +155,6 @@
 | SLO / SLI | 服務等級目標／指標 | 把「多可靠才夠」變成可談判的數字，讓可靠度的本質複雜度能被工程紀律馴服。 | ch18 |
 | platform engineering | 平台工程 | 對「每個團隊都要懂全套微服務維運」的複雜度爆炸的回應，把維運複雜度再搬到一個內部平台抽象後面（鐘擺：又一次集中化）。 | ch18 |
 | Law of Leaky Abstractions | 抽象洩漏定律 | Joel Spolsky 2002：「所有非平凡的抽象在某種程度上都會洩漏」——複雜度守恆的必然推論（見 ch19）。 | ch19 |
-| premature optimization | 過早最佳化 | Knuth 1974 名言的完整脈絡：97% 的時候別過早最佳化、但要抓住關鍵 3%——常被斷章成「不要優化」。 | ch01 |
+| premature optimization | 過早最佳化 | Knuth 1974 名言的完整脈絡：97% 的時候別過早最佳化、但要抓住關鍵 3%——常被斷章成「不要最佳化」。 | ch01 |
 | Worse is Better | 「夠用即是好」 | Gabriel 1989–91：簡單、夠用、先出貨，常勝過正確、完整、優雅——一條反覆應驗的工程觀察。 | ch19 |
 | agentic coding | 代理式編程 | 截至 2026-06，AI 寫程式從「行內補全」轉向「跨檔自主 agent」；用 Brooks 手術刀看，它砍的多是偶然複雜度、本質複雜度砍不掉（見 ch20）。 | ch20 |

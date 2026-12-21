@@ -4,6 +4,8 @@
   "subtitle": "排隊理論",
   "footer": "內容基準 2026-06",
   "ui_lang": "zh-TW",
+  "inline_images": true,
+  "math": false,
   "output": "index.html",
   "groups": [
     { "title": "開始", "files": ["../book-src/README.md"] },
@@ -45,12 +47,6 @@
       "../book-src/appendix-b-formulas.md",
       "../book-src/appendix-c-glossary.md",
       "../book-src/appendix-d-reading-map.md"
-    ] },
-    { "title": "內部文件（_meta）", "files": [
-      "../book-src/_meta/landscape-2026-06.md",
-      "../book-src/_meta/maintenance.md",
-      "../book-src/_meta/outline.md",
-      "../book-src/_meta/style-guide.md"
     ] }
   ]
 }

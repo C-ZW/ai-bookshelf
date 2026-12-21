@@ -27,12 +27,12 @@
 
 ```text
 脊椎四問診斷表（ch04 定版）
-┌──────────────────────────┬──────┐
+┌───────────────────────────┬──────┐
 │ ① 踩在能力邊緣？          │ ?    │
 │ ② 即時且明確的回饋？      │ ?    │  ← 本章主角
 │ ③ 針對哪個具體弱點？      │ ?    │
 │ ④ 可重複（同一弱點反覆磨）│ ?    │
-└──────────────────────────┴──────┘
+└───────────────────────────┴──────┘
 ```
 
 我認為第二問是這四問裡最弔詭的一問。理由是：另外三問你做不到的時候，你**通常知道**自己沒做到。沒踩在能力邊緣？你會感覺到無聊（太簡單）或崩潰（太難），身體會抗議。沒針對具體弱點？你會發現自己只是泛泛地「多做」，講不出今天到底在攻哪一塊。沒可重複？你會發現每次練的都是不同的東西、沒有累積。
@@ -227,7 +227,7 @@ Schultz 1997 的機制鏈（猴子的多巴胺神經元）
 
 ### 推演題三（★★★，[25 分鐘]）：設計一個回饋時機的假想實驗，先預測再對答案
 
-設計一個假想實驗，比較「即時回饋」與「延遲一週回饋」對某技能學習的影響。先寫下你**只憑直覺**的預測，再讀本章與 landscape 的線索修正它。
+設計一個假想實驗，比較「即時回饋」與「延遲一週回饋」對某技能學習的影響。先寫下你**只憑直覺**的預測，再讀本章與前面各章的線索修正它。
 
 ### 推演解答
 
@@ -264,4 +264,4 @@ Schultz 1997 的機制鏈（猴子的多巴胺神經元）
 - Schultz, 2016, 〈Dopamine reward prediction error coding〉, *Dialogues in Clinical Neuroscience* 18(1). 由發現者本人寫的回顧，把預測誤差訊號講得最清楚、且誠實標出哪些是穩固、哪些仍在精修。https://www.tandfonline.com/doi/full/10.31887/DCNS.2016.18.1/wschultz
 - 〈Understanding dopamine and reinforcement learning: The dopamine reward prediction error hypothesis〉, PMC. 把神經科學的多巴胺訊號和 RL 的 TD 模型並排講的綜述——對你這種選修過 ML 的讀者，是兩個領域接縫處最值得讀的一篇。https://pmc.ncbi.nlm.nih.gov/articles/PMC3176615/
 - Salmoni, Schmidt & Walter「指導假說（guidance hypothesis）」相關的減頻率回饋研究（如 Winstein & Schmidt 1990 的 KR 頻率研究）。讀它為什麼「每次都給回饋反而傷害長期保留」——本章「即時不等於最優」那段爭議的實證來源。https://www.krigolsonteaching.com/uploads/4/3/8/4/43848243/reduced_frequency_of_kr_1990_winstein_schmidt.pdf
-- 〈Meta-analysis of reduced relative feedback frequency effect on motor learning and performance〉, ResearchGate. 把「減少回饋頻率」的效果做了統合分析——讀它看這個效應在不同研究間有多穩、爭議在哪。（未驗證：僅見摘要，未讀全文）https://www.researchgate.net/publication/355263800
+- 〈Meta-analysis of reduced relative feedback frequency effect on motor learning and performance〉, ResearchGate. 把「減少回饋頻率」的效果做了統合分析——讀它看這個效應在不同研究間有多穩、爭議在哪。（摘要頁，供延伸查閱）https://www.researchgate.net/publication/355263800

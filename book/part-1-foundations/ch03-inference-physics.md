@@ -202,6 +202,8 @@ KV cache bytes = 2 × n_layers × n_kv_heads × head_dim × bytes_per_param × n
 
 這個不對稱嚴重到什麼程度？單機層面，引擎得用 chunked prefill 避免一段長 prompt 的 prefill 把所有人的 decode 卡出 ITL 尖峰（ch06）；叢集層面，2025–2026 的大規模架構乾脆把兩個階段拆到不同的 GPU 池、各自用適合的硬體（P/D 分離，ch10）。那兩章的所有設計，都只是本節這張表的工程推論。
 
+![H100 SXM FP8/BF16 Roofline：Decode memory-bound 與 Prefill compute-bound 區域對照](../figures/fig03-roofline-h100.png)
+
 ## Batch：decode 吞吐的來源與它的天花板
 
 Decode 的 intensity ≈ 1 是 batch = 1 的情況。如果同一個 decode 步同時為 B 條序列各生成一個 token 呢？權重還是只讀一次，計算變成 B 份——**intensity 隨 B 線性上升**。這就是 batching 在 LLM 推論裡的本質：**攤提權重讀取**。讀一次 141 GB，服務 1 個 token 是浪費，服務 64 個 token 就接近合理。
@@ -283,16 +285,18 @@ intensity(B) ≈ (B × 2P) / (W_bytes + B × KV_per_seq)   →（B → ∞）→
 | 128k（若為 MHA） | 343.6 GB | 四張卡只為一條對話的 state |
 | 128k（DeepSeek-V3 MLA） | 9.2 GB | 671B 模型反而最省 |
 
-**Prefill 計算隨 context 平方成長**。FLOPs ≈ 線性項 2Pn + attention 項 4n²·d·L。對 Llama-3.3-70B（d=8192、L=80）：
+**Prefill 計算隨 context 平方成長**。FLOPs ≈ 線性項 2Pn + attention 項 4n²·d·L × 0.5（causal mask 只算下三角，折半）。對 Llama-3.3-70B（d=8192、L=80）：
 
-| Prompt 長度 | 線性項 | Attention 項 | 合計 | attention 佔比 | 估計 prefill 時間* |
+| Prompt 長度 | 線性項 | Attention 項（含 causal 折半） | 合計 | attention 佔比 | 估計 prefill 時間* |
 |---|---|---|---|---|---|
-| 32k | 4.6 PFLOPs | 2.8 PFLOPs | 7.4 PFLOPs | 38% | ~15 s（單卡當量） |
-| 128k | 18.5 PFLOPs | 45.0 PFLOPs | **63.5 PFLOPs** | 71% | ~128 s（單卡當量） |
+| 32k | 4.6 PFLOPs | ~1.4 PFLOPs | 6.0 PFLOPs | 23% | ~12 s（單卡當量） |
+| 128k | 18.5 PFLOPs | ~22.5 PFLOPs | **41.0 PFLOPs** | 55% | ~83 s（單卡當量） |
 
 （*以 989 TFLOPS × 50% MFU 的單卡當量粗估，僅看量級；實務靠多卡平行與 FlashAttention 等 kernel 壓低，見 ch07/ch09。）
 
-context 從 32k 到 128k 是 4 倍，prefill 計算量卻是 8.6 倍——因為 O(n²) 項從配角變主角。一個 128k 的請求若沒有任何 cache 重用，光 prefill 就是分鐘級的 GPU 獨佔，TTFT 直接爆表。把這兩條曲線放在一起，你就理解了 2025–2026 整個產業的行為：API 廠商給 cached input 打 1~9 折的折扣結構、Mooncake 把 KV cache 做成儲存系統、agentic 流量讓 prefix caching 從優化變成生存必需（ch05、ch10、ch17）——全是這張帳單逼出來的。
+context 從 32k 到 128k 是 4 倍，prefill 計算量卻是 6.8 倍——因為 O(n²) 項從配角變主角。一個 128k 的請求若沒有任何 cache 重用，光 prefill 就是分鐘級的 GPU 獨佔，TTFT 直接爆表。把這兩條曲線放在一起，你就理解了 2025–2026 整個產業的行為：API 廠商給 cached input 打 1~9 折的折扣結構、Mooncake 把 KV cache 做成儲存系統、agentic 流量讓 prefix caching 從優化變成生存必需（ch05、ch10、ch17）——全是這張帳單逼出來的。
+
+![Llama-3.3-70B Prefill 計算量：線性項 vs Causal Attention 二次項交叉成長曲線](../figures/fig03-prefill-quadratic.png)
 
 ## 故障模式與防禦
 

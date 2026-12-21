@@ -142,7 +142,11 @@ Process C 的一個直觀重點：**它不管你有多累**。C 在應該促醒�
 
 ---
 
-## 雙歷程合成的 ASCII 示意圖
+## 雙歷程合成的示意圖
+
+![雙歷程模型：Process S 與 Process C 的 24 小時互動](figures/fig03-two-process.png)
+
+*圖 3-1：改繪自 Borbély（1982）雙歷程概念模型。Process S 隨清醒時間指數上升、隨睡眠指數下降；Process C 呈約 24 小時晝夜節律。圖中標註午後凹陷，以及熬夜未睡時 S 持續累積而清晨 C 回升所帶來的「第二陣清醒」。*
 
 下面是 S 上升曲線、C 節律、以及合成後的睡眠傾向之示意圖（示意性，非精確刻度）：
 
@@ -270,7 +274,7 @@ Process C 的一個直觀重點：**它不管你有多累**。C 在應該促醒�
   Process S 的分子側最好的近期入門；涵蓋 A1R/A2AR 的角色分工，以及「腺苷是 S 的伴隨物但非全貌」的老實說明。
 
 - **2025 年替代視角論文**：[Treatise on an alternative perspective on the two-process model](https://www.nature.com/articles/s44323-025-00038-0)（*npj Biological Timing and Sleep*）  
-  進階讀者用，討論「若模型最初用不同前提建構，REM 能被更優雅地納入」。讀完更能理解原始框架的設計選擇與取捨（未驗證全文可公開程度，有 paywall）。
+  進階讀者用，討論「若模型最初用不同前提建構，REM 能被更優雅地納入」。讀完更能理解原始框架的設計選擇與取捨（部分期刊頁面可能需要機構訂閱）。
 
 - **強迫去同步實驗的背景**：[Sleep homeostasis and the circadian clock](https://pmc.ncbi.nlm.nih.gov/articles/PMC6584681/)（PMC 免費）  
   說明 FD 實驗如何把 S 與 C 拆開，並量化各自對不同睡眠變量的貢獻。紙上推演第三題的實驗精神就在這裡。

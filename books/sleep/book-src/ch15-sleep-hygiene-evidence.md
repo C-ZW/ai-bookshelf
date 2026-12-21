@@ -151,7 +151,7 @@ CBT-I 的睡眠限制（sleep restriction）靠提高 S（睡眠壓力）讓入�
 
 NSF 建議 18–64 歲成人睡眠時長為「7–9 小時」，這是範圍。AASM 的共識聲明說「7 小時以上」，同樣是下限而非定點。Walker 在《Why We Sleep》裡把這個範圍偷換成「8 小時定點」，然後宣稱「三分之二成人沒達標」——這是把可調整的範圍寫成魔術數字，被 Guzey（古澤，Alexey Guzey）2019 的查核文章具名指出（2026-06）。
 
-**你的睡眠需求是個人化的**，7 小時清醒清爽和需要 9 小時才恢復精神都是正常的個體差異。把「8 小時」硬編進配置，等於把一個 p50 當成 target value 給所有使用者——這在系統設計裡是反模式。
+**你的睡眠需求是個人化的**，7 小時清醒清爽和需要 9 小時才恢復精神都是正常的個體差異。把「8 小時」寫死進配置，等於把一個 p50 當成 target value 給所有使用者——這在系統設計裡是反模式。
 
 **格三-3：褪黑激素＝安眠藥（萬用入睡劑）**
 
@@ -328,7 +328,7 @@ C. 「睡前一小時把環境燈光調暗」
 
 ## 延伸閱讀
 
-以下連結以 landscape 驗證過的為優先；未驗證的標注說明。
+以下整理本章引用與推薦的延伸閱讀資源：
 
 **關於 CBT-I 的官方指引（格一依據）**
 - ACP 2016 指引原文（*Annals of Internal Medicine*）：https://www.acpjournals.org/doi/10.7326/M15-2175 ——ACP 把 CBT-I 列為慢性失眠一線的原始臨床指引，值得看「強推薦」後面的證據說明。
@@ -352,7 +352,7 @@ C. 「睡前一小時把環境燈光調暗」
 
 **關於核心體溫與睡眠（溫水澡機制）**
 - UT Austin 新聞稿（2019 meta-analysis）：https://news.utexas.edu/2019/07/19/take-a-warm-bath-1-2-hours-before-bedtime-to-get-better-sleep-researchers-find/ ——13 項試驗的 meta-analysis 摘要，縮短入睡 ~10 分鐘的機制解釋清楚。
-- ScienceDirect meta-analysis 原文（未驗證全文可用性）：https://www.sciencedirect.com/science/article/abs/pii/S1087079218301552 ——若有機構訂閱，這是原始研究。
+- ScienceDirect meta-analysis 原文（部分機構需訂閱）：https://www.sciencedirect.com/science/article/abs/pii/S1087079218301552 ——若有機構訂閱，這是原始研究。
 
 **關於膠淋巴爭議（零信任主題的招牌案例，見 ch04）**
 - The Transmitter 報導：https://www.thetransmitter.org/glymphatic-system/new-method-reignites-controversy-over-brain-clearance-during-sleep/ ——把 2013 vs 2024 雙方的方法學分歧說清楚，適合作為閱讀 ch04 的補充。

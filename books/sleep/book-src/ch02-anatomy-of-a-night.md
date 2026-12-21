@@ -61,6 +61,10 @@ REM 的特徵讓人困惑：大腦皮質的活躍程度接近清醒，眼球在�
 
 現在進入本章的核心 worked example：把一夜 hypnogram 逐週期走到底，用真實時間軸（以 23:00 入睡、07:00 起床、共 8 小時為例）追蹤每個週期。
 
+![一夜睡眠結構圖（Hypnogram）示意](figures/fig02-hypnogram.png)
+
+*圖 2-1：一夜 8 小時（23:00–07:00）五個週期的睡眠結構示意。前半夜 N3 深睡密集（Process S 主導），後半夜 REM 期拉長（Process C 主導）；各週期長度因人與因夜變異甚大。*
+
 ```text
 睡眠結構圖（hypnogram）示意——一夜 8 小時（23:00–07:00）
          23:00   00:00   01:00   02:00   03:00   04:00   05:00   06:00 07:00
@@ -276,14 +280,14 @@ B 組打斷後半夜 REM：REM 被截斷，後半夜是 REM 最密集的時段�
 
 ## 延伸閱讀
 
-- **Sleep Foundation「Stages of Sleep」** — https://www.sleepfoundation.org/stages-of-sleep — 清楚的 N1/N2/N3/REM 科普，圖文並茂。推薦先看 hypnogram 示意圖，對照本章的時序追蹤。landscape 已驗證。
+- **Sleep Foundation「Stages of Sleep」** — https://www.sleepfoundation.org/stages-of-sleep — 清楚的 N1/N2/N3/REM 科普，圖文並茂。推薦先看 hypnogram 示意圖，對照本章的時序追蹤。
 
-- **StatPearls「Physiology, Sleep Stages」（NCBI Bookshelf）** — https://www.ncbi.nlm.nih.gov/books/NBK526132/ — 比科普更深一層，但仍可讀。各階段百分比、EEG 波形、臨床意義都有。landscape 可信度高（NCBI 機構來源）。
+- **StatPearls「Physiology, Sleep Stages」（NCBI Bookshelf）** — https://www.ncbi.nlm.nih.gov/books/NBK526132/ — 比科普更深一層，但仍可讀。各階段百分比、EEG 波形、臨床意義都有（NCBI 機構來源）。
 
-- **Harvard Division of Sleep Medicine「Natural Patterns of Sleep」** — https://healthysleep.med.harvard.edu/healthy/science/what/sleep-patterns-rem-nrem — hypnogram 的結構與 REM/NREM 的互動，來自哈佛睡眠醫學教育資源。landscape 可信，但請自行確認頁面可用性。
+- **Harvard Division of Sleep Medicine「Natural Patterns of Sleep」** — https://healthysleep.med.harvard.edu/healthy/science/what/sleep-patterns-rem-nrem — hypnogram 的結構與 REM/NREM 的互動，來自哈佛睡眠醫學教育資源。
 
-- **Xie et al., *Science*, 2013（睡眠時大腦間質空間擴大研究）** — https://www.science.org/doi/abs/10.1126/science.1241224 — 這是「睡眠清洗大腦」說法的原始出處，也是 ch04 要拆解的文章之一。先讀一遍再讀 ch04 更有感。landscape 已驗證（原始論文）。注意：其「睡眠時清除增加」的結論截至 2026-06 仍是 🔥 活躍爭議。
+- **Xie et al., *Science*, 2013（睡眠時大腦間質空間擴大研究）** — https://www.science.org/doi/abs/10.1126/science.1241224 — 這是「睡眠清洗大腦」說法的原始出處，也是 ch04 要拆解的文章之一。先讀一遍再讀 ch04 更有感。注意：其「睡眠時清除增加」的結論截至 2026-06 仍是 🔥 活躍爭議。
 
-- **Borbély 1982 原始論文** — Borbély, A. A. (1982). A two process model of sleep regulation. *Human Neurobiology*, 1(3), 195–204. — 雙歷程模型（Process S × Process C，本書脊椎的「排程器」）的奠基論文。本章「前深後 REM」形狀的成因（ch03 展開）即源自此模型。landscape 已驗證（§1）。
+- **Borbély 1982 原始論文** — Borbély, A. A. (1982). A two process model of sleep regulation. *Human Neurobiology*, 1(3), 195–204. — 雙歷程模型（Process S × Process C，本書脊椎的「排程器」）的奠基論文。本章「前深後 REM」形狀的成因（ch03 展開）即源自此模型。
 
-- **Borbély 2022 再評估（PMC）** — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9540767/ — 雙歷程模型提出者本人的最新回顧，可對照 ch03 讀，看「模型如何演化」。landscape 已驗證。
+- **Borbély 2022 再評估（PMC）** — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9540767/ — 雙歷程模型提出者本人的最新回顧，可對照 ch03 讀，看「模型如何演化」。

@@ -77,7 +77,7 @@ Var(U) = σ²ₛ + σ²ₐ                        ← S 與 A 獨立，變異數
 E[T_Q] ≈ Var(U)/(2|E[U]|) = λ(σ²ₐ + σ²ₛ)/(2(1−ρ))     ← ρ→1 的極限形
 ```
 
-嚴格版的歸屬（依 landscape 查證）：Kingman 1961 的三頁短文 "The Single Server Queue in Heavy Traffic"（PCPS）首次給出，1962 年 JRSS-B 的長文 "On Queues in Heavy Traffic" 一般化——常被混引成一篇，其實是兩篇。順帶的禮物：既然 ρ→1 時等待趨向指數分布，ch08 的「P99 ≈ 4.6 × 平均」經驗式在 G/G/1 的飽和區近似還魂——條件是 ρ 夠高、尾巴夠輕（ch15 會沒收後者）。
+嚴格版的歸屬：Kingman 1961 的三頁短文 "The Single Server Queue in Heavy Traffic"（PCPS）首次給出，1962 年 JRSS-B 的長文 "On Queues in Heavy Traffic" 一般化——常被混引成一篇，其實是兩篇。順帶的禮物：既然 ρ→1 時等待趨向指數分布，ch08 的「P99 ≈ 4.6 × 平均」經驗式在 G/G/1 的飽和區近似還魂——條件是 ρ 夠高、尾巴夠輕（ch15 會沒收後者）。
 
 低 ρ 時這套論證從第一句就斷：漫步常常觸底，等待由一兩步內的事件決定（你撞上誰的殘餘），沒有「長征」讓 CLT 洗掉形狀——記住這個斷點，誤差帳要用。
 

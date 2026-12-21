@@ -174,7 +174,7 @@ OrderOps Tools (18)
 
 2. **業務錯誤直接拋出例外，或遺漏 `tool_use_id` 配對**
    - **現象**：退款金額超過上限時開發者直接 `throw new Error(...)` 中斷迴圈，或未針對每個 `tool_use.id` 回填 `tool_result`，導致下一輪 API 回傳 `400 invalid_request_error`。
-   - **防禦**：攔截可預期的業務錯誤，在 `tool_result` 設定 `is_error: true` 並回傳結構化 JSON（如 `{"error": "refund_exceeds_policy_cap", "max_allowed_usd": 100}`），同時設定 `max_consecutive_tool_errors = 3` 熔斷器，連續失敗 3 次即轉交 `escalate_to_hitl`。組裝下一輪 `messages` 前，以程式斷言檢查每個 `tool_use.id` 都有對應的 `tool_result`。
+   - **防禦**：攔截可預期的業務錯誤，在 `tool_result` 設定 `is_error: true` 並回傳結構化 JSON（如 `{"error": "refund_exceeds_policy_cap", "max_allowed_usd": 100}`；正式 L3 全自動退款上限見 ch11/ch12 規範 `≤ $50`，本節範例設為 `$100` 以演示超限轉人工邊界），同時設定 `max_consecutive_tool_errors = 3` 熔斷器，連續失敗 3 次即轉交 `escalate_to_hitl`。組裝下一輪 `messages` 前，以程式斷言檢查每個 `tool_use.id` 都有對應的 `tool_result`。
 
 3. **冪等鍵衝突（Idempotency Collision）與並發競態**
    - **現象**：模型在 Turn 2 與 Turn 3 並發發出兩個相同 `idempotency_key` 的 `issue_refund` 請求，或以相同的 `idempotency_key` 夾帶不同的 `amount_usd` 重試。
@@ -222,7 +222,7 @@ npx tsx ch02/index.ts
 
 ### 邊界測試與 MCP 端點驗證
 
-1. **驗證 `dry_run` 不動帳與超限拒絕**：確認 `Dry-run` 不含 `refund_id` 且回傳 `would_approve: true`；金額超過 `$100` 時回傳 `would_approve: false` 與 `status: "pending_hitl"`。
+1. **驗證 `dry_run` 不動帳與超限拒絕**：確認 `Dry-run` 不含 `refund_id` 且回傳 `would_approve: true`；金額超過本章範例上限 `$100`（正式 L3 全自動上限為 `$50`，見 ch11/ch12）時回傳 `would_approve: false` 與 `status: "pending_hitl"`。
 2. **驗證冪等去重、同鍵異參與跨租戶隔離**：確認 `Replay` 的 `refund_id` 與 `Commit` 一致且帶有 `"deduplicated": true`；以相同 `idempotency_key` 傳入不同金額應回傳 `IDEMPOTENCY_PAYLOAD_MISMATCH`；不同 `tenant_id` 使用相同 `idempotency_key` 不應重播他租戶紀錄。
 3. **驗證 Stateless MCP HTTP 端點**：啟動 MCP Server 後，依序發送 `initialize` → `notifications/initialized` → `tools/list` → `tools/call`（唯讀 `get_order`）：
    ```bash

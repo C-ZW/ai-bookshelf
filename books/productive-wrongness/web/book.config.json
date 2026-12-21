@@ -1,0 +1,61 @@
+{
+  "id": "wrong",
+  "title": "錯誤理論的解剖",
+  "subtitle": "那些非常合理、卻錯了幾百年的理論",
+  "footer": "內容基準 2026-12",
+  "output": "index.html",
+  "inline_images": true,
+  "math": false,
+  "groups": [
+    {
+      "title": "Part I — 靠打補丁續命",
+      "files": [
+        "../book-src/ch01-rational-errors.md",
+        "../book-src/ch02-epicycles.md",
+        "../book-src/ch03-phlogiston.md",
+        "../book-src/ch04-planet-vulcan.md"
+      ]
+    },
+    {
+      "title": "Part II — 局部真的好用",
+      "files": [
+        "../book-src/ch05-caloric-heat.md",
+        "../book-src/ch06-miasma-sewers.md",
+        "../book-src/ch07-luminiferous-aether.md"
+      ]
+    },
+    {
+      "title": "Part III — 儀器與觀測幻覺",
+      "files": [
+        "../book-src/ch08-martian-canals.md",
+        "../book-src/ch09-n-rays.md",
+        "../book-src/ch10-cold-fusion.md",
+        "../book-src/ch11-spontaneous-generation.md"
+      ]
+    },
+    {
+      "title": "Part IV — 敘事與美學太優雅",
+      "files": [
+        "../book-src/ch12-four-humors.md",
+        "../book-src/ch13-steady-state-universe.md",
+        "../book-src/ch14-lamarck-giraffe.md",
+        "../book-src/ch15-preformationism.md"
+      ]
+    },
+    {
+      "title": "Part V — 群體與權威鎖死",
+      "files": [
+        "../book-src/ch16-fixed-continents.md",
+        "../book-src/ch17-blending-inheritance.md",
+        "../book-src/ch18-kelvins-earth.md",
+        "../book-src/ch19-lysenkoism.md"
+      ]
+    },
+    {
+      "title": "Part VI — 錯理論的解剖手冊",
+      "files": [
+        "../book-src/ch20-productive-wrongness.md"
+      ]
+    }
+  ]
+}

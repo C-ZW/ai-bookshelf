@@ -72,6 +72,10 @@ PVT 的結果很穩定：**每天少睡一點（6 小時、5 小時）持續幾�
 
 這後半句很關鍵，停一下：你感覺「還好」，但測到的注意力脫落數量和熬一整夜的人一樣多。這不是謙虛的說法，是有對照測量的結果。慢性輕度剝奪（每晚 6 小時持續幾週）讓人「習慣了睏」，但「習慣了睏」和「表現正常」不是同一件事。
 
+![連續 14 天睡眠限制：PVT 失誤累積與主觀睏意平台對照](figures/fig08-van-dongen-2003.png)
+
+*圖 8-1：依 Van Dongen 等人（2003，*SLEEP*）連續 14 天 4／6／8 小時睡眠限制實驗的趨勢繪製（文獻趨勢示意，非原始受試者資料重算）。客觀 PVT 注意力失誤隨天數持續累積，而主觀睏意評分在頭幾天上升後即趨於平台，形成「以為自己已經適應」的錯覺。*
+
 這個現象有一個工程直覺：**服務已經在降級模式運行，但告警被靜音了，所以你以為一切正常**。
 
 ### 二、注意力與工作記憶
@@ -375,7 +379,7 @@ Walker 書中多次以「8 小時」為硬標準，並用這個標準計算「�
 
 - **Depner et al. 〈Ad libitum Weekend Recovery Sleep Fails to Prevent Metabolic Dysregulation during a Repeating Pattern of Insufficient Sleep and Weekend Recovery Sleep〉, *Current Biology*, 2019**  
   https://www.cell.com/current-biology/fulltext/S0960-9822(19)30098-3  
-  「週末補眠」的對照實驗。理解為什麼補眠時機的位移可以同時製造社會性時差，讓代謝恢復更慢。（未驗證：如需確認請查原文 DOI）
+  「週末補眠」的對照實驗。理解為什麼補眠時機的位移可以同時製造社會性時差，讓代謝恢復更慢（可查閱原文 DOI 確認實驗設計）。
 
 - **Van Dongen et al. 〈The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation〉, *Sleep*, 2003**  
   https://pubmed.ncbi.nlm.nih.gov/12683469/  

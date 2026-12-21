@@ -163,7 +163,7 @@ vLLM 的支援現況（2026-06）：`--enable-lora` + `--max-loras`（單批最�
 平台層的配套與 Murphy 清單：
 
 - **路由要 LoRA-aware**：GIE 的 EPP 本來就追蹤每個 pod 目前活躍的 adapters——把請求路由到已載入該 adapter 的 pod，避免熱載延遲打在請求的 TTFT 上。
-- **LRU thrash**：`max-loras` 滿了之後,新 adapter 進來要踢舊的；如果活躍租戶數持續大於池子大小，adapter 換入換出會變成穩定的延遲尖刺來源。症狀像極了你看過的 connection pool 飽和——監控 adapter cache 的 hit/miss。
+- **LRU thrash**：`max-loras` 滿了之後，新 adapter 進來要踢舊的；如果活躍租戶數持續大於池子大小，adapter 換入換出會變成穩定的延遲尖刺來源。症狀像極了你看過的 connection pool 飽和——監控 adapter cache 的 hit/miss。
 - **效能稅**：LoRA 路徑比純 base 推論多一段計算，吞吐有可量測的損耗（量級隨 rank 與實作版本變動，部署前自己 benchmark，方法見 ch14）。
 - **治理**：adapter 是租戶上傳的 artifact——版本 pin、來源驗證、品質 eval gate（一個壞 adapter 輸出垃圾，5xx 看不到，ch15 的品質迴歸問題在多租戶下放大 N 倍）。
 
@@ -205,11 +205,11 @@ data: [DONE]
 | 斷線重連 + 訊息序號續傳 | EventSource 有 `Last-Event-ID`，**但 LLM API 普遍不支援續流** | 重連 = 新請求 = 重新排隊 + 重算 + 重計費。斷流續傳是平台級的進階設計（ch15 的 retry storm 一節） |
 | 自己管 buffer 與 backpressure | TCP backpressure | 慢 client 讀不動 → gateway buffer 堆積；引擎側不會因此放慢生成。gateway 對 per-connection buffer 要設上限 |
 
-生產環境 SSE 的故障幾乎都是同一類：**鏈路上某個環節在 buffer**。Nginx 要 `proxy_buffering off`（或回應頭帶 `X-Accel-Buffering: no`）、不能對 event-stream 開 gzip（壓縮器會攢 buffer 再 flush）、雲端 LB 的 idle timeout 要大於最壞 token 間隔、應用層每個事件後要 flush。症狀的指紋很好認：**TTFT 不是變慢，而是 token 一大坨一大坨地到**——curl 看是順的（curl 不 buffer），瀏覽器/SDK 看是卡的。你調過 WebSocket 經過 ALB 的 idle timeout,這是同一場仗換了個戰場。
+生產環境 SSE 的故障幾乎都是同一類：**鏈路上某個環節在 buffer**。Nginx 要 `proxy_buffering off`（或回應頭帶 `X-Accel-Buffering: no`）、不能對 event-stream 開 gzip（壓縮器會攢 buffer 再 flush）、雲端 LB 的 idle timeout 要大於最壞 token 間隔、應用層每個事件後要 flush。症狀的指紋很好認：**TTFT 不是變慢，而是 token 一大坨一大坨地到**——curl 看是順的（curl 不 buffer），瀏覽器/SDK 看是卡的。你調過 WebSocket 經過 ALB 的 idle timeout，這是同一場仗換了個戰場。
 
 ### 錯誤語意：200 之後世界就不同了
 
-SSE 把錯誤切成兩個世界。**首 byte 之前**，HTTP 語意完整可用：401/403（認證）、404（模型不存在）、422/400（參數錯）、**429 + `Retry-After`**（限流與 admission 拒絕——一定要帶 Retry-After，否則 client SDK 的指數退避會自己發明 retry storm）、503（整池飽和）。這個區間的請求**還沒進引擎**，重試是安全的、便宜的。**首 byte 之後**，status code 已經是 200 並且潑出去了——中途的失敗（pod 死亡、engine OOM、上游斷線）只能表現為「流提前終止」或一個 error event。平台要做兩件事：在最後一個 chunk 帶 usage（token 計量，ch16 的計費依據）與 `finish_reason`,讓 client 能區分「正常結束」與「斷掉」；以及把「部分輸出後失敗」的請求標記出來進指標——這類失敗在 5xx dashboard 上是隱形的，卻是使用者體感最差的一種。重試政策因此必須是位置敏感的：**首 token 前可重試、首 token 後預設不重試**（重試 = 全部重算 = 雙倍帳單），完整的 retry budget 設計在 ch15。
+SSE 把錯誤切成兩個世界。**首 byte 之前**，HTTP 語意完整可用：401/403（認證）、404（模型不存在）、422/400（參數錯）、**429 + `Retry-After`**（限流與 admission 拒絕——一定要帶 Retry-After，否則 client SDK 的指數退避會自己發明 retry storm）、503（整池飽和）。這個區間的請求**還沒進引擎**，重試是安全的、便宜的。**首 byte 之後**，status code 已經是 200 並且潑出去了——中途的失敗（pod 死亡、engine OOM、上游斷線）只能表現為「流提前終止」或一個 error event。平台要做兩件事：在最後一個 chunk 帶 usage（token 計量，ch16 的計費依據）與 `finish_reason`，讓 client 能區分「正常結束」與「斷掉」；以及把「部分輸出後失敗」的請求標記出來進指標——這類失敗在 5xx dashboard 上是隱形的，卻是使用者體感最差的一種。重試政策因此必須是位置敏感的：**首 token 前可重試、首 token 後預設不重試**（重試 = 全部重算 = 雙倍帳單），完整的 retry budget 設計在 ch15。
 
 ## 故障模式與防禦
 
@@ -222,7 +222,7 @@ SSE 把錯誤切成兩個世界。**首 byte 之前**，HTTP 語意完整可用�
 | 擴容風暴打死權重儲存 | 大量 pod 同時冷啟，S3 503 SlowDown / HF 限流，冷啟時間雪崩式變長 | 權重下載耗時的 p99 與儲存端錯誤率 | 節點 NVMe 快取、P2P 分發、擴容批次化（一次起 N 個，不是全部） |
 | 節點 NVMe 被權重快取塞爆 | pod evicted、image pull 失敗、`DiskPressure` | node filesystem 使用率、快取目錄大小 | 快取 LRU 淘汰、容量配額、把快取納入容量規劃（ch15 故障目錄） |
 | LoRA adapter thrash | 特定租戶 TTFT 規律尖刺，與 adapter 載入事件相關 | adapter cache hit/miss、載入耗時直方圖 | 調大 `max-loras`/`max-cpu-loras`；EPP 做 LoRA-aware 路由；長尾租戶分池 |
-| Admission 缺位，引擎佇列當緩衝 | TTFT 無聲爆炸,GPU/5xx 指標全綠 | 引擎 `num_requests_waiting` 持續上升（ch06） | admission control 放 gateway,有界佇列 + 429 + Retry-After；佇列深度告警（ch13 接手 autoscaling） |
+| Admission 缺位，引擎佇列當緩衝 | TTFT 無聲爆炸，GPU/5xx 指標全綠 | 引擎 `num_requests_waiting` 持續上升（ch06） | admission control 放 gateway，有界佇列 + 429 + Retry-After；佇列深度告警（ch13 接手 autoscaling） |
 | 模型 artifact 不可重現 | 同一個「模型」在不同 replica 行為不同；品質投訴無法 bisect | 權重 checksum/digest 不一致 | pin revision、自管儲存、OCI digest 化；部署記錄 artifact hash |
 
 ## 動手做
@@ -278,9 +278,9 @@ kubectl logs -l app=vllm-sim --prefix | grep -c POST   # 看各 pod 的分配
 - [Endpoint Picker Protocol 提案文件](https://github.com/kubernetes-sigs/gateway-api-inference-extension/tree/main/docs/proposals/004-endpoint-picker-protocol) — EPP 與 gateway 之間 ext-proc 契約的設計細節，想自己寫 scheduler 插件從這裡開始。
 - [llm-d: Our first well-lit paths](https://llm-d.ai/blog/llm-d-v0.2-our-first-well-lit-paths) — 「well-lit path」哲學的原始陳述與 benchmark 設定，學習他們怎麼誠實地呈現效能數字。
 - [KServe LLMInferenceService 概觀](https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview) — 一個 CRD 怎麼展開成 gateway + scheduler + P/D workers 的完整範例，理解「平台抽象層」的代價與收益。
-- [Ray Serve LLM 文件](https://docs.ray.io/en/latest/serve/llm/index.html) — Python 組合路線的代表，與 K8s 原生路線對照著讀,選型的判斷會立體很多。
+- [Ray Serve LLM 文件](https://docs.ray.io/en/latest/serve/llm/index.html) — Python 組合路線的代表，與 K8s 原生路線對照著讀，選型的判斷會立體很多。
 - [Introducing NVIDIA Dynamo（NVIDIA Technical Blog）](https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/) — Dynamo 的架構自述（planner/KV router/NIXL），讀時記得它同時是技術文件與行銷材料。
 - [Reducing Cold Start Latency with Run:ai Model Streamer（NVIDIA Technical Blog）](https://developer.nvidia.com/blog/reducing-cold-start-latency-for-llm-inference-with-nvidia-runai-model-streamer/) — 本章 worked example 引用的載入器 benchmark 原始數據，方法論寫得完整，值得學它怎麼控制變因。
 - [vLLM 官方文件：LoRA Adapters](https://docs.vllm.ai/en/stable/features/lora/) — multi-LoRA 參數與動態載卸 API 的第一手資料。
 - [P2P acceleration for AI model distribution with Dragonfly（CNCF Blog, 2026-04）](https://www.cncf.io/blog/2026/04/06/peer-to-peer-acceleration-for-ai-model-distribution-with-dragonfly/) — 權重 P2P 分發的生產案例與流量數據。
-- [GKE image streaming 介紹（Google Cloud Blog）](https://cloud.google.com/blog/products/containers-kubernetes/introducing-container-image-streaming-in-gke) — image lazy-pull 的代表性實作,cold start 階段 2 的優化原理。
+- [GKE image streaming 介紹（Google Cloud Blog）](https://cloud.google.com/blog/products/containers-kubernetes/introducing-container-image-streaming-in-gke) — image lazy-pull 的代表性實作，cold start 階段 2 的優化原理。

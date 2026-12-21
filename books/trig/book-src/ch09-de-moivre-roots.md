@@ -50,7 +50,7 @@ zⁿ = rⁿ·(cos(nθ) + i·sin(nθ))
 
 ### 歷史插曲：這個定理為什麼掛 de Moivre 的名字
 
-棣莫弗（Abraham de Moivre，1667–1754）是流亡到倫敦的法國新教徒，靠在咖啡館替人算賭局與保險的機率維生（他也是機率論與常態分布的先驅）。他在 1700 年代初期（**1707 年的論文**已用到相關結果）處理複數的冪與開方時得到了等價的關係——但有個常被科普來源講岔的細節：**de Moivre 本人從沒把這個定理寫成我們今天看到的緊湊形式 `(cosθ+i·sinθ)ⁿ=cos nθ+i·sin nθ`**（2026-06 查證；Wikipedia 明言「named after de Moivre, although he never stated it in his works」）。今天這個乾淨的寫法，是後來經由**歐拉（Euler）的記法**定型的——又是 Euler。坊間常見的「1707／1722」兩個年份歸屬，在不同來源裡被簡化或互相打架（landscape ⚠️ 已標：宜寫「de Moivre 在 1700 年代初期得到此結果，現代形式經 Euler 定型」，不在單一年份上釘死、未驗證處標「（未驗證）」）。
+棣莫弗（Abraham de Moivre，1667–1754）是流亡到倫敦的法國新教徒，靠在咖啡館替人算賭局與保險的機率維生（他也是機率論與常態分布的先驅）。他在 1700 年代初期（**1707 年的論文**已用到相關結果）處理複數的冪與開方時得到了等價的關係——但有個常被科普來源講岔的細節：**de Moivre 本人從沒把這個定理寫成我們今天看到的緊湊形式 `(cosθ+i·sinθ)ⁿ=cos nθ+i·sin nθ`**（2026-06 查證；Wikipedia 明言「named after de Moivre, although he never stated it in his works」）。今天這個乾淨的寫法，是後來經由**歐拉（Euler）的記法**定型的——又是 Euler。坊間常見的「1707／1722」兩個年份歸屬，在不同來源裡被簡化或互相打架，因此宜寫「de Moivre 在 1700 年代初期得到此結果，現代形式經 Euler 定型」，不在單一年份上釘死、未驗證處標「（未驗證）」。
 
 這不是吹毛求疵的考據癖。它本身就是本書的一個母題：一個以「旋轉」為靈魂的結果，要等到有人（Euler）找到「指數」這個記法，才被寫成今天這副人人能看懂的樣子。記法不是裝飾，記法是看見結構的眼鏡。
 
@@ -140,7 +140,7 @@ k=1:  z₁ = cos120° + i·sin120° = −1/2 + (√3/2)·i
 k=2:  z₂ = cos240° + i·sin240° = −1/2 − (√3/2)·i
 ```
 
-中間用到特殊角（ch03）：`cos120°=−1/2`、`sin120°=√3/2`、`cos240°=−1/2`、`sin240°=−√3/2`。數值上 `√3/2≈0.86603`（landscape 基準）。這三個就是 landscape 釘死的立方根：`1`、`−1/2+(√3/2)i`、`−1/2−(√3/2)i`。它們在複數平面上排成一個正三角形，一個頂點在 (1,0)，另兩個在第二、三象限——上下對稱（互為共軛，因為實係數方程的複數根成對出現）。完整的逐步驗算（各自立方＝1、三者和＝0）放在 `## 紙上推演` 的 worked example，那裡一步不跳地走完。
+中間用到特殊角（ch03）：`cos120°=−1/2`、`sin120°=√3/2`、`cos240°=−1/2`、`sin240°=−√3/2`。數值上 `√3/2≈0.86603`。這三個就是立方根：`1`、`−1/2+(√3/2)i`、`−1/2−(√3/2)i`。它們在複數平面上排成一個正三角形，一個頂點在 (1,0)，另兩個在第二、三象限——上下對稱（互為共軛，因為實係數方程的複數根成對出現）。完整的逐步驗算（各自立方＝1、三者和＝0）放在 `## 紙上推演` 的 worked example，那裡一步不跳地走完。
 
 ## 單位根的和為 0：兩條路，同一個 0
 
@@ -248,7 +248,7 @@ k=0:  輻角 45°    →  w₀ = cos45° + i·sin45° = √2/2 + (√2/2)·i ≈
 k=1:  輻角 225°   →  w₁ = cos225° + i·sin225° = −√2/2 − (√2/2)·i ≈ −0.70711 − 0.70711i
 ```
 
-兩個根方向相反（差 180°），是同一條直線上的正負兩端。驗證 w₀²：輻角 45°×2＝90°、模 1，得 `cos90°+i·sin90°=i` ✓。w₁ 輻角 225°×2＝450°＝450−360＝90°，也是 i ✓。（`√2/2≈0.70711`，landscape 基準；2026-06 以 Python 複核兩根平方皆 =i ✓。）注意這裡的關鍵：`z²=i` 不是只有一個平方根，是**兩個**——又是「複數開根多值」，輻角 `+2πk` 給出第二個分支。
+兩個根方向相反（差 180°），是同一條直線上的正負兩端。驗證 w₀²：輻角 45°×2＝90°、模 1，得 `cos90°+i·sin90°=i` ✓。w₁ 輻角 225°×2＝450°＝450−360＝90°，也是 i ✓。（`√2/2≈0.70711`；2026-06 以 Python 複核兩根平方皆 =i ✓。）注意這裡的關鍵：`z²=i` 不是只有一個平方根，是**兩個**——又是「複數開根多值」，輻角 `+2πk` 給出第二個分支。
 
 **推演 4（和為 0，兩證）。** 設 `ζ=e^{i·2π/n}`，n 個根就是 `ζ⁰,ζ¹,…,ζⁿ⁻¹`。
 
@@ -326,4 +326,4 @@ print("wrote", OUT)            # build_figures.py reads this
 - **Tristan Needham《Visual Complex Analysis》（OUP，2023 年 25 週年版）** —— 第一章用大量圖把單位根、正 n 邊形、de Moivre 串成同一個幾何故事，與本章「開根＝等分圓」的視角高度同調；想把直覺再加深就讀它。https://global.oup.com/academic/product/visual-complex-analysis-9780192868923
 - **Wikipedia,「De Moivre's formula」/「Root of unity」** —— 想把歷史歸屬（de Moivre 本人未寫成緊湊形式、現代記法經 Euler 定型，2026-06 查證）與單位根的代數性質（分圓多項式、原根）釘清楚，這兩條是乾淨入口。https://en.wikipedia.org/wiki/De_Moivre%27s_formula
 - **Better Explained,「Easy Trig Identities With Euler's Formula」** —— 用 Euler／de Moivre 一招收掉多倍角與積化和差，和本章「展一次二項式取實部」同路；適合把「不必背恆等式」的姿態再坐實一次。https://betterexplained.com/articles/easy-trig-identities-with-eulers-formula/
-- **想往 FFT 走（ch13 之後）**：搜尋 3Blue1Brown「But what is the Fourier Transform?」與「Fourier series」（2019-06-30，epicycle 那支，landscape 已驗證存在）——本章的單位根就是 FFT 取樣點的幾何地基，但收斂與正交的嚴格層在《馴服無限》ch11。https://www.3blue1brown.com/lessons/fourier-series/
+- **想往 FFT 走（ch13 之後）**：搜尋 3Blue1Brown「But what is the Fourier Transform?」與「Fourier series」（2019-06-30，epicycle 那支，2026-06 確認存在）——本章的單位根就是 FFT 取樣點的幾何地基，但收斂與正交的嚴格層在《馴服無限》ch11。https://www.3blue1brown.com/lessons/fourier-series/

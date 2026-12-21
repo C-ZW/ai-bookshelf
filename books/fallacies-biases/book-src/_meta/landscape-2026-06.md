@@ -231,8 +231,8 @@
 3. **Linda 85% 違反率**：是原始特定措辭下的數字，受表述/激勵/頻率版調節（T6）。引用必標「原始研究、後續發現受措辭影響」。
 4. **錨定 25%/45%**：原始輪盤實驗的中位數；錨定效應整體穩健，但確切數字是該次實驗值。
 5. **OSC 2015 複製率 36%**：是「100 篇樣本」的複製率，**不等於**「64% 的心理學是假的」；不同學科/期刊複製率不同。引用要標樣本與範圍。
-6. **Asch/Milgram/旁觀者效應（ch15）**：寫 ch15 前須補查證——Asch 從眾的效果量在後續/跨文化有變動；Kitty Genovese「38 個冷漠目擊者」是被誇大的都市傳說版（後經 2007 Manning et al. 修正），書中用**修正版**、別用原始報紙版。寫 ch15 時補 2–3 次 web 查證並回填本檔。
+6. **Asch/Milgram/旁觀者效應（ch15）**：✅ 已於寫 ch15 時補查並回填（2026-06）——Asch (1956) 從眾率為反應層級且跨年代／文化變動大（Perrin & Spencer 1981 趨近零；Bond & Smith 1996 跨文化整合分析 133 研究、17 國）；Kitty Genovese「38 個冷漠目擊者」敘事經 Manning, Levine & Collins (2007, *American Psychologist* 62(6):555–562) 修正，ch15 已採用修正版。
 7. **同形記號歧義**（附錄 A 有專節）：→（條件「若…則」vs 推導箭頭）、P(·)（機率 vs 命題變數 P）、λ（損失趨避係數 vs 其他）。跨章引入前先回查附錄 A。
 
 ---
-*掃描日期：2026-06-20。本檔由帶網路研究流程查證（16 次 web 檢索，涵蓋雙系統詞源、三捷思、瓦森、Linda、賭徒/熱手翻案、框架/展望、OSC 2015、ego depletion、power posing、社會促發、面部回饋、backfire、Dunning–Kruger、偏誤盲點、哥德爾濫用）。優先採一級/權威來源（原始論文、Science/Econometrica/PLOS、Wikipedia 條目交叉、DataColada、SEP）。本書時效風險集中於 §5 再現性狀態，須隨新研究滾動更新並於 maintenance.md 記日誌。ch15 社會偏誤的史實（Asch/Genovese）留待 P2 寫該章時補查並回填。*
+*掃描日期：2026-06-20（2026-06-21 回填 ch15 史實）。本檔由帶網路研究流程查證（16 次 web 檢索，涵蓋雙系統詞源、三捷思、瓦森、Linda、賭徒/熱手翻案、框架/展望、OSC 2015、ego depletion、power posing、社會促發、面部回饋、backfire、Dunning–Kruger、偏誤盲點、哥德爾濫用）。優先採一級/權威來源（原始論文、Science/Econometrica/PLOS、Wikipedia 條目交叉、DataColada、SEP）。本書時效風險集中於 §5 再現性狀態，須隨新研究滾動更新並於 maintenance.md 記日誌。ch15 社會偏誤的史實（Asch/Genovese）已於寫 ch15 時補查並回填。*

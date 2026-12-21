@@ -5,7 +5,8 @@
   "footer": "內容基準 2026-06",
   "output": "index.html",
   "ui_lang": "zh-TW",
-  "inline_images": false,
+  "inline_images": true,
+  "math": false,
   "groups": [
     { "title": "開始", "files": ["../book-src/README.md"] },
     { "title": "Part I — 困境與均衡", "files": [

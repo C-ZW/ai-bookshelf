@@ -15,7 +15,7 @@
 
 ## 2. 系統、執行時期與底層緩解機制（2025–2026）
 
-- **V8 Sandbox（Ubercage）**：在現代 Chromium 與 V8 執行時期已成生產級隔離邊界。保留 1 TB 連續虛擬位址空間，沙箱內指標壓縮為相對於基底的 32 位元偏移，並將程式碼指標移出 JS 物件改以間接表索引，迫使攻擊者必須額外尋找沙箱逃逸原語。⚠️ 實作細節隨 V8 版本持續收緊。
+- **V8 Sandbox（Ubercage）**：在現代 Chromium 與 V8 執行時期已成生產級隔離邊界。保留 `1 TiB`（`2^40` bytes）連續虛擬位址空間：物件槽位位於 `4 GiB` 指標壓縮子籠內以 32 位元偏移定址，大型 `ArrayBuffer` 等則以 40 位元 `SandboxedPtr`（右移 24 位元加上 `cage_base`）定址，並將程式碼指標與外部物件移出沙箱改以間接表（`CPT` / `EPT`）索引，迫使攻擊者必須額外尋找沙箱逃逸原語。⚠️ 實作細節隨 V8 版本持續收緊。
   - 來源：V8 官方部落格（https://v8.dev/blog/sandbox）
 - **glibc `ptmalloc2`**：現代發行版預設啟用 Safe-Linking（tcache / fastbin 單向鏈結指標以 `pos >> 12` XOR 混淆）、Pointer Mangling、嚴格 alignment 與 double-free 檢查，傳統未洩漏堆積位址的單純覆寫已失效。
   - 來源：glibc 原始碼與安全公告

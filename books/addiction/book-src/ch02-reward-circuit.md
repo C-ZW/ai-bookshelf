@@ -89,7 +89,7 @@ PFC 負責的是**執行控制（executive control）**：評估長期後果、�
 
 成癮的一個核心機制，是**PFC 功能低下（prefrontal hypoactivity）**。長期成癮後，神經影像（neuroimaging）一致顯示 PFC 相關活動下降，執行控制功能受損——你的煞車開始失靈。這和 ch05 的主線（目標導向→習慣，控制權從 PFC 下放到背外側紋狀體）直接相關。現在先記住：PFC 是這條迴路裡設計來防止失控的煞車，而成癮把這個煞車逐漸磨損。
 
-有一個解剖學細節值得注意：研究中常提到的 **dlPFC（背外側前額葉，dorsolateral prefrontal cortex）**主要是靈長類（包括人類）的分區。**當你讀到大鼠或小鼠的 PFC 實驗，它們對應的區域是前邊緣皮質（prelimbic, PL）和下邊緣皮質（infralimbic, IL）**，不能直接等同 dlPFC（這是 landscape 特別標出的解剖鐵律）。本書談機制時大多以人類層面討論，但所引的許多實驗數據來自動物模型——這個物種差異要放在心裡。
+有一個解剖學細節值得注意：研究中常提到的 **dlPFC（背外側前額葉，dorsolateral prefrontal cortex）**主要是靈長類（包括人類）的分區。**當你讀到大鼠或小鼠的 PFC 實驗，它們對應的區域是前邊緣皮質（prelimbic, PL）和下邊緣皮質（infralimbic, IL）**，不能直接等同 dlPFC（這是解讀動物文獻時的重要解剖邊界）。本書談機制時大多以人類層面討論，但所引的許多實驗數據來自動物模型——這個物種差異要放在心裡。
 
 ---
 
@@ -168,30 +168,30 @@ ch01 提到了奧爾茲（James Olds，1922–1976）與米爾納（Peter Milner
 ```text
                      中腦邊緣多巴胺路徑
 ┌─────────────────────────────────────────────┐
-│  VTA（腹側被蓋區）                            │
-│  ・DA 神經元起點                              │
-│  ・偵測「值得注意的事件」                       │
-│  ・廣播 DA 到 NAc（主要）＋其他目標            │
-│  ・成癮：被物質/強 cue 異常放大               │
+│  VTA（腹側被蓋區）                          │
+│  ・DA 神經元起點                            │
+│  ・偵測「值得注意的事件」                   │
+│  ・廣播 DA 到 NAc（主要）＋其他目標         │
+│  ・成癮：被物質/強 cue 異常放大             │
 └──────────────┬──────────────────────────────┘
                │ DA 廣播（中腦邊緣路徑）
                ↓
 ┌─────────────────────────────────────────────┐
-│  NAc（伏隔核）                                │
-│  ・Core（核）：啟動趨近行動                    │
-│  ・Shell（殼）：整合獎賞價值                   │
-│      └ ~1mm³ 類鴉片快感熱點（不靠 DA）        │
-│  ・把 DA 訊號轉換成「去拿」衝動               │
-│  ・成癮：「想要」衝動被異常放大               │
+│  NAc（伏隔核）                              │
+│  ・Core（核）：啟動趨近行動                 │
+│  ・Shell（殼）：整合獎賞價值                │
+│      └ ~1mm³ 類鴉片快感熱點（不靠 DA）      │
+│  ・把 DA 訊號轉換成「去拿」衝動             │
+│  ・成癮：「想要」衝動被異常放大             │
 └──────────────┬──────────────────────────────┘
                │ 動機衝動輸出
                ↓
 ┌─────────────────────────────────────────────┐
-│  PFC（前額葉皮質）                             │
-│  ・執行控制、長期後果評估                      │
-│  ・「要不要踩煞車」的否決閘                    │
-│  ・成癮後：功能低下（hypofrontality）          │
-│      → 煞車磨損，衝動越過否決                 │
+│  PFC（前額葉皮質）                          │
+│  ・執行控制、長期後果評估                   │
+│  ・「要不要踩煞車」的否決閘                 │
+│  ・成癮後：功能低下（hypofrontality）       │
+│      → 煞車磨損，衝動越過否決               │
 └─────────────────────────────────────────────┘
 
           ★ NAc shell 的約 1mm³ 快感熱點
@@ -228,8 +228,8 @@ ch01 提到了奧爾茲（James Olds，1922–1976）與米爾納（Peter Milner
 | **多巴胺 = 快感分子** | 「多巴胺讓你感覺爽」「多巴胺飆高就是在享受」 | 把 wanting（趨近衝動）和 liking（快感）混為一談。DA 驅動的是「去拿」，不是「感覺爽」。爽感由 NAc shell 類鴉片熱點中介，不靠 DA。 | 多巴胺是「想要、去拿」的驅動訊號，不是快感本身（ch04 展開）。 |
 | **「快感中樞」** | 「Olds 1954 發現了大腦的快感中樞，說明快感可以被直接刺激」 | 電刺激驅動的是「再來一次」的增強衝動（wanting），不是讓老鼠「感覺爽」的快感（liking）。Olds 晚年本人也質疑這個標籤。 | 那是「增強／想要」中樞，不是「快感」中樞。命名是當年對 DA 角色理解不足的遺留。 |
 | **VTA 是全腦唯一的獎賞來源** | 「是 VTA 讓我們感到滿足」 | VTA→NAc 是動機和學習路徑，不等於「滿足感」。「滿足」牽涉多條路徑（類鴉片系統、大麻素系統）。 | VTA 廣播的是 DA 訊號，主要服務「趨近動機和學習」。滿足感是另一套系統的工作。 |
-| **DA 越多越爽** | 「多巴胺水平越高，人就越快樂」 | 快感（liking）不靠 DA 水平。長期高 DA 狀態（如興奮劑）甚至伴隨不安、偏執，不是快樂。成癮者 DA 釋放增加，「喜歡」反而下降。 | DA 高 = 「想要」更強，不等於「喜歡」更多。兩者可以反向（ch04）。 |
-| **NAc 是「享樂中心」** | 「伏隔核被激活就代表你在享受」 | NAc 核（core）主要驅動趨近行動；NAc 殼（shell）的快感熱點面積極小（約 1mm³），且不靠 DA。整個 NAc 的活化大多時候代表的是動機衝動，不是快樂感受。 | NAc 整體是動機節點，shell 裡的約 1mm³ 類鴉片熱點才是「喜歡」的基質——這兩個要分開。 |
+| **DA 越多越爽** | 「多巴胺濃度越高，人就越快樂」 | 快感（liking）不靠 DA 濃度。長期高 DA 狀態（如興奮劑）甚至伴隨不安、偏執，不是快樂。成癮者 DA 釋放增加，「喜歡」反而下降。 | DA 高 = 「想要」更強，不等於「喜歡」更多。兩者可以反向（ch04）。 |
+| **NAc 是「享樂中心」** | 「伏隔核被活化就代表你在享受」 | NAc 核（core）主要驅動趨近行動；NAc 殼（shell）的快感熱點面積極小（約 1mm³），且不靠 DA。整個 NAc 的活化大多時候代表的是動機衝動，不是快樂感受。 | NAc 整體是動機節點，shell 裡的約 1mm³ 類鴉片熱點才是「喜歡」的基質——這兩個要分開。 |
 | **PFC 在成癮中沒有角色** | 「成癮是 DA 迴路的問題，和思考無關」 | PFC 是這條迴路裡的煞車，成癮後 PFC 功能低下（hypofrontality）是最一致的神經影像發現之一。「明知有害還是做」的機制根源部分在 PFC 煞車失靈。 | 成癮是 VTA→NAc 衝動上升 + PFC 煞車下降的雙重機制，二者缺一不可。 |
 | **成癮者的大腦「產太多 DA」** | 「成癮者多巴胺分泌過旺，需要排毒」 | 長期成癮的神經影像（Volkow 等的 PET 研究）顯示的是**紋狀體 D2 受體下調**——對 DA 的敏感度降低，導致對日常普通獎賞的反應基線塌陷（快感缺失，anhedonia）。問題不是「太多 DA」，是「DA 系統的敏感度被改變了」。 | 成癮後的問題是 DA 受體敏感度改變，對普通獎賞反應降低，而非 DA 分泌量過高（「多巴胺排毒」為何是偽科學，ch15 展開）。 |
 
@@ -313,7 +313,7 @@ ch01 提到了奧爾茲（James Olds，1922–1976）與米爾納（Peter Milner
 
 ## 延伸閱讀
 
-以下資源以 landscape-2026-06.md 驗證過的為優先：
+以下資源優先挑選經主要文獻核對過的入門與綜述：
 
 - **Berridge & Robinson 2016「Liking, Wanting, and the Incentive-Sensitization Theory of Addiction」**（*American Psychologist* 71(8):670–679）：ch02 搭好舞台後，這篇是最適合立刻讀的進階理解——貝里奇（Kent Berridge）親自解釋 wanting 和 liking 的神經分離，以及為什麼這個區別是理解成癮的核心。[論文（Michigan 大學 Berridge 實驗室）](https://sites.lsa.umich.edu/berridge-lab/wp-content/uploads/sites/743/2019/10/2016-Berridge-Robinson-Liking-wanting-IS-theory-of-addiction-Am-Psychol.pdf)
 
@@ -325,4 +325,4 @@ ch01 提到了奧爾茲（James Olds，1922–1976）與米爾納（Peter Milner
 
 - **Schultz 2016「Dopamine reward prediction error coding」**（*Dialogues in Clinical Neuroscience* 18(1):23–32）：舒爾茨（Wolfram Schultz）本人的綜述，回顧 1997 實驗後的 20 年發展，解釋 DA=RPE 模型現在的邊界和仍在辯論的地方。ch03 的地基，現在讀也行。[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4826767/)
 
-- **Neuroscientifically Challenged「Know Your Brain: Ventral Tegmental Area」**（科普部落格）：如果你想要一份不費力的 VTA 解剖入門，這篇是可讀性很高的概述（**未在 landscape 個別驗證**，但引用基礎神經解剖，屬穩固層次）。[連結](https://neuroscientificallychallenged.com/posts/know-your-brain-ventral-tegmental-area)
+- **Neuroscientifically Challenged「Know Your Brain: Ventral Tegmental Area」**（科普部落格）：如果你想要一份不費力的 VTA 解剖入門，這篇是可讀性很高的概述（屬科普整理，但引用基礎神經解剖，屬穩固層次）。[連結](https://neuroscientificallychallenged.com/posts/know-your-brain-ventral-tegmental-area)

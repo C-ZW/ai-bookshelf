@@ -6,6 +6,7 @@
   "ui_lang": "zh-TW",
   "output": "index.html",
   "inline_images": true,
+  "math": false,
   "groups": [
     { "title": "Part I — 向量與空間：線性到底在說什麼", "files": [
       "../book-src/ch01-why-linear.md",
@@ -45,12 +46,6 @@
       "../book-src/appendix-a-notation.md",
       "../book-src/appendix-b-glossary.md",
       "../book-src/appendix-c-reading-map.md"
-    ] },
-    { "title": "內部文件（_meta）", "files": [
-      "../book-src/_meta/landscape-2026-06.md",
-      "../book-src/_meta/maintenance.md",
-      "../book-src/_meta/outline.md",
-      "../book-src/_meta/style-guide.md"
     ] }
   ]
 }

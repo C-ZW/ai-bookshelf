@@ -68,6 +68,8 @@ DA 神經元的放電率急劇上升。這是正向 RPE：「哦，比我以為�
 
 這張表格，就是你接下來整本書所有「成癮讓 DA 系統發生了什麼」的出發點。
 
+![多巴胺神經元獎賞預測誤差（RPE）三階段放電率示意](figures/fig03-rpe-schultz.png)
+
 ---
 
 ## Worked Example：把一個完整的 RL Episode 走完

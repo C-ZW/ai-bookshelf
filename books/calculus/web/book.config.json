@@ -5,6 +5,8 @@
   "footer": "內容基準 2026-06",
   "output": "index.html",
   "ui_lang": "zh-TW",
+  "inline_images": true,
+  "math": false,
   "groups": [
     { "title": "開始", "files": ["../book-src/README.md"] },
     { "title": "Part I — 恐懼與第一次圍捕", "files": [
@@ -39,12 +41,6 @@
       "../book-src/appendix-a-notation.md",
       "../book-src/appendix-b-glossary.md",
       "../book-src/appendix-c-reading-map.md"
-    ] },
-    { "title": "內部文件（_meta）", "files": [
-      "../book-src/_meta/landscape-2026-06.md",
-      "../book-src/_meta/maintenance.md",
-      "../book-src/_meta/outline.md",
-      "../book-src/_meta/style-guide.md"
     ] }
   ]
 }

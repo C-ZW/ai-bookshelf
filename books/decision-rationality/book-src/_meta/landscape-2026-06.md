@@ -54,7 +54,7 @@
   - **原始展望理論**：Daniel Kahneman & Amos Tversky，「Prospect Theory: An Analysis of Decision under Risk」，*Econometrica* 47(2):263–291（1979-03）。提出參考點、損失趨避、機率權重、確定性效應、隔離效應。
   - **累積展望理論（CPT）**：Amos Tversky & Daniel Kahneman，「Advances in Prospect Theory: Cumulative Representation of Uncertainty」，*Journal of Risk and Uncertainty* 5(4):297–323（1992-10）。決策權重改用**累積**機率，並給出參數估計。
   - **TK1992 中位參數估計**：價值函數曲率 α = β = **0.88**；損失趨避 λ = **2.25**；機率權重 γ（得）= **0.61**、δ（失）= **0.69**。價值函數 v(x)=x^α (x≥0)、v(x)=−λ(−x)^β (x<0)；權重 w(p)=p^γ/(p^γ+(1−p)^γ)^(1/γ)。
-- **⚠️ 再現性與時效（2026-06）**：λ=2.25 等是**一組常被引用的中位估計、不是常數**。近期 meta-analysis（Brown et al. 2024, *Journal of Economic Psychology*）以隨機效應給出 **λ≈1.31（95% CI 1.10–1.53）**，並指 TK1992 的 2.25「可能偏高」；其他研究依領域給範圍 **1.8–2.7**。損失趨避**現象本身**跨文化、跨領域穩健，但**具體係數值變異大**。本書引用任何展望參數**必須 hedge**：標明來源 TK1992、標 (2026-06)、給範圍、明說「非物理常數、有再現性討論」。
+- **⚠️ 再現性與時效（2026-06）**：λ=2.25 等是**一組常被引用的中位估計、不是常數**。近期 meta-analysis（Walasek, Mullett & Stewart 2024, *Journal of Economic Psychology* 103:102740）以隨機效應給出 **λ≈1.31（95% CI 1.10–1.53）**，並指 TK1992 的 2.25「可能偏高」；另一份 meta-analysis（Brown et al. 2024）落在 **≈1.9–2.0** 附近，依領域與方法而異。損失趨避**現象本身**跨文化、跨領域穩健，但**具體係數值變異大**。本書引用任何展望參數**必須 hedge**：標明來源 TK1992、標 (2026-06)、給範圍、明說「非物理常數、有再現性討論」。
 - **來源**：https://www.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk ；https://link.springer.com/article/10.1007/BF00122574 ；https://www.sciencedirect.com/science/article/pii/S0167487024000485 （meta-analysis λ≈1.31）
 
 ### 10. Kahneman 諾貝爾（2002）；Tversky 1996 過世 ✅
@@ -150,7 +150,7 @@
 - **正確版**：Knight 1921 區分**機率可測的風險**與**機率不可測的不確定/模糊**。Ellsberg 三色甕中受試者的模糊趨避，是**對 sure-thing 公理的拒絕**（任何單一信念都無法同時合理化兩個偏好），**不是算術錯誤**。別把兩詞當同義詞、別把 Ellsberg 受試者說成「算錯機率」。
 
 ### T6. 展望理論的參數（λ≈2.25 等）不是常數（最重要的再現性項）（2026-06）
-- **正確版**：α=β=0.88、λ=2.25、γ=0.61、δ=0.69 是 **Tversky–Kahneman 1992 的一組中位估計**，**不是物理常數**。meta-analysis（Brown et al. 2024）給 **λ≈1.31（CI 1.10–1.53）**，指 2.25「可能偏高」；依領域範圍 1.8–2.7。**損失趨避現象本身跨文化穩健，但係數值變異大。** 引用任何展望參數務必：標來源 TK1992、標 (2026-06)、給範圍、明說「非常數、有再現性討論」。
+- **正確版**：α=β=0.88、λ=2.25、γ=0.61、δ=0.69 是 **Tversky–Kahneman 1992 的一組中位估計**，**不是物理常數**。meta-analysis（Walasek, Mullett & Stewart 2024）給 **λ≈1.31（CI 1.10–1.53）**，指 2.25「可能偏高」；依領域範圍 1.8–2.7。**損失趨避現象本身跨文化穩健，但係數值變異大。** 引用任何展望參數務必：標來源 TK1992、標 (2026-06)、給範圍、明說「非常數、有再現性討論」。
 
 ### T7. 展望理論**沒有**證明「人不理性／期望效用沒用」；2002 諾貝爾**不含 Tversky**
 - **正確版**：展望理論是更好的**描述**模型，期望效用仍是合理的**規範**理論——兩套數學描述兩件不同的事（人怎麼選 vs 該怎麼選），不互相否證。另：Tversky **1996 過世**，2002 諾貝爾由 Kahneman 與 **Vernon Smith**（不是 Tversky）共享；諾貝爾不追授。
@@ -207,7 +207,7 @@
 | Tversky–Kahneman 累積展望理論（JRU 5） | 1992 |
 | Amos Tversky 過世 | 1996 |
 | Kahneman 諾貝爾（與 Vernon Smith 共享） | 2002 |
-| 損失趨避 meta-analysis（λ≈1.31，Brown et al.） | 2024 |
+| 損失趨避 meta-analysis（λ≈1.31，Walasek, Mullett & Stewart） | 2024 |
 
 ---
 

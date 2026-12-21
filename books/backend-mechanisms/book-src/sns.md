@@ -103,7 +103,7 @@ SQS 的單則訊息上限，在 2025-08 從 256 KiB 提升到了 **1 MiB**（見
 
 純粹的扇出是「廣播」——每個訂閱者收到 topic 的**每一則**訊息，然後自己在 consumer 裡判斷「這則跟我有沒有關係」，沒關係的就丟掉。這很浪費：你付了投遞的錢、worker 拉了訊息、解析了、判斷了，最後只是丟掉。
 
-SNS 的**訊息過濾（message filtering）**把這個判斷往前挪到 SNS 端。你在每個訂閱上掛一份 **filter policy**（一段 JSON），SNS 在投遞前先拿訊息去比對這份 policy，**不符的訊息根本不會被投進那條佇列**。於是同一個 topic，可以讓不同訂閱者只收到它關心的子集：
+SNS 的**訊息過濾**（message filtering）把這個判斷往前挪到 SNS 端。你在每個訂閱上掛一份 **filter policy**（一段 JSON），SNS 在投遞前先拿訊息去比對這份 policy，**不符的訊息根本不會被投進那條佇列**。於是同一個 topic，可以讓不同訂閱者只收到它關心的子集：
 
 - email 佇列的 policy：只要 `event_type` 是 `order_created` 或 `order_cancelled`；
 - 物流佇列的 policy：只要 `region` 是 `APAC`；

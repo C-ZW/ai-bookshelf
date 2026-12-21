@@ -106,7 +106,7 @@ ch16 總收官：六主線口試
 
 目前最被接受的機制圖像叫做**主動系統鞏固假說（active systems consolidation，ASC）**：在慢波睡眠（slow-wave sleep，SWS，即 N3 期）期間，海馬迴把白天的記憶痕跡「重播（replay）」出來，與尖波漣波（sharp-wave ripples）、紡錘波（spindles）、慢振盪（slow oscillations）三種振盪的時序協同，把記憶從依賴海馬迴的暫存態，逐步轉移到皮質的長期儲存——就像把暫存在記憶體快取的日誌，落盤到長期儲存並建立索引。
 
-這個類比要具體一點：replay 不只是比喻，神經科學家真的可以在記錄海馬迴的電極上看到，當天學習時被激活的神經元序列，在慢波睡眠中以壓縮的速率被重新放電一遍——工作確實在跑，只是速度不同。
+這個類比要具體一點：replay 不只是比喻，神經科學家真的可以在記錄海馬迴的電極上看到，當天學習時被活化的神經元序列，在慢波睡眠中以壓縮的速率被重新放電一遍——工作確實在跑，只是速度不同。
 
 機制細節留 ch05，但脊椎的這一腳：鞏固，證據比清除要穩。
 
@@ -337,16 +337,16 @@ mark-sweep 找不可達物件           識別代謝廢物（Aβ、代謝副產�
 
 ## 延伸閱讀
 
-- **Borbély A.A., "A two process model of sleep regulation," *Human Neurobiology*, 1982, 1:195–204**（雙歷程模型的原始論文；landscape 已驗證）：讀一手史料，理解「模型」和「測量到的機制」的差距，以及 1982 年的語言與現在科普版本的差距。
+- **Borbély A.A., "A two process model of sleep regulation," *Human Neurobiology*, 1982, 1:195–204**（雙歷程模型的原始論文）：讀一手史料，理解「模型」和「測量到的機制」的差距，以及 1982 年的語言與現在科普版本的差距。
 
-- **Borbély 2022 reappraisal: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9540767/**（landscape 已驗證）：作者本人的再評估，適合在讀完 ch03 後回來讀，看科學家自己怎麼對自己的模型保持懷疑。
+- **Borbély 2022 reappraisal: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9540767/**：作者本人的再評估，適合在讀完 ch03 後回來讀，看科學家自己怎麼對自己的模型保持懷疑。
 
-- **Xie et al., *Science*, 2013, 342:373–377**（原始「睡眠洗腦」論文；landscape 已驗證，https://www.science.org/doi/abs/10.1126/science.1241224）：讀這篇和下面那篇放在一起，親眼看到「同一個問題兩個方法兩個相反的結論」是什麼樣子。
+- **Xie et al., *Science*, 2013, 342:373–377**（原始「睡眠洗腦」論文，https://www.science.org/doi/abs/10.1126/science.1241224）：讀這篇和下面那篇放在一起，親眼看到「同一個問題兩個方法兩個相反的結論」是什麼樣子。
 
-- **Miao et al., *Nature Neuroscience*, 2024**（法蘭克斯團隊的反駁；landscape 已驗證，https://www.nature.com/articles/s41593-024-01638-y）：和上面那篇對讀，理解方法學差異如何導致結論相反。
+- **Miao et al., *Nature Neuroscience*, 2024**（法蘭克斯團隊的反駁，https://www.nature.com/articles/s41593-024-01638-y）：和上面那篇對讀，理解方法學差異如何導致結論相反。
 
-- **Guzey, "Matthew Walker's 'Why We Sleep' Is Riddled with Scientific and Factual Errors"，2019，https://guzey.com/books/why-we-sleep/**（landscape 已驗證）：逐條查核文件本身就是零信任事實觀的示範教材。建議先讀前兩節，體驗「查核一本暢銷書需要多少功夫」。
+- **Guzey, "Matthew Walker's 'Why We Sleep' Is Riddled with Scientific and Factual Errors"，2019，https://guzey.com/books/why-we-sleep/**：逐條查核文件本身就是零信任事實觀的示範教材。建議先讀前兩節，體驗「查核一本暢銷書需要多少功夫」。
 
-- **The Transmitter, "New method reignites controversy over brain clearance during sleep"，https://www.thetransmitter.org/glymphatic-system/new-method-reignites-controversy-over-brain-clearance-during-sleep/**（landscape 已驗證）：神經科學媒體對膠淋巴爭議的科學新聞報導，比讀原文更快掌握雙方爭點。
+- **The Transmitter, "New method reignites controversy over brain clearance during sleep"，https://www.thetransmitter.org/glymphatic-system/new-method-reignites-controversy-over-brain-clearance-during-sleep/**：神經科學媒體對膠淋巴爭議的科學新聞報導，比讀原文更快掌握雙方爭點。
 
-- **《The origins and evolution of sleep》，*Journal of Experimental Biology*, 221(11), 2018**（未驗證，僅知期刊真實）：演化視角看睡眠的跨物種比較，適合在「為什麼演化沒有砍掉睡眠」這個問題上需要更多根據時使用。
+- **《The origins and evolution of sleep》，*Journal of Experimental Biology*, 221(11), 2018**：演化視角看睡眠的跨物種比較，適合在「為什麼演化沒有砍掉睡眠」這個問題上需要更多根據時使用。

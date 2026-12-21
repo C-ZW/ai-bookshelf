@@ -157,11 +157,11 @@ EVPI               vs   EVSI
 
 **描述不變性（description invariance）**：理性要求——邏輯等價的問法應得到相同選擇；框架效應正是它最戲劇的失效。（ch10）
 
-**損失趨避（loss aversion）**：失端估值被放大 λ 倍，「同樣大小的失比得更重」；展望理論第二根支柱；TK1992 中位 λ≈2.25，但 meta-analysis（Brown 等 2024）給 λ≈1.31，引用必 hedge。（ch09）
+**損失趨避（loss aversion）**：失端估值被放大 λ 倍，「同樣大小的失比得更重」；展望理論第二根支柱；TK1992 中位 λ≈2.25，但 meta-analysis（Walasek, Mullett & Stewart 2024）給 λ≈1.31，引用須保留估計區間。（ch09）
 
 **機率權重（probability weighting）**：決策時用的是被扭曲過的 w(p)，而非機率 p 本身；小機率被高估（你對百萬分之一災難過度防禦）、中大機率被低估；倒 S 型曲線；展望理論第三根支柱。（ch09）
 
-**決策權重（decision weight）**：w(p)，機率被扭曲後的實際影響力；展望价值=Σ w(pᵢ)v(xᵢ)。（ch09）
+**決策權重（decision weight）**：w(p)，機率被扭曲後的實際影響力；展望價值=Σ w(pᵢ)v(xᵢ)。（ch09）
 
 **反射效應（reflection effect）**：把賭注的所有結果從得改成失，風險態度翻轉——得端風險趨避、失端風險愛好；「同一顆大腦，得與失態度相反」。（ch09）
 

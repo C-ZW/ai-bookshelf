@@ -62,7 +62,7 @@ NexusPay 本地實驗環境位於專案目錄 `books/vuln-hunting/labs/`，由 `
 | `accounts` | `id TEXT PRIMARY KEY`, `tenant_id TEXT`, `owner_email TEXT`, `balance_cents BIGINT DEFAULT 10000`, `withdraw_limit_cents BIGINT DEFAULT 10000` | `acct-alpha-01`（`tenant-alpha`, `alice@alpha.local`, `10000`, `10000`）<br>`acct-beta-01`（`tenant-beta`, `bob@beta.local`, `10000`, `10000`） | 任意併發序列下 `balance_cents >= 0`，單次提領不得超過 `withdraw_limit_cents`（`10,000`） |
 | `ledger_entries` | `id BIGSERIAL PRIMARY KEY`, `account_id TEXT`, `tenant_id TEXT`, `delta_cents BIGINT`, `idempotency_key TEXT` | 初始為空，隨轉帳／提領交易寫入 | 所有帳戶之 `10000 + SUM(delta_cents)` 必須恆等於當前 `balance_cents` |
 
-### 3. 全書基準常數速查（對齊 `_meta/running-examples.md`）
+### 3. 全書基準常數速查
 
 | 基準常數名稱 | 固定數值與單位 | 對應實驗與驗證場景 |
 |---|---|---|

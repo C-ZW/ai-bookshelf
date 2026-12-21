@@ -4,8 +4,8 @@
 
 挑選原則照全書一貫的誠實標準：
 
-- 以 `landscape-2026-06` 第 8 節**逐一驗證過確切網址**的資源為核心（影片、書、Better Explained 文章），這些標「（2026-06 確認存在）」。
-- 章節實際引用、且連結可查的學術／工具頁（MacTutor、Wikipedia、課程講義等）一併收入，但這些**未在 landscape 逐一抓取確切網址**，統一標「（2026-06，未逐一驗證確切網址）」。引用前請自己再點一次。
+- 以 **2026-06 逐一驗證過確切網址**的資源為核心（影片、書、Better Explained 文章），這些標「（2026-06 確認存在）」。
+- 章節實際引用、且連結可查的學術／工具頁（MacTutor、Wikipedia、課程講義等）一併收入，但這些**未逐一抓取確切網址**，統一標「（2026-06，未逐一驗證確切網址）」。引用前請自己再點一次。
 - **3Blue1Brown 沒有「Essence of trigonometry」這個系列**——這是全書反覆提醒、最常被誤傳的幻影標題。它的三角內容散在 **Lockdown Math ep. 2（Trigonometry fundamentals）／ep. 3（Complex numbers）** 與那支 **Fourier series（畫圓）影片**裡。本地圖只引用這些真實存在的條目，絕不寫「Essence of trigonometry」。
 - 姊妹書《馴服無限：微積分的直覺與驚嘆》在重疊主題（Euler 級數那側、Fourier 收斂那側）一律明說分工：本書管「為什麼正弦是對的基底／旋轉這側」，那本管「收斂與嚴格化」。互為鏡像，可引用、不依賴。
 
@@ -73,7 +73,7 @@
   - 「Earliest Known Uses of …（R）」的 "radian" 條——James Thomson 1873、Thomas Muir 命名之爭的原始出處（ch02 歷史）。
   - 「Vincenzo Riccati」傳記——雙曲函數 1757 由里卡蒂引入（用 Sh./Ch. 記號），sinh/cosh 記號出自蘭伯特的推廣；釐清「蘭伯特發明雙曲函數」這個常見簡化（ch15 歷史）。
   （2026-06 查證為本書歷史錨；未逐一驗證每條傳記確切網址）
-- **The Math Doctors,「Trig Terminology: What Do Those Words Mean?」**——把 sine（jyā→jiba→jaib→sinus 的誤讀詞源鏈）、tangent（tangere「觸」）、secant（secare「切」）講得最白話（ch03 詞源即以此與 landscape 對照）。記住詞源鏈的細緻版：jaib 是傳抄中因無母音被讀出的真詞，sinus 是對它的拉丁意譯，**不指名誰誤讀**。https://www.themathdoctors.org/trig-terminology-what-do-those-words-mean/ （2026-06 確認存在）
+- **The Math Doctors,「Trig Terminology: What Do Those Words Mean?」**——把 sine（jyā→jiba→jaib→sinus 的誤讀詞源鏈）、tangent（tangere「觸」）、secant（secare「切」）講得最白話（ch03 詞源即以此對照核實）。記住詞源鏈的細緻版：jaib 是傳抄中因無母音被讀出的真詞，sinus 是對它的拉丁意譯，**不指名誰誤讀**。https://www.themathdoctors.org/trig-terminology-what-do-those-words-mean/ （2026-06 確認存在）
 - **The Math Doctors,「Ranges of Inverse Trig Functions」** 與 **Math LibreTexts,「The functions of arcsin, arccos, and arctan」**——「為什麼三個主值分支這樣選、選別的會壞在哪」與主值分支圖的標準參考（ch14 延伸）。https://www.themathdoctors.org/ranges-of-inverse-trig-functions/ ；https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_(Tradler_and_Carley)/19:_Inverse_Trigonometric_Functions （2026-06 確認存在）
 - **Wikipedia,「CORDIC」**——「硬體怎麼用一連串小旋轉算 sin/cos/atan2」，是「三角＝旋轉」主題在矽晶片層的印證（Volder 1956 構想／1959 公開，為 B-58 轟炸機而生）。看 rotation mode 與 vectoring mode 兩節（ch14 延伸）。https://en.wikipedia.org/wiki/CORDIC （2026-06，未逐一驗證確切網址）
 - **Wikipedia,「Catenary」**（懸鏈線）——伽利略曾以為（或近似為）拋物線的錯猜、伯努利 1690 徵解、惠更斯／萊布尼茲／約翰·伯努利 1691 各自解出的公案：「為什麼是 cosh 不是拋物線」（ch15）。https://en.wikipedia.org/wiki/Catenary （2026-06，未逐一驗證確切網址）

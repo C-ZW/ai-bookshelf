@@ -203,7 +203,7 @@
 Allais 悖論的原始論文（法文）。即使讀不動全文，看他怎麼設計兩題來「狙擊」美國學派的公理也值得。（ch11）
 
 **Frank Ramsey, "Truth and Probability"（1926 撰，1931 身後出版，收錄於 *The Foundations of Mathematics*）**
-主觀機率「用賭率測量信念」這個想法的出生地；把信念度 translated 成可觀察的下注行為。（ch06）
+主觀機率「用賭率測量信念」這個想法的出生地；把信念度翻譯成可觀察的下注行為。（ch06）
 
 **Leonard Savage, *The Foundations of Statistics*（Wiley, 1954）**
 主觀期望效用的完整框架；sure-thing principle 出自這裡；Ellsberg 正是對它的反例。（ch04/06）
@@ -304,7 +304,7 @@ EVSI 與貝氏決策分析的奠基之作；「決策樹倒推 + 資訊價值」
 一頁科普，講 Knight 的區分為什麼在 2008 金融危機後重新被重視；快速複習「為什麼這條線到今天還重要」。（ch04）
 
 **Data Colada, "[11] 'Exactly': The Most Famous Framing Effect Is Robust To Precise Wording"**
-方法學部落格，檢驗亞洲疾病問題在精確措辭後是否仍穩健（結論：是）；想知道這個經典實驗在再現性風暴後站不站得住就讀它（hedge：部落格非論文，但作者群是知名方法學者）。（ch10）
+方法學部落格，檢驗亞洲疾病問題在精確措辭後是否仍穩健（結論：是）；想知道這個經典實驗在再現性風暴後站不站得住就讀它（保留說明：部落格非論文，但作者群是知名方法學者）。（ch10）
 
 **Gerd Gigerenzer 等人，"fast-and-frugal heuristics" 研究系列**
 把 Simon 的有限理性接到「簡單規則在對的環境裡為何能勝過複雜模型」的現代延伸；讀「捷思不是次優、是生態理性」的論證，與本書 satisficing 觀點同調。（ch13）

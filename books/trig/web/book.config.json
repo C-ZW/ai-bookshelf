@@ -5,6 +5,7 @@
   "footer": "內容基準 2026-06",
   "output": "index.html",
   "inline_images": true,
+  "math": false,
   "groups": [
     { "title": "Part I — 搖籃與真身", "files": [
       "../book-src/ch01-cradle-to-circle.md",
@@ -35,12 +36,6 @@
       "../book-src/appendix-a-notation.md",
       "../book-src/appendix-b-identities.md",
       "../book-src/appendix-c-reading-map.md"
-    ] },
-    { "title": "內部文件（_meta）", "files": [
-      "../book-src/_meta/landscape-2026-06.md",
-      "../book-src/_meta/maintenance.md",
-      "../book-src/_meta/outline.md",
-      "../book-src/_meta/style-guide.md"
     ] }
   ]
 }

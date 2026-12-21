@@ -1,6 +1,6 @@
 # 附錄 C — 閱讀地圖
 
-> 這份地圖是給讀完（或不打算線性讀完）全書的人用的：先把全書十九章的結構重述一遍，再給幾條依興趣的捷徑，整理本書與書架上相鄰幾本的交界，最後把散在各章末尾的延伸閱讀去重彙整成一份分類清單。連結現況以 2026-06 為基準；只收 `_meta/landscape-2026-06.md` 或各章已查證過的資源，沒把握的標「（未驗證）」。
+> 這份地圖是給讀完（或不打算線性讀完）全書的人用的：先把全書十九章的結構重述一遍，再給幾條依興趣的捷徑，整理本書與書架上相鄰幾本的交界，最後把散在各章末尾的延伸閱讀去重彙整成一份分類清單。連結現況以 2026-06 為基準；只收各章與附錄已查證過的資源，沒把握的標「（未驗證）」。
 
 ## 全書地圖重述
 
@@ -71,7 +71,7 @@
 
 ### 經典科普與傳記
 
-- **James Gleick《Chaos: Making a New Science》（Viking, 1987）** — 把混沌史寫成故事的暢銷經典，副標是「Making a New Science」。讀第一章〈The Butterfly Effect〉感受「氣象學家被自己的數值機器打臉」的戲劇性；它就是讓「蝴蝶效應」走進大眾文化的那本書。當敘事讀、細節以本書 landscape 為準。（ch01／ch02／ch03）
+- **James Gleick《Chaos: Making a New Science》（Viking, 1987）** — 把混沌史寫成故事的暢銷經典，副標是「Making a New Science」。讀第一章〈The Butterfly Effect〉感受「氣象學家被自己的數值機器打臉」的戲劇性；它就是讓「蝴蝶效應」走進大眾文化的那本書。當敘事讀、細節以本書正文與查證資料為準。（ch01／ch02／ch03）
 - **Stephen Wolfram,〈Mitchell Feigenbaum (1944–2019), 4.66920160910299067185320382…〉（2019 訃聞長文）** — https://writings.stephenwolfram.com/2019/07/mitchell-feigenbaum-1944-2019-4-66920160910299067185320382/ 把費根堡 1975 在 Aspen 受啟發、回 Los Alamos 用 HP-65 算分岔點、發現拋物線與正弦映射撞同一個 δ、論文兩度被退稿才在 1978 登上 *J. Stat. Phys.* 的故事講得最生動。讀「the discovery」一段。（ch08）
 - **Peter Dizikes,〈When the Butterfly Effect Took Flight〉，*MIT Technology Review*（2011）** — https://www.technologyreview.com/2011/02/22/196987/when-the-butterfly-effect-took-flight/ 蝴蝶效應正確版的好科普：它是「對初始條件的敏感依賴」、講的是長期預測不可能，不是「小因必致特定大果」。（ch19）
 - **National Geographic,〈The butterfly effect is a real phenomenon—but not how you think〉** — 用大眾語言把「蝴蝶效應 ≠ 小因必致特定大果」講清楚，含 Roger Pielke Sr.「斷然的不」那段。想向非工程師朋友轉述本書時拿來對照措辭。（ch03，2026-06 可查）
@@ -91,7 +91,7 @@
 - **龐加萊《天體力學新方法》（*Les méthodes nouvelles de la mécanique céleste*, 1892–1899）。** 他在這套書裡寫下「同宿纏結複雜到我不敢嘗試畫出」的那段話。讀第三卷談漸近解與同宿軌的部分，感受發現者本人的眩暈。（ch02）
 - **Ott, Grebogi & Yorke,〈Controlling Chaos〉，*Physical Review Letters* 64 (1990): 1196–1199.** OGY 控制法的原始論文，本書 ch18 的源頭。讀引言與方法概述，看他們怎麼把「敏感」當槓桿、怎麼用延遲座標就地估出局部動力學。全文 PDF 可於 yorke.umd.edu 取得。（ch18）
 - **Ditto, Rauseo & Spano,〈Experimental Control of Chaos〉，*Physical Review Letters* 65 (1990): 3211.** OGY 第一個被廣泛引用的實驗驗證（磁彈性帶）。感受「實驗室成功」的真實尺度，以及離「產品」還很遠。（ch18）
-- **Garfinkel, Spano, Ditto & Weiss,〈Controlling Cardiac Chaos〉，*Science* 257 (1992): 1230–1235.** 混沌控制最有名的生物應用。重點讀它對「敏感使系統既不可預測又極易控制」的措辭；同時記住 hedge：這不證明「正常心臟是混沌的」。（ch18）
+- **Garfinkel, Spano, Ditto & Weiss,〈Controlling Cardiac Chaos〉，*Science* 257 (1992): 1230–1235.** 混沌控制最有名的生物應用。重點讀它對「敏感使系統既不可預測又極易控制」的措辭；同時記住保留態度：這不證明「正常心臟是混沌的」。（ch18）
 - **Mitchell, Crutchfield & Hraber,〈Dynamics, Computation, and the "Edge of Chaos": A Re-Examination〉（1993）。** 對「混沌邊緣＝最有計算力」具體主張的批判性重做。想對任何「邊緣很強大」的宣稱保持戒心，讀這篇——它示範怎麼用重做實驗戳破一個太順的故事。melaniemitchell.me 有作者自存 PDF。（ch18）
 - **T. N. Palmer, A. Döring, G. Seregin,〈The real butterfly effect〉，*Nonlinearity* 27(9) (2014): R123.** 「比 SDIC 更狠的蝴蝶效應」——有限時間的絕對可預測屏障。它把 Lorenz 1969 年 Tellus 那篇被忽略的多尺度流論文重新挖出來，主張那才是勞侖次心裡真正的蝴蝶效應。（ch03）
 - **Packard, Crutchfield, Farmer & Shaw,〈Geometry from a Time Series〉，*Physical Review Letters* 45 (1980): 712–716.** 比 Takens 定理早一年的直覺起點，第一次提出「用一個變數的延遲座標重建相空間幾何」。短、好讀。（ch17）
@@ -103,7 +103,7 @@
 
 - **Stanford Encyclopedia of Philosophy,〈Chaos〉（Robert Bishop）** — https://plato.stanford.edu/entries/chaos/ 本書哲學立場的定盤星。讀「determinism vs. predictability」與「chaotic behavior is always deterministic」兩處，它把「混沌是決定論的、不可預測是認識論的而非本體論的」「混沌不推翻決定論」講得最乾淨。（ch01／ch04／ch19，2026-06 為現行版本）
 - **Stanford Encyclopedia of Philosophy,〈Causal Determinism〉** — https://plato.stanford.edu/entries/determinism-causal/ 決定論（本體論）與可預測性（認識論）的分野，以及對自由意志「點到為止」的謹慎尺度，本書 ch19 就以它為準。（ch19）
-- **Encyclopaedia Britannica,〈butterfly effect〉** — https://www.britannica.com/science/butterfly-effect 快速核對 1972 AAAS 題目由 Merilees 擬、勞侖次原本用海鷗、吸子形似蝴蝶與蝴蝶拍翅是雙關巧合這幾件常被講錯的事。（landscape／ch03）
+- **Encyclopaedia Britannica,〈butterfly effect〉** — https://www.britannica.com/science/butterfly-effect 快速核對 1972 AAAS 題目由 Merilees 擬、勞侖次原本用海鷗、吸子形似蝴蝶與蝴蝶拍翅是雙關巧合這幾件常被講錯的事。（ch03）
 - **維基百科〈Laplace's demon〉** — https://en.wikipedia.org/wiki/Laplace%27s_demon 核對「拉普拉斯本人未用 demon、後人加上」，以及量子力學／熱力學後來怎麼從另一個方向反駁惡魔（與本書的混沌路徑互補）。（ch01）
 - **維基百科〈Period-doubling bifurcation〉** — https://en.wikipedia.org/wiki/Period-doubling_bifurcation 對齊 r₂=1+√6、r₃≈3.54409、r∞≈3.56995 等分岔點數值。讀「logistic map」那一節。（ch07）
 - **維基百科〈Feigenbaum constants〉** — https://en.wikipedia.org/wiki/Feigenbaum_constants δ≈4.66920160910299 與 α≈2.502907875 的精確值、各管哪個方向的縮放、普適類範圍，速查與交叉驗證用。（ch08）
@@ -123,11 +123,11 @@
 ### 線上講義、科普與機構教材
 
 - **3Blue1Brown,〈Differential equations, a tourist's guide〉（YouTube）** — 用動畫把單擺的 (θ, ω) 相空間、向量場、軌跡流動講得極直觀；看一遍勝過讀十頁文字，ch10 的三張 ASCII 相圖在那裡會動起來。（ch10）
-- **J. C. Sprott,〈Lyapunov Exponent and Dimension of the Lorenz Attractor〉** — https://sprott.physics.wisc.edu/chaos/lorenzle.htm 勞侖次吸子那組 Lyapunov 指數（≈+0.906, 0, −14.572）與碎維度（Kaplan–Yorke ≈2.062、關聯維度 ≈2.055）的權威出處與算法。本書 landscape 的 Lorenz 數值即以它為準。（ch11／ch13／ch14）
+- **J. C. Sprott,〈Lyapunov Exponent and Dimension of the Lorenz Attractor〉** — https://sprott.physics.wisc.edu/chaos/lorenzle.htm 勞侖次吸子那組 Lyapunov 指數（≈+0.906, 0, −14.572）與碎維度（Kaplan–Yorke ≈2.062、關聯維度 ≈2.055）的權威出處與算法。本書的 Lorenz 數值即以它為準。（ch11／ch13／ch14）
 - **ECMWF,〈Introduction to chaos, predictability and ensemble forecasts〉（線上教材）** — https://www.ecmwf.int/en/learning/training/introduction-chaos-predictability-and-ensemble-forecasts 把「混沌 → 為什麼要系集 → 怎麼從擾動初值估不確定性」一條線講清楚的官方教材。特別看它怎麼解釋「為什麼預報要給機率、不給單一數字」。（ch15，2026-06 可查）
 - **NCAR/UCAR News,〈Turning the tables on chaos: Is the atmosphere more predictable than we assume?〉** — https://news.ucar.edu/4505/turning-tables-chaos-atmosphere-more-predictable-we-assume 用大眾語言把「5 天倍增、兩週、Zhang 的 15 天、孿生實驗 17/20 天」串起來的好讀版本。（ch15，2026-06 可查）
 - **Shen, B.-W. et al.,〈Lorenz's View on the Predictability Limit of the Atmosphere〉（綜述）** — 把「兩週上限」「倍增時間 5 天」「勞侖次後期估計 3.5 天」的來歷與演進交代得最清楚的回顧，說明為什麼這些是量級、會抖、別寫死。researchgate／NOAA repository 可查。（ch15，2026-06）
-- **〈Atmospheric Predictability Beyond 30 Days with Machine Learning〉（arXiv 2504.20238，後刊於 *AIES*）** — https://arxiv.org/abs/2504.20238 ch15「ML 正在重新評估上限、結論未定」那句的出處。讀它要帶著 hedge：它證明的是「能延伸技巧的初值存在」，不是「業務上能即時拿到」——存在性與可操作性是兩回事，當前沿風向、不當基準。（ch15，2026-06）
+- **〈Atmospheric Predictability Beyond 30 Days with Machine Learning〉（arXiv 2504.20238，後刊於 *AIES*）** — https://arxiv.org/abs/2504.20238 ch15「ML 正在重新評估上限、結論未定」那句的出處。讀它要帶著保留：它證明的是「能延伸技巧的初值存在」，不是「業務上能即時拿到」——存在性與可操作性是兩回事，當前沿風向、不當基準。（ch15，2026-06）
 - **Mittag-Leffler Institute 官方競賽史（mittag-leffler.se 的 prize-competition 頁）** — 從期刊主編這一側看奧斯卡二世獎的召回事件，補足 Barrow-Green 之外的視角。（ch02）
 - **John D. Cook,〈Cobweb plots〉（2020）** — https://www.johndcook.com/blog/2020/01/19/cobweb-plots/ 蛛網圖的乾淨入門，圖配得好。看完 ch05 想多練幾個「垂直—水平」例子從這裡開始。（ch05）
 - **〈The Logistic Map: a Simple Model with Rich Dynamics〉，ThatsMaths（2023）** — https://thatsmaths.com/2023/11/09/the-logistic-map-a-simple-model-with-rich-dynamics/ 從人口模型講到混沌的科普導覽，把 ch05–09 的全劇情用一篇串過，適合「先看全景再讀細節」的暖身。（ch05）

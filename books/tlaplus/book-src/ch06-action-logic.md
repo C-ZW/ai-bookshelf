@@ -205,7 +205,7 @@ NoDoublePay == \A m \in Msgs :
 - **`Fetch(c, m)`**：「consumer c 從佇列取走訊息 m」。前兩個合取沒有 prime，是 guard：c 必須閒著、m 必須還在佇列。後三個合取交代**每一個**變數的下一步：queue′ 是舊 queue 拿掉 m（集合差，見 ch04）；working′ 用 EXCEPT 語法——`[working EXCEPT ![c] = m]` 讀作「跟 working 一模一樣的函數，只有在 c 這一格改成 m」，這是 TLA+ 更新函數的標準句型；ledger 明說不動。對照你的直覺：這就是 SQS receive——訊息離開可見佇列、進到某個 consumer 手上，帳本沒動。
 - **`Settle(c)`**：「consumer c 把手上的訊息入帳」。guard：c 手上有東西（≠ "idle"）。然後 ledger 在 working[c]（**舊值**——unprimed！）那一格改成 TRUE；working 把 c 那格放回 "idle"；queue 不動。一次入帳＋釋放 consumer，原子地發生。
 - **`Next`**：系統的任何一步，就是**某個** consumer 做 Settle，或**某個** consumer 對**某則**訊息做 Fetch。兩層 ∃ 把所有非決定性（誰動、拿哪則）攤開。
-- **`Spec`**：Init ∧ □[Next]_vars。十一個字元，整個系統。
+- **`Spec`**：Init ∧ □[Next]_vars。就這一條式子，整個系統。
 - **`NoDoublePay`**：性質名沿 ch02。注意它的形狀：這是一條**狀態**述語（沒有 prime），不是 action。
 
 NoDoublePay 值得多停一步，因為這裡有一個方法論的彎。白話的「同一 msgId 至多入帳一次」是在數**整條 behavior 裡 Settle 對 m 發生幾次**——那是行為層的敘述。但 invariant（ch02、ch05）是**狀態**述語：它只能看著單一狀態說話，看不到歷史。怎麼把「至多一次」塞進一張快照？答案是換個說法：**「已入帳的訊息，必須已經徹底離開系統」**——不在佇列裡、也不在任何 consumer 手上。只要每個可達狀態都滿足這句話，「第二次入帳」就無從發生：對 m 再做一次 Settle，前提是有 consumer 手持 m；要手持 m 得先 Fetch；要 Fetch 得 m 在佇列——三條路全被堵死。把行為層的願望改寫成狀態層的述語，是寫 invariant 的核心技藝，ch14 會把它磨到能撐起證明（那裡它有個正式名字：把歷史編碼進狀態）。

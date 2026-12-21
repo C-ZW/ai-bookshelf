@@ -50,7 +50,7 @@ encoder 各隱態    → 被加權混合的內容   encoder 輸出          → 
 
 ## 三種注意力：逐一拆「誰查誰」
 
-原始 Transformer（Vaswani 2017，§3.2.3，landscape §2 已錄）是一個 encoder-decoder 架構：左邊一疊 encoder 層讀源句（比如英文），右邊一疊 decoder 層生成目標句（比如中文）。在這個架構裡，注意力出現在**三個**位置，各司其職。
+原始 Transformer（Vaswani 2017，§3.2.3）是一個 encoder-decoder 架構：左邊一疊 encoder 層讀源句（比如英文），右邊一疊 decoder 層生成目標句（比如中文）。在這個架構裡，注意力出現在**三個**位置，各司其職。
 
 ```text
    源句（英文）                          目標句（中文，逐字生成）
@@ -84,7 +84,7 @@ K, V        來自 encoder 輸出——源句被讀懂後的那份表示
             「源句各位置標榜自己是什麼（K）／能交出什麼內容（V）」
 ```
 
-每個 decoder 位置的 query，去對**整個源序列**的 key 打分、softmax、混合源序列的 value（landscape §2：「allows every position in the decoder to attend over all positions in the input」——目標端每個位置可看遍源端所有位置）。這就是翻譯時「目標詞回頭查源句哪幾個詞最相關」的那一步——和 ch03 Bahdanau 同一件事。
+每個 decoder 位置的 query，去對**整個源序列**的 key 打分、softmax、混合源序列的 value（原文：「allows every position in the decoder to attend over all positions in the input」——目標端每個位置可看遍源端所有位置）。這就是翻譯時「目標詞回頭查源句哪幾個詞最相關」的那一步——和 ch03 Bahdanau 同一件事。
 
 > 一個值得停一下的設計細節：cross-attention 這一步**沒有 causal mask**。為什麼？因為源句（要翻譯的英文）在生成開始前就**整句給定**了——它不是逐字生成的，沒有「未來」可偷看。目標端的 query 看遍**整個**源句是合法且必要的（你翻譯時當然要看完整句英文）。causal mask 只管「目標序列自己內部不能看未來」（②），不管「目標看源」（③）。這是 ch11「能不能看未來」那條規則在三種注意力裡的精確落點。
 
@@ -218,7 +218,7 @@ key/value 來源  同一序列 [animal,street,it]    源序列 [animal,street]
 
 ## cross-attention 在多模態與生圖裡的角色（一瞥）
 
-cross-attention 的威力不只在翻譯。它的本質是「**讓一個序列被另一個序列當作條件來查詢**」——只要你有「A 想根據 B 來決定怎麼做」的場景，cross-attention 就是那個接點。這在 2020 年後的多模態與生成模型裡成了標準零件（landscape §8，這裡一段帶過、深入指向延伸閱讀）：
+cross-attention 的威力不只在翻譯。它的本質是「**讓一個序列被另一個序列當作條件來查詢**」——只要你有「A 想根據 B 來決定怎麼做」的場景，cross-attention 就是那個接點。這在 2020 年後的多模態與生成模型裡成了標準零件（這裡一段帶過、深入指向延伸閱讀）：
 
 - **文字控制生圖（Stable Diffusion / Latent Diffusion，Rombach 2021）**：在去噪 U-Net 的每個注意力塊插入 cross-attention，讓**影像的潛在特徵當 Q**、**文字提示的 token embedding 當 K/V**（2026-06 查證；原文：「by introducing cross-attention layers ... powerful and flexible generators for general conditioning inputs such as text」）。直覺：影像的每個空間區域「查詢」文字提示，問「我這塊該畫成什麼？」——這就是「a cat on a sofa」這串字怎麼鑽進像素裡的機制。query 是圖、key/value 是字，方向和翻譯時剛好可以反過來，但接線邏輯一模一樣。
 

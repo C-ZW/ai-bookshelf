@@ -2,7 +2,7 @@
 
 > **本章解決什麼問題**：ch11 找出了特徵向量——那幾條被變換純伸縮、不轉向的軸；ch12 看到旋轉沒有實特徵軸、逼出複數。本章把這兩件事收成一個動作：**對角化（diagonalization）**。如果一個變換有一組完整的特徵軸，我們就把座標系**換到這些軸上**——換完之後，這個原本把方格網（grid）攪得天翻地覆的變換，在新座標裡只是「沿每根軸各自乘一個倍率」，也就是一個對角矩陣。這是全書最大的幾個驚嘆點之一：**一個變換看起來複雜，往往只是因為你用錯了座標看它；換到它自己的特徵座標，它就現出原形——不過是伸縮。** 「複雜只是座標沒選對。」本章把脊椎 S 對角化（第五層）、講清楚什麼矩陣換不出對角形（剪切就不行，故障視角），並回收 ch04 的換基底。對稱矩陣為何保證能用「正交」座標對角化留 ch18；若爾當形（Jordan form，換不出對角時的最近替代）只點一句、指向延伸；任意矩陣（連非方陣）都能拆的 SVD 留 ch19。
 
-開始前把全書一律遵守的台灣慣例釘死一次：**行（直行，column）是矩陣縱向的一排、列（橫列，row）是橫向的一排**——跟中國大陸的用法剛好相反（見 landscape 與 ch05）。本章 P 的「行」全指直行 column，每一行是一個特徵向量。用詞一律「特徵值／特徵向量」，**絕不寫「本徵值／本徵向量」**（那是大陸用語）。
+開始前把全書一律遵守的台灣慣例釘死一次：**行（直行，column）是矩陣縱向的一排、列（橫列，row）是橫向的一排**——跟中國大陸的用法剛好相反（見 ch05）。本章 P 的「行」全指直行 column，每一行是一個特徵向量。用詞一律「特徵值／特徵向量」，**絕不寫「本徵值／本徵向量」**（那是大陸用語）。
 
 ## 從你已知的出發
 
@@ -173,7 +173,7 @@ H − I = | 1−1    1  | = | 0   1 |
 
 幾何上為什麼？因為剪切**不是純伸縮**。對角化要求「整個變換能拆成沿幾根軸的獨立伸縮」，但剪切骨子裡有一個「推」的動作——它把上方的點往側邊滑，這個「滑」沒辦法被任何一組伸縮軸表達。它只有一條不動線（x 軸），另一個維度被「滑掉」了、找不到第二條留在原線上的軸。**沒有足夠的不變方向當座標軸，就換不到一組讓它變對角的座標。** 這正是 ch11「動手生圖」裡「把 S 換成剪切，不變線只剩一條」那個視覺前奏的代數結局。
 
-那剪切這種不可對角化的矩陣怎麼辦？線代給了一個「最近的替代品」——**若爾當標準形（Jordan normal form）**：當你湊不齊對角矩陣時，能退而求其次化成「對角線是特徵值、緊鄰對角線的上方擺幾個 1」的近對角形（那些 1 正是「滑」這個動作的記號）。剪切 H 已經幾乎就是它自己的若爾當形了。這是 Camille Jordan 在 1870 年的《置換與代數方程論》（*Traité des substitutions et des équations algébriques*）裡為了處理「非對角化」情形而提出的（2026-06；注意是法國數學家 **Camille** Jordan，不是 Gauss–Jordan 消去那個測地學家 Wilhelm Jordan、也不是 Jordan 代數那個物理學家 Pascual Jordan——三個 Jordan，見 ch07／landscape）。**若爾當形本書只點到這一句**，完整理論指向延伸閱讀（Axler 對若爾當形有 determinant-free 的處理）。對你現在夠用的是這個判斷：**遇到重根，就要停下來檢查幾何重數夠不夠——夠就能對角化，不夠就是 defective、得換工具。**
+那剪切這種不可對角化的矩陣怎麼辦？線代給了一個「最近的替代品」——**若爾當標準形（Jordan normal form）**：當你湊不齊對角矩陣時，能退而求其次化成「對角線是特徵值、緊鄰對角線的上方擺幾個 1」的近對角形（那些 1 正是「滑」這個動作的記號）。剪切 H 已經幾乎就是它自己的若爾當形了。這是 Camille Jordan 在 1870 年的《置換與代數方程論》（*Traité des substitutions et des équations algébriques*）裡為了處理「非對角化」情形而提出的（2026-06；注意是法國數學家 **Camille** Jordan，不是 Gauss–Jordan 消去那個測地學家 Wilhelm Jordan、也不是 Jordan 代數那個物理學家 Pascual Jordan——三個 Jordan，見 ch07）。**若爾當形本書只點到這一句**，完整理論指向延伸閱讀（Axler 對若爾當形有 determinant-free 的處理）。對你現在夠用的是這個判斷：**遇到重根，就要停下來檢查幾何重數夠不夠——夠就能對角化，不夠就是 defective、得換工具。**
 
 （一個讓你安心的事實預告：很多實務上重要的矩陣**保證**可對角化——特別是**對稱矩陣**，它不但一定可對角化，還能用**正交**座標對角化，乾淨到極致。脊椎 S 就是對稱的，這是它「最乖」的原因，完整故事留 ch18 譜定理。而**任意**矩陣——連不可對角化的、連非方陣——都有 SVD 這個更一般的拆法，留 ch19。所以「不可對角化」不是死路，是通往更一般工具的路標。）
 
@@ -368,4 +368,4 @@ print("wrote", OUT)            # build_figures.py reads this
 - **3Blue1Brown《Essence of Linear Algebra》第 14 章「Eigenvectors and eigenvalues」後半「Eigenbasis」段**（YouTube／官網，免費；2026-06 可取）。**和本章最對應**的視覺：Grant 把「換到特徵基底、矩陣變對角」用動畫演到你忘不掉，尤其「在特徵座標裡算 Aⁿ 為何變廉價」那段，看完再回頭看本章的左右對照圖會更通透。官網：https://www.3blue1brown.com/lessons/eigenvalues/
 - **Gilbert Strang，MIT 18.06，對角化與 Aⁿ 那幾講（Lecture 22「Diagonalization and Powers of A」）**（MIT OpenCourseWare，免費；2026-06 可取）。Strang 把對角化直接接到「矩陣的冪與差分方程」（本書 ch14 的主題），與本章「對角化讓 Aⁿ 變廉價」互補；想看更多 worked example 看他怎麼算。https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
 - **Sheldon Axler，*Linear Algebra Done Right*（第 4 版，Open Access 免費 PDF；2026-06 可取）** 關於「可對角化（diagonalizable）」與「特徵空間維度＝幾何重數」的那幾節，以及若爾當形（Jordan form）的 determinant-free 處理。本章只點一句的若爾當形，Axler 給了不靠行列式的完整建構——想知道「不可對角化時，最近的標準形長什麼樣、為什麼那些 1 出現在上對角線」，這是經典參考。https://linear.axler.net/
-- **MacTutor，Camille Jordan 傳**（免費；2026-06 可取）。本章歷史那句的出處——若爾當標準形出自 Camille Jordan 1870 年的《Traité des substitutions et des équations algébriques》（不是 Gauss–Jordan 的 Wilhelm Jordan、也不是 Jordan 代數的 Pascual Jordan，三個 Jordan 的釐清見 ch07／landscape）。https://mathshistory.st-andrews.ac.uk/Biographies/Jordan/
+- **MacTutor，Camille Jordan 傳**（免費；2026-06 可取）。本章歷史那句的出處——若爾當標準形出自 Camille Jordan 1870 年的《Traité des substitutions et des équations algébriques》（不是 Gauss–Jordan 的 Wilhelm Jordan、也不是 Jordan 代數的 Pascual Jordan，三個 Jordan 的釐清見 ch07）。https://mathshistory.st-andrews.ac.uk/Biographies/Jordan/

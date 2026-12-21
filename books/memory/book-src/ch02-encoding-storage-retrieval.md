@@ -269,7 +269,7 @@ gist：語氣不耐、有點衝          他講了幾分鐘、語速多快
 ## 延伸閱讀
 
 - **Noba Project，"Memory (Encoding, Storage, Retrieval)"**（nobaproject.com）——免費、可信的大學級教材，把三關卡講得最乾淨的入門之一；讀「編碼特定性」與「可得 vs 可取」那兩段，正是本章第三關的延伸。
-- **Andrade & Walker, *Cognitive Psychology*（LibreTexts）"Encoding Specificity Principle" 與 "Reconstruction of Memories"**（socialsci.libretexts.org）——本書 landscape 採用的開放教科書；前者補編碼特定性原則（Tulving & Thomson 1973）的細節，後者預告 ch04 的重建論。
+- **Andrade & Walker, *Cognitive Psychology*（LibreTexts）"Encoding Specificity Principle" 與 "Reconstruction of Memories"**（socialsci.libretexts.org）——開放教科書；前者補編碼特定性原則（Tulving & Thomson 1973）的細節，後者預告 ch04 的重建論。
 - **Brainerd & Reyna, "Fuzzy-Trace Theory and False Memory"（*Current Directions in Psychological Science*, 2002）**——模糊痕跡理論的權威短文；讀它如何用「逐字快衰減、要旨慢衰減」一次解釋本章的 gist/verbatim 與 ch07 的 DRM 假記憶。
 - **Schwartz & Metcalfe, "Tip-of-the-tongue (TOT) states: retrieval, behavior, and experience"（*Memory & Cognition*, 2011）**——把 TOT 當「提取失敗 ≠ 儲存丟失」的範例徹底講清楚；讀 lemma 取到、語音映射失敗那一段。（部分內容偏專業）
 - **McCloskey & Zaragoza（1985）關於「誤導訊息是否真的覆寫原記憶」的經典挑戰**——進階；它主張原始痕跡可能**仍共存**、只是來源混淆使其未被提取。讀它是為了一件重要的事：本章的脊椎說「read 觸發 write」，但這個 write 究竟是**覆寫**還是**共存＋提取被誤導**，學界仍在辯——所以全書刻意**不把脊椎寫死成「覆寫」**（ch05 提出、ch13 誠實處理）。

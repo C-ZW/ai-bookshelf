@@ -288,7 +288,7 @@
 
 | 檔名 | 章 | 內容 |
 |---|---|---|
-| ch03-divergence.svg | ch03 | logistic r=4，兩個差 0.001 起點的軌跡，前 ~40 步重疊、之後完全分開 |
+| ch03-divergence.png | ch03 | logistic r=4，兩個差 0.001 起點的軌跡，前 ~7–8 步接近，第 8 步差 0.2732、第 10 步差 0.8417，之後完全分開 |
 | ch05-cobweb.svg | ch05 | cobweb 蛛網圖，r=2.5 收斂到不動點 |
 | ch07-bifurcation.svg | ch07 | 招牌分岔圖，r 從 2.8 到 4.0 |
 | ch08-feigenbaum-zoom.svg | ch08 | 分岔圖局部放大，展示自相似（並標 δ 收縮） |

@@ -215,7 +215,7 @@ RabbitMQ 的典型角色是**任務分發與工作佇列**（把耗時工作丟�
 
 ### 是什麼與內部機制
 
-Bull／BullMQ 是 Node.js 的**以 Redis 為後端的 job queue**：不是獨立的 broker 進程，而是一個函式庫，用 Redis 的資料結構（list、sorted set、hash、加上以 Lua 腳本保證原子性的操作）把「工作」存進 Redis，由 worker 進程拉取執行。它和 SQS/Kafka 那種「訊息傳遞」不同，定位是 **background job processing**：你 `add` 一個 job（帶 payload、選項），worker `process` 它，框架管狀態流轉（waiting → active → completed/failed）、重試、延遲、優先序、可重複排程（repeatable/cron-like）、rate limiting、流程編排（flows）。
+Bull／BullMQ 是 Node.js 的**以 Redis 為後端的 job queue**：不是獨立的 broker 行程，而是一個函式庫，用 Redis 的資料結構（list、sorted set、hash、加上以 Lua 腳本保證原子性的操作）把「工作」存進 Redis，由 worker 行程拉取執行。它和 SQS/Kafka 那種「訊息傳遞」不同，定位是 **background job processing**：你 `add` 一個 job（帶 payload、選項），worker `process` 它，框架管狀態流轉（waiting → active → completed/failed）、重試、延遲、優先序、可重複排程（repeatable/cron-like）、rate limiting、流程編排（flows）。
 
 延遲投遞靠 Redis 的 sorted set：把「該執行時間」當 score，到時間才從 delayed 集合移到 waiting。原子性靠 Lua：例如「從 waiting 取一個 job 並移到 active 並設 lock」必須是不可分割的單一操作，否則兩個 worker 會搶到同一個 job。
 

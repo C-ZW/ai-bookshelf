@@ -55,7 +55,7 @@
 
 ## 根岑做了什麼：在一塊「不含 PA」的地基上證 PA 一致
 
-先把史實釘住（照 landscape，2026-06）。根岑（Gerhard Gentzen）1936 年發表〈Die Widerspruchsfreiheit der reinen Zahlentheorie〉（《純數論的一致性》），刊於 *Mathematische Annalen* 卷 112、頁 493–565。他在這篇論文裡證明了**皮亞諾算術（PA）一致**。據傳他早在 1934 年底就找到了最初的證明，後續又改寫過版本（這段過程細節我當軼事處理，不當鐵案）。
+先把史實釘住（2026-06 查證）。根岑（Gerhard Gentzen）1936 年發表〈Die Widerspruchsfreiheit der reinen Zahlentheorie〉（《純數論的一致性》），刊於 *Mathematische Annalen* 卷 112、頁 493–565。他在這篇論文裡證明了**皮亞諾算術（PA）一致**。據傳他早在 1934 年底就找到了最初的證明，後續又改寫過版本（這段過程細節我當軼事處理，不當鐵案）。
 
 他用的地基不是 PA，而是這麼一套東西：
 

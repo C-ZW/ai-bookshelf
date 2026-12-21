@@ -1,4 +1,4 @@
-# ch09 安全、護欄與企業治理：對抗 Prompt Injection 與越權
+# 第 9 章：安全、護欄與企業治理：對抗 Prompt Injection 與越權
 
 ## 從你已知的出發
 
@@ -55,7 +55,7 @@ Incoming Ticket (Untrusted Data)
 `OrderOps` 總共有 `18` 個工具（`12` 個唯讀 Read-only 工具與 `6` 個寫入／金流 Mutating 工具）。我們不能讓 Agent 拿著全域 Admin Token 跑完整個迴圈。每次處理工單時，Gateway 必須簽發一張短效期的 `ScopedToken`，寫入 Redis Key `orderops:scoped_token:{tokenId}`（設定 `TTL = 300s`，即 5 分鐘），明確鎖定：
 - 已驗證的 `actor`、`ticketId`／`runId`、`audience`、`tenantId` 與 `customerId`（防止跨租戶存取；唯讀工具同樣須執行租戶、資源與欄位層級授權）
 - `allowedTools`（依工單分類動態裁切可用工具，例如一般退貨只開放 `get_order`、`get_shipment`、`issue_refund`）
-- `maxRefundCents` 與 `currency`（確定性金額上限，例如 `20_000` 分即 `$200.00` USD）
+- `maxRefundCents` 與 `currency`（確定性金額上限；正式 L3 全自動退款上限為 `≤ $50` 見 ch11/ch12，本章 `PolicyEngine` 範例以較高政策覆寫值 `20_000` 分即 `$200.00` USD 演示）
 - `expiresAtMs`（使用伺服器時間，在 `nowMs >= expiresAtMs` 時拒絕，並在派發點檢查撤銷狀態；注意刪除 Redis Key 無法撤回已派發的下游操作）
 
 併發控制上，`12 req/s` 為全站尖峰基準；若另設每租戶 `12 req/s` 的 Token Bucket 配額，須定義全站容量、桶深、跨副本原子更新與 in-flight 上限。此外，單一工單回合內限制最多執行 `1` 次寫入類工具呼叫，僅能防止同回合重複呼叫，無法擋住跨回合重試、多 worker 競態或金流端已成功但本地逾時的情況；因此寫入執行器必須以業務操作 ID 建立持久冪等紀錄並將同一冪等鍵傳給金流端，對不確定結果先查詢或對帳。

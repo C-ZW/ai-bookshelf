@@ -134,7 +134,7 @@ finale 就是這場 review。整本書是調查，這一章是收成一條線、
 要點清單：
 - ✅ 麥可納馬拉、漢布里克、奧斯華（Macnamara, Hambrick & Oswald，2014，*Psychological Science* 25(8): 1608–1618）五個百分比，**逐一標領域**：遊戲 26%、音樂 21%、運動 18%、教育 4%、職業不到 1%。禁止給單一平均值帶過——落差就是論點。
 - ✅ 能解釋「26% 變異被解釋」是什麼意思：不是「26% 的人靠練習」；剩下的 74% 去別處（起始年齡、工作記憶、人格、機會、遺傳…）；職業不到 1% 不代表練習沒用，是「練習量」這個變數在職場不太能區分高下。
-- ✅ 2019 複製（麥可納馬拉與邁特拉，Macnamara & Maitra，*Royal Society Open Science* 6: 190327）：到 18 歲最佳組約 **8,224 小時**反而比良好組約 **9,844 小時**少、差異不顯著；效應從 r≈0.70（約 48% 變異）縮到約 26%。推翻的是「時數乾淨對應水準」這個強版本，**不是「刻意練習無效」**。
+- ✅ 2019 複製（麥可納馬拉與邁特拉，Macnamara & Maitra，*Royal Society Open Science* 6: 190327）：到 18 歲最佳組約 **8,224 小時**反而比良好組約 **9,844 小時**少、差異不顯著；效應從 r≈0.70（約 49% 變異；部分文獻記為約 48%）縮到約 26%。推翻的是「時數乾淨對應水準」這個強版本，**不是「刻意練習無效」**。
 - ✅ 🥊 雙方並陳、不選邊：Ericsson 陣營「你們把非刻意練習也算進來、低估了效應」；Macnamara 陣營「你的定義在不同論文間漂移、可事後調整、難以證偽」。爭議核心其實是「什麼才算刻意練習」——正好回扣四問（2026-06 仍無定論）。
 
 **主線五｜口頭題：天賦與硬限制在哪裡仍真實擋路？為什麼這不是宿命、也不是「努力決定一切」？**
@@ -265,5 +265,5 @@ finale 的推演不是新題目，是把上面的「六主線口試」與「直�
 
 - **艾瑞克森本人對葛拉威爾的回應**（Ericsson, "Malcolm Gladwell got us wrong"，Salon 2016）：<https://www.salon.com/2016/04/10/malcolm_gladwell_got_us_wrong_our_research_was_key_to_the_10000_hour_rule_but_heres_what_got_oversimplified/> ——原作者親口說「法則」框架簡化掉了什麼，是主線二最好的一手材料。
 - **Macnamara, Hambrick & Oswald 2014 統合分析原文**（PubMed）：<https://pubmed.ncbi.nlm.nih.gov/24986855/> ——主線四的五個百分比與爭議核心，讀「結論」與「按領域分」那兩段，別只看摘要的單一數字。
-- **Macnamara & Maitra 2019 複製研究**（*Royal Society Open Science*）：<https://royalsocietypublishing.org/doi/10.1098/rsos.190327> ——主線四的 8,224 vs 9,844、48%→26%，看它怎麼小心地寫「高估」而不是「無效」，這正是本書要你學的讀法。
-- **（未驗證，留給你自己用四問去查的練習）** grit 的統合分析（Credé, Tynan & Harms, 2016, "Much Ado About Grit"）：拿它當「留下來的洞」那一節的實作題——自己去查 grit 解釋多少變異、與盡責性重疊多少、達克沃斯怎麼回應，全程帶著本書的「副產品 vs 原因」與「🥊 不選邊」。
+- **Macnamara & Maitra 2019 複製研究**（*Royal Society Open Science*）：<https://royalsocietypublishing.org/doi/10.1098/rsos.190327> ——主線四的 8,224 vs 9,844、49%→26%，看它怎麼小心地寫「高估」而不是「無效」，這正是本書要你學的讀法。
+- **（延伸實作題，留給你自己用四問去查的練習）** grit 的統合分析（Credé, Tynan & Harms, 2016, "Much Ado About Grit"）：拿它當「留下來的洞」那一節的實作題——自己去查 grit 解釋多少變異、與盡責性重疊多少、達克沃斯怎麼回應，全程帶著本書的「副產品 vs 原因」與「🥊 不選邊」。

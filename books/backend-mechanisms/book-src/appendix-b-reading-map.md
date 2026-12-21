@@ -1136,6 +1136,12 @@
 - [PagerDuty, "Severity Levels"](https://response.pagerduty.com/before/severity_levels/)：SEV1–SEV3 的具體判準範例
 - [Wikipedia, "Incident Command System"](https://en.wikipedia.org/wiki/Incident_Command_System)：ICS 自加州野火發展為通用應變體系的歷史與角色結構
 
+### SRE 文化：toil、error budget 當談判工具
+
+- [Google, *Site Reliability Engineering*, "Embracing Risk"](https://sre.google/sre-book/embracing-risk/)：error budget 的原始論述、100% 不是對的目標、預算如何對齊產品與 SRE 的誘因
+- [Google, *Site Reliability Engineering*, "Eliminating Toil"](https://sre.google/sre-book/eliminating-toil/)：toil 的六個特徵、50% 上限、為何 toil 有害、toil 與 overhead／困難工作的區別
+- [Google, *The Site Reliability Workbook*, "Error Budget Policy"](https://sre.google/workbook/error-budget-policy/)：把預算政策寫成事先約定的分級規則、需要高層背書
+
 ### DORA 四指標
 
 - [DORA, "DORA's software delivery metrics"](https://dora.dev/guides/dora-metrics/)：四／五指標的官方定義與分組

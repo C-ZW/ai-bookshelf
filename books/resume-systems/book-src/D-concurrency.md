@@ -189,7 +189,7 @@ event loop 的單執行緒在 CPU 重活面前會凍結（見 event loop）。�
 
 - **worker_threads**：同行程內多 isolate，可用 `SharedArrayBuffer` 共享記憶體（零拷貝傳大資料）、`MessagePort` 傳訊息。最輕量的平行 JS。
 - **cluster / 多行程**：fork 多個完整 Node 行程，各有 event loop，主要用來**水平擴展網路請求**（每行程吃一顆核），靠 OS 在多核上排程。記憶體隔離強但不共享，行程間要 IPC（官方 `worker_threads` 與 cluster 文件區分：worker threads 為 CPU 密集計算、cluster 為擴展 I/O 連線）。
-- **child_process / 外部進程**：把重活丟給獨立程式（甚至別的語言），最強隔離，但啟動與序列化成本最高。
+- **child_process / 外部行程**：把重活丟給獨立程式（甚至別的語言），最強隔離，但啟動與序列化成本最高。
 - **卸載到外部服務 / 佇列**：根本不在請求路徑上算——把任務丟進佇列，由背景 worker 機群處理（見領域 A 的訊息交付）。重活與請求脫鉤。
 
 ### 各方案的保證與取捨
@@ -338,7 +338,7 @@ Go 的混合排程值得單獨一提：它是 **GMP 模型**——G（goroutine�
 - **I/O 密集、海量連線、團隊熟 JS**：event-loop（Node）夠用且省資源；CPU 重活外送 worker（見 thread pool / worker threads）。
 - **高並發＋同時有可觀的 CPU 計算、要吃滿多核**：coroutine ＋ M:N 排程（Go）最甜——線性程式碼、自動多核、搶佔保護。
 - **高容錯、有狀態、節點可能掛掉要自癒、天然分散式**：actor（Elixir/Erlang）——監督樹讓「讓它崩潰再重啟」成為一等策略。
-- **CPU 密集、需貼硬體精細調優、低層控制**：thread（C++/Java + 執行緒池）。
+- **CPU 密集、需貼硬體精細調校、低層控制**：thread（C++/Java + 執行緒池）。
 - **生產者-消費者管線、明確的資料流階段**：CSP channel 把每階段串成 pipeline，背壓靠有界 channel 自然成立。
 
 worked example：同樣服務 50,000 個並發長連線。thread-per-connection 模型每執行緒堆疊約 1 MB，光堆疊約 50 GB ＋ 5 萬條執行緒的排程開銷——不可行。event-loop（Node）一條主執行緒 ＋ epoll 照看 5 萬 fd，記憶體以數百 MB 計，但只用單核、且任一 CPU 重活全線凍結。goroutine（Go）每個 goroutine 初始堆疊僅約 2 KB（按需成長），5 萬個約 100 MB 起，且 GMP 把它們攤到所有核心、有搶佔保護不怕單一卡死。同一個負載，三種模型的記憶體從 50 GB 到 100 MB、多核利用從 1 核到 N 核——模型選擇直接決定一個量級的差異。

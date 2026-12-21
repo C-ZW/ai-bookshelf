@@ -44,7 +44,7 @@ in-flight writes ≈ write_rate × replication_lag
 
 這兩個時點的差別不是學術問題。以 MySQL 的半同步為例（2026-06，8.4 文件），它由 `rpl_semi_sync_source_wait_point` 控制：預設值是 `AFTER_SYNC`——leader 把交易寫進 binlog、sync 到磁碟後，**先等 follower ack，再提交到儲存引擎、再回 client**。這被稱為 lossless（無損）半同步，因為任何「已對 client 確認」的交易，必然已經在某個 follower 上落了盤。另一個選項 `AFTER_COMMIT` 則是 leader **先提交、再等 ack**——這留下一個陰險的縫：leader 已經提交（本機上其他交易讀得到這個新值了），但 follower 還沒 ack，此刻 leader 崩潰，那筆「本機已可見、卻沒任何 follower 收到」的寫在切換後消失，而在崩潰前讀到它的人會覺得見了鬼。等 ack 的「時點」差一步，耐久性保證就差一個等級。要等幾個 follower，則由 `rpl_semi_sync_source_wait_count` 之類的參數定（預設 1）。
 
-PostgreSQL 把這套旋鈕攤得更開。它的 `synchronous_standby_names` 不只決定要不要同步，還決定**「同步」到底意味著等誰**（2026-06，PG 18 文件）：寫成 `FIRST 2 (s1, s2, s3)` 是優先級式——固定等列表前兩個指定的 standby；寫成 `ANY 2 (s1, s2, s3)` 則是 quorum 式——只要任意兩個 standby 確認就放行。後者讓你能容忍「某一個慢 standby」而不阻塞，因為你等的是「任意 k 個」而非「特定 k 個」。這個 `ANY k` 的寫法不是巧合——它正是 quorum 那條 R + W > N 的不等式（見〈quorum：R + W > N 的鴿巢原理〉）爬進單主世界的影子：寫 quorum 設成 k+1（含 leader），就能在不丟資料的前提下容忍 N−(k+1) 個副本落後。
+PostgreSQL 把這套旋鈕攤得更開。它的 `synchronous_standby_names` 不只決定要不要同步，還決定 **「同步」到底意味著等誰**（2026-06，PG 18 文件）：寫成 `FIRST 2 (s1, s2, s3)` 是優先級式——固定等列表前兩個指定的 standby；寫成 `ANY 2 (s1, s2, s3)` 則是 quorum 式——只要任意兩個 standby 確認就放行。後者讓你能容忍「某一個慢 standby」而不阻塞，因為你等的是「任意 k 個」而非「特定 k 個」。這個 `ANY k` 的寫法不是巧合——它正是 quorum 那條 R + W > N 的不等式（見〈quorum：R + W > N 的鴿巢原理〉）爬進單主世界的影子：寫 quorum 設成 k+1（含 leader），就能在不丟資料的前提下容忍 N−(k+1) 個副本落後。
 
 所以「單主」遠不是一個點，而是一條光譜。從「純非同步、快但切換丟資料」，滑到「全同步、不丟但慢且脆」，中間是各種半同步與 quorum 提交的折衷。你在這條光譜上的選點，本質上就是在回答「我願意為了不丟一筆已確認的寫，多付多少延遲、多接受多少對 follower 的可用性依賴」。
 

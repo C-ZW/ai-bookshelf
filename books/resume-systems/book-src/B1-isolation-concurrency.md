@@ -199,7 +199,7 @@ worked example：轉帳服務，兩筆交易同時做相反方向轉帳。T1：`
 
 - **CAS（compare-and-swap）**：硬體／引擎層的「值還等於 expected 才換成 new」原子指令，是所有樂觀控制的底座。
 - **version 欄位 / row version**：表上加一個 `version`（或 `updated_at`、`xmin`）欄，更新時 `UPDATE ... SET v=v+1 WHERE id=? AND v=?`；affected rows = 0 即衝突。
-- **ETag + conditional request**：把上述模式搬到 HTTP。伺服器回應帶 `ETag`（資源版本指紋），客戶端寫回時帶 `If-Match: <etag>`；版本不符伺服器回 **412 Precondition Failed**，這是 RFC 9110 定義的標準樂觀並發控制（2026-06）。
+- **ETag + conditional request**：把上述模式搬到 HTTP。伺服器回應帶 `ETag`（資源版本指紋），用戶端寫回時帶 `If-Match: <etag>`；版本不符伺服器回 **412 Precondition Failed**，這是 RFC 9110 定義的標準樂觀並發控制（2026-06）。
 
 樂觀控制與**冪等**是兩件事，常被混淆：冪等保證「同一操作重放不重複生效」（見「冪等」，領域 A）；樂觀控制保證「過期的寫不會覆蓋新值（lost update）」。重試一個失敗的樂觀寫時，你會用到冪等來確保重試本身安全，但樂觀控制本身解的是 lost update，不是去重。
 
@@ -217,7 +217,7 @@ worked example：轉帳服務，兩筆交易同時做相反方向轉帳。T1：`
 |---|---|---|---|
 | 悲觀 `SELECT ... FOR UPDATE` | 進場即互斥、無 lost update | 高衝突、重試成本高（複雜長交易） | 持鎖期間阻塞、死結風險、不能跨請求持鎖 |
 | version 欄位 OCC | 無 lost update、讀期間零鎖 | 低衝突、讀多寫少 | 高衝突時重試風暴；要處理 affected rows=0 的分支 |
-| ETag + `If-Match`（HTTP） | 跨無狀態請求防 lost update | REST API、跨網路的編輯 | 客戶端必須回傳並尊重 ETag；弱比較 vs 強比較語意要對齊 |
+| ETag + `If-Match`（HTTP） | 跨無狀態請求防 lost update | REST API、跨網路的編輯 | 用戶端必須回傳並尊重 ETag；弱比較 vs 強比較語意要對齊 |
 | 分散式 CAS（Redis/DynamoDB） | 單鍵原子條件寫 | 跨節點計數、狀態機轉移 | 只保單鍵原子；跨多鍵要交易或別的協調 |
 
 ### 何時需要
@@ -234,7 +234,7 @@ worked example：一個庫存欄位 `stock=10`，預期一天賣幾筆、衝突�
 
 - **「樂觀控制比較快」**——只在低衝突時。它把「等待」換成「重試」，高衝突下重試成本可以遠超過鎖等待。沒有絕對更快，只有「對的衝突率配對的策略」。
 - **忘了檢查 affected rows**——version OCC 的全部安全性都在「`UPDATE` 影響 0 列＝衝突」這個分支上。很多 bug 是 `UPDATE` 默默改了 0 列、程式卻當成功繼續，lost update 照樣發生。
-- **ETag 客戶端不回傳**——伺服器發了 ETag，客戶端寫回時不帶 `If-Match`，等於沒做樂觀控制。要嘛伺服器對缺 `If-Match` 的寫一律拒絕（要求 `If-Match: *` 或具體值），要嘛明確接受「無條件覆蓋」的語意——別含糊。
+- **ETag 用戶端不回傳**——伺服器發了 ETag，用戶端寫回時不帶 `If-Match`，等於沒做樂觀控制。要嘛伺服器對缺 `If-Match` 的寫一律拒絕（要求 `If-Match: *` 或具體值），要嘛明確接受「無條件覆蓋」的語意——別含糊。
 - **拿樂觀控制當去重**——它防的是 lost update，不是重複處理。同一筆冪等鍵被重送兩次的去重，是另一回事（見「冪等」，領域 A）。
 - **跨多列的不變量靠單欄 CAS 守不住**——version 欄只保護「這一列」的原子更新；跨列的不變量（write skew 那類）要靠交易隔離或顯式鎖，CAS 救不了。
 

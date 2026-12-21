@@ -315,7 +315,7 @@ async def settle(tenant: str, reserved: float, usage):
 200,000 tokens × 0.32 MB ≈ 64 GB 的 KV cache
 ```
 
-你的 TP2 部署：2×H100 = 160 GB HBM，FP8 權重佔 70 GB，`gpu-memory-utilization 0.9` 之下 KV 池約 74 GB。**一個請求佔掉 86% 的池子**。後果連鎖反應：數十條 4–8k 的正常對話被 preempt（ch06）→ recompute 推高負載 → 全租戶 ITL 飆升；它的 200k prefill 即使有 chunked prefill 也要佔用 token budget 近一分鐘；順手還把熱 prefix 從 cache 裡擠出去，全池命中率下跌——三種傷害一次到位。而且這不是攻擊，只是某個團隊「想把整份文件塞進去試試」。
+你的 TP2 部署：2×H100 = 160 GB HBM，FP8 權重佔 70 GB，`gpu-memory-utilization 0.9` 之下 KV 池約 74 GB（此處直接扣 10% 作為預留、未再另扣 activation／通訊緩衝，故略高於 ch03 的 69 GB）。**一個請求佔掉 86% 的池子**。後果連鎖反應：數十條 4–8k 的正常對話被 preempt（ch06）→ recompute 推高負載 → 全租戶 ITL 飆升；它的 200k prefill 即使有 chunked prefill 也要佔用 token budget 近一分鐘；順手還把熱 prefix 從 cache 裡擠出去，全池命中率下跌——三種傷害一次到位。而且這不是攻擊，只是某個團隊「想把整份文件塞進去試試」。
 
 隔離手段按成本從低到高分層，前三層在 gateway 就能做完：
 

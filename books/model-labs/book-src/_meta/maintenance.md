@@ -1,7 +1,7 @@
 # 維護手冊（內部文件，非書籍內容）
 
 《藍圖之外：同一套 Transformer，八家大模型為何各擅勝場》的跨章一致性基準、脆弱事實索引、掃描協定與掃描日誌。
-**改任何 book-src/ 內容前先讀本檔，再讀 style-guide.md 與 outline.md。** 時效事實一律以 `landscape-2026-06.md` 為錨。
+**改任何 book-src/ 內容前先讀本檔，再讀 style-guide.md 與 outline.md。** 時效事實一律以 `landscape-2026-12.md` 為錨（歷史基線保留於 `landscape-2026-06.md`）。
 
 > ⚠️ **本書是全書架時效性最敏感的一本。** 主題就是「各家強弱」，而強弱每幾個月洗牌。預設假設：**任何版本號、排名、價格、GPU/TPU 數字、訓練成本，三個月內都可能過期。** 維護的核心不是追最新，而是確保 (1) 框架（五變數、養 vs 寫、影子必寫）耐久、(2) 會爛的數字都帶日期戳且可被一眼認出。
 
@@ -10,7 +10,7 @@
 ### 1. 核心命名與隱喻（全書統一用詞）
 - 「**架構不是護城河**」「模型是**養**出來的、不是**寫**出來的」「同一張**藍圖**、不同**養法**」。
 - 五變數記分卡，**固定名稱與順序**：**資料 / 後訓練·對齊 / 算力·基礎設施 / 研究文化·品味 / 產品取向**。
-- 「最強測不準」：禁絕對排名，一律「截至 2026-06／以…著稱」。
+- 「最強測不準」：禁絕對排名，一律「截至 2026-12／以…著稱」。
 - 收束句式：每家／每主題用「**強在 X，因為〔哪幾格〕；影子是 Y**」收尾。
 
 ### 2. 成因拆解表格 house style（八家公司章 ch05–12 必一致）
@@ -25,7 +25,7 @@
 | OpenAI (ch05) | 研究文化·品味＋產品取向（算力△） | 定義消費級產品＋開創 reasoning 範式 |
 | Google (ch06) | 算力·基礎設施＋研究文化·品味＋產品取向 | 長上下文＋原生多模態，TPU 垂直整合是因 |
 | Anthropic (ch07) | 後訓練·對齊＋研究文化·品味 | 對齊優先外溢成 agentic/coding；可解釋性底 |
-| Meta (ch08) | 產品取向（2026 反轉） | 締造開放權重生態 → 轉閉源（Muse Spark），同一格輸入變了 |
+| Meta (ch08) | 產品取向（2026 反轉→雙軌） | 締造開放權重生態 → 轉閉源（Muse Spark/Wonder）→ 雙軌並行（Muse Glimmer/Spark Open），同一格輸入變了 |
 | Mistral (ch09) | 研究文化·品味＋產品取向 | 歐洲效率派＋主權開放權重 |
 | xAI (ch10) | 算力·基礎設施＋資料 | 自建 Colossus 加速度＋X 即時資料 |
 | DeepSeek (ch11) | 算力（劣勢逼出）＋後訓練（GRPO）＋架構（MLA/MoE） | 效率發明撼動成本敘事 |
@@ -35,21 +35,21 @@
 ### 4. 架構事實基準（照 landscape §A）
 - 所有前沿模型 = decoder-only Transformer ＋ self-attention；**原始 2017 論文是 encoder-decoder（翻譯用），業界後來才收斂到 decoder-only**（ch01 已點清，勿改回「原始就是 decoder-only」）。
 - 變體歸屬：GQA（通用、省 KV cache）／**MLA（DeepSeek 招牌）**／RoPE（位置編碼）／MoE（DeepSeek/Mistral/Qwen/Llama4 等）。
-- Scaling laws：Kaplan 2020（OpenAI）；**Chinchilla（DeepMind, Hoffmann 2022）≈20 tokens/param**；但實務 overtrain（推論成本獎勵）——這是「截至 2026-06 的做法、非定律」。
+- Scaling laws：Kaplan 2020（OpenAI）；**Chinchilla（DeepMind, Hoffmann 2022）≈20 tokens/param**；但實務 overtrain（推論成本獎勵）——這是「截至 2026-12 的做法、非定律」。
 - 推理範式：**OpenAI o1（2024-09）開頭**；**DeepSeek-R1（2025-01-20）便宜化**。
 - 對齊譜系：**RLHF（InstructGPT, OpenAI, 2022-03）→ Constitutional AI/RLAIF（Anthropic, 2022-12）→ RLVR/GRPO（DeepSeek, 2024–25）**。歸屬與年份勿張冠李戴。
 
 ### 5. DeepSeek 成本敘事（ch11 招牌、易被傳播扭曲——紅線）
 - 「~560 萬美金」＝**由 GPU 時數（約 278.8 萬 H800 小時 × 假設單價 $2）回推的社群估算**，是 **V3 最後一次預訓練的 GPU 算力**，**非 DeepSeek 公布金額、非總成本**。全程估 ~$1.3–1.6B 且有爭議。媒體常把 V3 的數字當成 R1 的。**禁止**「560 萬美金做出前沿模型」這種裸寫。
 
-## 二、脆弱事實索引（最易過期，~2026-09 多半要重查）
+## 二、脆弱事實索引（最易過期，~2027-03 多半要重查）
 
-詳見 `landscape-2026-06.md` Part 3（12 條清單）。本書內最依賴它們的位置：
-- **各家當前旗艦版本號**：附錄 A 整表、ch05（GPT-5 家族/版本）、ch06（Gemini 3.x/3.5）、ch07（Opus 4.8、Fable 5/Mythos 5——**最易過期**，Fable 5 於 2026-06-23 因容量被下架）、ch11（V4 定價）、ch12（Qwen 點版本）。
-- **GPU/TPU 數量級**：ch10（Colossus ~555k）、ch16（三家自研叢集數字）、附錄 A——全部自我宣稱/估計，標 ⚠️。
-- **xAI Grok 5**：版本/6T 參數/出貨狀態。landscape 已記 Q1→Q2 滑動、截至 2026-06-13 未出。ch10 已 hedge。
-- **法律/產業動態**：ch18（NYT v OpenAI 的 20M logs 令、資料牆窗口）。
-- **可解釋性成熟度**：ch19（SAE 是否真優於 baseline、Google 是否降溫 SAE）——secondary，標 ⚠️。
+詳見 `landscape-2026-12.md` Part 3（12 條清單）。本書內最依賴它們的位置：
+- **各家當前旗艦版本號與授權**：附錄 A 整表、ch05（GPT-6 天體系列／GPT-6.3 Astra）、ch06（Gemini 4 家族與是否推出 2M 後續版）、ch07（Claude 5.2 / 5.5 與 CVP 範圍）、ch08（Meta Muse 雙軌是否穩定）、ch09（Mistral Large 4 Ecosystem License 市場接受度）、ch11（V4.1 / 是否出現獨立 R2）、ch12（Qwen4-Max 是否維持閉源 API）。
+- **GPU/TPU 數量級**：ch10（Colossus 2 ~555k→1M+）、ch16（三家自研叢集、Stargate Abilene 455k GB200、Google 外售 TPU 與 TorchTPU 採用率）、附錄 A——所有總量數字皆為自我宣稱或估計，標 ⚠️。
+- **xAI / SpaceXSI Grok 5**：截至 2026-12-17 仍未公開出貨（6T 參數宣稱仍未證實 ⚠️），Grok 4.7 為當前旗艦。
+- **法律/產業動態**：ch18（*NYT v. OpenAI* 簡易判決結果、*Kadrey v. Meta* 2027 BitTorrent 審判、*Concord v. Anthropic*）。
+- **可解釋性成熟度**：ch19（SAE vs linear probes 攤提缺口、Anthropic Jacobian Lens / NLAs 是否轉化為實務安全監控）。
 
 ## 三、結構同步雷區（改一處要連動的地方）
 
@@ -61,12 +61,12 @@
 
 ## 四、掃描協定（「掃描書的時效性」＝執行這節）
 
-1. 重讀 `landscape-2026-06.md` Part 3 的 12 條脆弱事實，逐條帶網路重查（優先官方部落格／arXiv／可信新聞）。
+1. 重讀 `landscape-2026-12.md` Part 3 的 12 條脆弱事實，逐條帶網路重查（優先官方部落格／arXiv／可信新聞）。
 2. 有修正：**先改 landscape**（標新日期戳與 ✅/🟡/⚠️）→ 依「一、結構同步雷區」同步附錄 A、引用章、ch21 總帳 → 本檔掃描日誌記一行。**重大修正（推翻既有基準，如某家旗艦易主、開閉源策略再反轉）需兩個獨立來源。**
 3. 跑 `python3 ../../../tools/md-reader/check_diagrams.py book-src`（CJK=2，exit 0 才算過；傳目錄非單檔）。
 4. 跑簡體詞 lint（用精選詞表逐字比對，勿用 shell grep——繁簡同形字如 息/硬/境 會誤報；台灣正解誤判清單：頻寬=bandwidth、張量=tensor、對象=研究/目標對象、項目=清單項目、用戶皆合法）。
 5. 重打包：`python3 ../../../tools/md-reader/build_reader.py web/book.config.json`；書架有動先 `build_shelf.py`。
-6. **最須重掃**：附錄 A 整表、ch07 的 Fable 5/Mythos 5（半年內必過期）、ch10 Grok 5、各家旗艦版本號。
+6. **最須重掃**：附錄 A 整表、各家旗艦版本號與分級授權動態（Meta/Mistral/Qwen）、xAI/SpaceXSI Grok 5 出貨狀態、*NYT v. OpenAI* 簡易判決結果。
 
 ## 五、掃描日誌
 
@@ -74,3 +74,4 @@
   - 第二意見：**agy**（Gemini Flash，無網路）做結構/框架審——採納表格標準化、寫作守則洩漏清除、ch06/ch07 因果補深、ch11 MLA 類比精準化＋GRPO 省 VRAM 說明、$5.6M 註明估算；**駁回**「刪 ch11 架構格」（已與 ch21 透明對齊，保留為框架誠實侷限）。
   - 事實審：帶網路 Claude agent 抽查 8 條 landscape 主張，7 條 ✅；**修正 ch01**：原始 Transformer 是 encoder-decoder、業界後來才收斂 decoder-only。版本新鮮度上，web 抽查報 Opus 4.7／web 較舊，landscape 的 4.8＋Fable5/Mythos5 經 ~30 搜尋且與環境一致，**不被單一較舊來源推翻**，維持。
   - 已知待重查：Grok 5 出貨（Q1→Q2 滑動、6/13 未出，已記 landscape）；Qwen HF 下載量為 ch12 加的 🟡 次級估算（未進 landscape，下次掃描可考慮收編或淡化）。
+- **2026-12-17｜半年時效掃描與全書更新**（Gemini 4 Neon 統整＋3 位 Hydrogen 查證子代理＋5 位 Hydrogen 寫作子代理）。新建 `landscape-2026-12.md`（重大轉向皆具 ≥2 獨立來源），同步更新全書 21 章＋3 附錄至「截至 2026-12」並充實 H2 2026 因果分析：OpenAI GPT-6 天體系列（GPT-6.3 Astra、1.2B WAU、Stargate Abilene 455k GB200、Azure 修約）；Google 跳過 Gemini 3.5 Pro 廣泛 GA 直上 Gemini 4（統一 1M）、Gemini App 1B MAU、外售 TPU 機櫃＋開源 TorchTPU；Anthropic 6 月緊急出口管制短暫停擺與 CVP 三級化、Claude 5.2/5.5、3.5 GW TPU 與租用 Colossus 1 >220k GPU；Meta 演化為 Muse 雙軌制（閉源 Muse Wonder＋開放 Muse Glimmer/Spark Open，無 Llama 5）；Mistral Large 4 放棄 Apache 2.0 改採禁第三方 MaaS 轉售授權；SpaceX 併購 xAI（SpaceXSI）、Grok 4.7、Grok 5 仍未出貨；DeepSeek V4/V4.1-Flash（MIT）與 R2 昇騰訓練受阻（$5.6M 紅線完整保留）；Qwen4 分級授權（閉源 Qwen4-Max＋Apache 2.0 Qwen4-35B-A3B）與 HF 20.5 億下載 #1；評測（SWE-bench Verified 退役、ARC-AGI-2 85% 首破、FrontierMath v2）；版權（*Bartz v. Anthropic* $1.5B 和解核准、NYT 簽約 Google 同時續告 OpenAI）；可解釋性（SAE vs linear probes 攤提缺口、Jacobian Lens / NLAs）。一致性稽核：`check_diagrams.py` 0 findings、21 章骨架與 ch05–12/ch21 主因落點全數對齊、繁中用語與閱讀器／書架重打包完成。

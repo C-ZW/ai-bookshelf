@@ -129,7 +129,7 @@
 
 ## 延伸閱讀總清單（去重）
 
-把全書 19 章的 `## 延伸閱讀` 彙整成一份分類總表。同一來源在多章出現的只列一次（標明它服務哪些章），每條一句話講「為什麼值得讀、讀哪一段」。標 ⭐ 的是 landscape 驗證過的權威來源；標「（未驗證）」的是我沒把握連結現況、但內容方向可信的。
+把全書 19 章的 `## 延伸閱讀` 彙整成一份分類總表。同一來源在多章出現的只列一次（標明它服務哪些章），每條一句話講「為什麼值得讀、讀哪一段」。標 ⭐ 的是經查證的權威來源；標「（未驗證）」的是尚未確認連結現況、但內容方向可信的。
 
 ### 必讀的哲學與概念錨點
 
@@ -164,9 +164,9 @@
 ### 標準教科書與權威數值（想看嚴格版）
 
 - ⭐ **Strogatz《Nonlinear Dynamics and Chaos》**—— 全書的硬底子，服務 ch06／ch07／ch08／ch09／ch10／ch11／ch14／ch19。各章對應：第 5–7 章相平面與極限環（含第 6.8 節 Poincaré–Bendixson 定理，「二維裝不下混沌」的嚴格出處）、第 9 章勞侖次方程、第 10 章一維映射（不動點、cobweb、翻轉分岔、period-3 窗口、間歇性、Lyapunov）、第 10.6–10.7 節普適性與重整化。讀完本書再回看它的章末總結，你會發現本書是它的工程口語版。
-- ⭐ **Sprott〈Lyapunov Exponents and Dimension of the Lorenz Attractor〉**（sprott.physics.wisc.edu/chaos/lorenzle.htm）—— 服務 ch11／ch13／ch14。勞侖次系統 Lyapunov 譜（≈+0.906, 0, −14.572）與維度 2.06（Kaplan–Yorke 2.062）的數值出處與算法。本書所有 Lorenz 數值的權威依據（landscape 2026-06 採用）。
+- ⭐ **Sprott〈Lyapunov Exponents and Dimension of the Lorenz Attractor〉**（sprott.physics.wisc.edu/chaos/lorenzle.htm）—— 服務 ch11／ch13／ch14。勞侖次系統 Lyapunov 譜（≈+0.906, 0, −14.572）與維度 2.06（Kaplan–Yorke 2.062）的數值出處與演算法。本書所有 Lorenz 數值的權威依據（2026-06 採用）。
 - ⭐ **Wolfram MathWorld〈Feigenbaum Constant〉**（mathworld.wolfram.com/FeigenbaumConstant.html）—— 服務 ch08。δ≈4.66920160910299、α≈2.5029 的權威數值與定義；要核對小數位、看 δ 與 α 各自鎖橫縱的正式定義，看這裡。
-- ⭐ **維基百科〈Logistic map〉**（en.wikipedia.org/wiki/Logistic_map）—— 脊椎式子的標準參考，服務 ch05／ch07／ch09／ch14。列齊分岔點 r₁=3、r₂≈3.4495、r₃≈3.5441、r₄≈3.5644、r∞≈3.57 與 r=4 全混沌，附互動分岔圖與 Lyapunov 曲線。守住一點：頁面對 period-3 窗口的 r 下標標號可能與本書倍週期序不同（陷阱 T8），數字本身一致。
+- ⭐ **維基百科〈Logistic map〉**（en.wikipedia.org/wiki/Logistic_map）—— 脊椎式子的標準參考，服務 ch05／ch07／ch09／ch14。列齊分岔點 r₁=3、r₂≈3.4495、r₃≈3.5441、r₄≈3.5644、r∞≈3.57 與 r=4 全混沌，附互動分岔圖與 Lyapunov 曲線。守住一點：頁面對 period-3 窗口的 r 下標標號可能與本書倍週期序不同，數字本身一致。
 - **Falconer《Fractal Geometry: Mathematical Foundations and Applications》**—— 服務 ch13。想看碎維度「直覺版」背後的嚴格定義（盒計數、Hausdorff、嚴格自相似時兩者相等），讀第 2–3 章。本書刻意略過的測度定義在這裡。
 - **Kantz & Schreiber《Nonlinear Time Series Analysis》（第 2 版, Cambridge）**—— 服務 ch17。從時間序列判別混沌的標準教科書，把「重建結構、估 λ」兩條線與替代資料法寫成可操作方法。讀「Phase space methods」與「Surrogate data」兩章。
 - **Theiler et al.〈Testing for nonlinearity in time series: the method of surrogate data〉（*Physica D* 58, 1992, 77–94）**—— 服務 ch17。替代資料法的奠基論文；ch17 陷阱「短資料＋相關雜訊會無中生有低維結構」與它的防禦，這篇講得最透徹。

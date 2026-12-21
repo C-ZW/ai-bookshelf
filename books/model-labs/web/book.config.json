@@ -3,8 +3,10 @@
   "ui_lang": "zh-TW",
   "title": "藍圖之外",
   "subtitle": "同一套 Transformer，八家大模型為何各擅勝場",
-  "footer": "內容基準 2026-06 ｜ 興趣・AI 模型產業的成因結構（非排行榜）",
+  "footer": "內容基準 2026-12 ｜ 興趣・AI 模型產業的成因結構（非排行榜）",
   "output": "index.html",
+  "inline_images": true,
+  "math": false,
   "groups": [
     { "title": "Part I — 共通底層（同一張藍圖）", "files": [
       "../book-src/ch01-same-blueprint.md",
@@ -39,12 +41,6 @@
       "../book-src/appendix-a-model-families.md",
       "../book-src/appendix-b-glossary.md",
       "../book-src/appendix-c-reading-map.md"
-    ] },
-    { "title": "內部文件（_meta）", "files": [
-      "../book-src/_meta/landscape-2026-06.md",
-      "../book-src/_meta/maintenance.md",
-      "../book-src/_meta/outline.md",
-      "../book-src/_meta/style-guide.md"
     ] }
   ]
 }

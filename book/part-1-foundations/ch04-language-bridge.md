@@ -38,7 +38,7 @@ K8s 控制面 / operator / 排程器      Go       （device plugin、Kueue、ll
 | package-lock.json | uv.lock | 一樣要進版控 |
 | node_modules/ | .venv/ | 概念不同：不是套件目錄，是一個隔離的直譯器環境；`uv run` 會自動幫你進對的環境 |
 | npx | uvx | 臨時跑一個 CLI 工具不污染環境 |
-| tsc + tsconfig.json | mypy 或 pyright | 靜態型別檢查器，**只在 CI/編輯器跑，runtime 不存在**；Astral 的 ty still in beta，目標 2026 年出 1.0（2026-06） |
+| tsc + tsconfig.json | mypy 或 pyright | 靜態型別檢查器，**只在 CI/編輯器跑，runtime 不存在**；Astral 的 ty 仍在 beta，目標 2026 年出 1.0（2026-06） |
 | eslint + prettier | **ruff** | 一個工具同時做 lint + format，也是 Astral/Rust 系 |
 | jest / vitest | pytest | fixture 機制比 jest 的 setup/teardown 強大，值得花一小時學 |
 | Express | Flask（上一代）/ FastAPI | 看到 Flask 教學可以直接跳過 |

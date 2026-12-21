@@ -117,7 +117,7 @@ Alex Graves 在 2013–2014 年做的工作，已經有了「可微分注意力�
 1. **「依相似度加權混合一塊記憶」這個想法，在被用來治翻譯瓶頸之前，已經先被用來造可微分的記憶體了。** 同一個機制，兩個動機。
 2. 這個「軟性內容定址的聯想記憶」視角，會在 ch18 整個翻回來——到時你會看到：注意力跟現代 Hopfield 網路（一種聯想記憶）是等價的。NTM 就是那條線的源頭，先記著。
 
-關於「誰最早發明 attention」，誠實的版本是這樣（照 landscape 的保守寫法，不選邊）：**Bahdanau 等人 2014 是「attention mechanism」這個詞在神經機器翻譯裡的正式確立者**；Graves 2013/2014 更早就用了可微分的注意力雛形但沒這樣命名；Jürgen Schmidhuber 則主張他 1990 年代初的早期工作（Fast Weight Programmers）更早。這是個沒有乾淨答案的歸屬爭議，本書的立場是：把 NMT 注意力的確立歸給 Bahdanau 2014，承認 Graves 的更早雛形與 Schmidhuber 的爭議，到此為止。
+關於「誰最早發明 attention」，誠實的版本是這樣（保守寫法，不選邊）：**Bahdanau 等人 2014 是「attention mechanism」這個詞在神經機器翻譯裡的正式確立者**；Graves 2013/2014 更早就用了可微分的注意力雛形但沒這樣命名；Jürgen Schmidhuber 則主張他 1990 年代初的早期工作（Fast Weight Programmers）更早。這是個沒有乾淨答案的歸屬爭議，本書的立場是：把 NMT 注意力的確立歸給 Bahdanau 2014，承認 Graves 的更早雛形與 Schmidhuber 的爭議，到此為止。
 
 ## 故障模式與直覺陷阱
 

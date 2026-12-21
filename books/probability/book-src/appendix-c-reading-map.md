@@ -1,6 +1,6 @@
 # 附錄 C — 延伸閱讀總地圖
 
-這份地圖把全書 23 章散落在各章末「延伸閱讀」的資源，連同 landscape 驗證過的經典論文，收成一張可以照著走的下山路線圖。你站在 ch23 的觀景台上，下面有三條岔路——**往嚴格**（把直覺補成證明）、**往應用**（把欣賞換成能算）、**往欣賞**（把驚嘆挖到底）。每條路線下的每一筆都附一句話：**為什麼值得讀、從哪一段切進去**。所有連結只收書中各章或 landscape 已標為查證過的；沒把握的明白標「（2026-06，未驗證）」。經典論文用「作者＋年份＋標題」記，不附可能失效的連結。
+這份地圖把全書 23 章散落在各章末「延伸閱讀」的資源，連同經查證的經典論文，收成一張可以照著走的下山路線圖。你站在 ch23 的觀景台上，下面有三條岔路——**往嚴格**（把直覺補成證明）、**往應用**（把欣賞換成能算）、**往欣賞**（把驚嘆挖到底）。每條路線下的每一筆都附一句話：**為什麼值得讀、從哪一段切進去**。所有連結只收書中各章已標為查證過的；沒把握的明白標「（2026-06，未驗證）」。經典論文用「作者＋年份＋標題」記，不附可能失效的連結。
 
 讀法建議：先看本附錄最後的「**如果只看三樣**」——那是給時間有限的你的最短路徑。三樣看完還想走遠，再回到三條路線裡挑。
 
@@ -30,18 +30,18 @@
 
 - **David Spiegelhalter,《The Art of Statistics》（中譯《統計，讓數字說話》）**——當代最會講「資料怎麼來的，比資料多大更重要」的統計學家之一。讀他談 sampling frame 那段（接 ch16 抽樣）。這本是「把統計用在真實資料、又保持誠實」的最佳單冊入門。
 
-- **Gerd Gigerenzer,《Calculated Risks》（中譯《如何不被數字騙》一類）**——把條件機率與 `P(A|B)≠P(B|A)` 的混淆講成日常決策災難（醫檢、法庭），用自然頻率法拆解（接 ch04、ch05）。原始論文是 **Gigerenzer & Hoffrage (1995),「How to Improve Bayesian Reasoning Without Instruction: Frequency Formats」, _Psychological Review_ 102(4):684–704**（照 landscape）——想看「把機率換成『1000 人中…』，貝氏直覺就回來」那組數字的出處讀它。
+- **Gerd Gigerenzer,《Calculated Risks》（中譯《如何不被數字騙》一類）**——把條件機率與 `P(A|B)≠P(B|A)` 的混淆講成日常決策災難（醫檢、法庭），用自然頻率法拆解（接 ch04、ch05）。原始論文是 **Gigerenzer & Hoffrage (1995),「How to Improve Bayesian Reasoning Without Instruction: Frequency Formats」, _Psychological Review_ 102(4):684–704**——想看「把機率換成『1000 人中…』，貝氏直覺就回來」那組數字的出處讀它。
 
 - **Judea Pearl & Dana Mackenzie,《The Book of Why》（中譯《因果革命》）**——本書「相關 ≠ 因果」只到「三條岔路＋隨機化直覺」為止（多變量與因果框架是全域不涵蓋的洞）。想正式地從資料推因果——confounder、do-演算、因果圖——這本是現代因果推論的科普入口（接 ch10、ch19）。
 
-- **複現危機的一手文獻（往應用者必讀的「反面教材」，全部照 landscape）**：
+- **複現危機的一手文獻（往應用者必讀的「反面教材」）**：
   - **Ioannidis (2005),「Why Most Published Research Findings Are False」, _PLoS Medicine_ 2(8):e124**——元科學的奠基文獻，核心論證就是你已經會算的貝氏篩檢題（接 ch05、ch19）。
   - **Simmons, Nelson & Simonsohn (2011),「False-Positive Psychology」, _Psychological Science_ 22(11):1359–1366**——「研究者自由度／p-hacking」一詞的出處，把名目 5% 假陽性推到最壞約 60% 的那篇模擬；末尾「六條揭露要求」就是解藥（接 ch18、ch19）。
   - **Open Science Collaboration (2015),「Estimating the Reproducibility of Psychological Science」, _Science_**——原研究 97% 顯著、複現僅約 36% 的那張散點圖（接 ch18、ch19）。
   - **Wasserstein & Lazar (2016),「ASA Statement on p-Values」, _The American Statistician_ 70(2):129–133**——學界正式承認「招牌數字一直被讀錯」的歷史文件，讀第 2、5 條（接 ch18、ch19）。
   - **「Before p<0.05 to Beyond p<0.05」（_The American Statistician_ 2018, tandfonline，已查證）**——把 0.05 的身世講清楚，治好「0.05 是物理常數」這個病（接 ch18）。
 
-- **信賴區間的誤讀（用之前先治病）**：**Hoekstra et al. (2014),「Robust misinterpretation of confidence intervals」, _Psychonomic Bulletin & Review_**——實測學生與研究者都系統性誤讀 CI 的經典研究。配 PMC「Continued misinterpretation of confidence intervals」（landscape 引）一起讀，把「為什麼這麼難改正」講透（接 ch17）。
+- **信賴區間的誤讀（用之前先治病）**：**Hoekstra et al. (2014),「Robust misinterpretation of confidence intervals」, _Psychonomic Bulletin & Review_**——實測學生與研究者都系統性誤讀 CI 的經典研究。配 PMC「Continued misinterpretation of confidence intervals」一起讀，把「為什麼這麼難改正」講透（接 ch17）。
 
 ---
 
@@ -61,7 +61,7 @@
 
 - **Tyler Vigen,《Spurious Correlations》（網站 tylervigen.com 與同名書，2026-06，已查證）**——那些 ρ>0.99 卻荒謬絕倫的配對（緬因州離婚率 vs 人造奶油）。當笑話讀，看完你對「相關係數高」會永久免疫（接 ch10）。
 
-- **悖論與謬誤的權威條目（精確陳述很重要，全部照 landscape）**：
+- **悖論與謬誤的權威條目（精確陳述很重要）**：
   - **Steve Selvin (1975) 的原始信＋vos Savant (1990-09-09, _Parade_) 專欄論戰**——蒙提霍爾「換可使勝率加倍」引來約一萬封來信（含許多博士）說她錯，但她對。看一群受訓過的人集體翻車的震撼（接 ch06）。
   - **Stanford Encyclopedia of Philosophy,「The St. Petersburg Paradox」**（plato.stanford.edu，已查證）——讀「Bernoulli's solution」一節，確認它是效用問題、不是算錯（接 ch08）。
   - **Miller & Sanjurjo (2018),「Surprised by the Hot Hand Fallacy?」, _Econometrica_**（已查證）——熱手 2018 翻案：去掉選擇偏差後，三十年「熱手是謬誤」的定論被推翻。這個轉折本身就是獨立的驚嘆點（接 ch13）。
@@ -70,7 +70,7 @@
 - **科學史單篇佳作**：
   - **John D. Cook,「How the central limit theorem began」（johndcook.com, 2010，已查證）**——棣美弗 1733 怎麼從算硬幣意外撞出常態（接 ch14）。
   - **Brian Hayes,「First Links in the Markov Chain」, _American Scientist_ (2013)**（已查證）——馬可夫鬥嘴故事寫得像偵探小說，讀「the war on free will」與奧涅金兩節（接 ch21）。
-  - **Brin & Page (1998),「The Anatomy of a Large-Scale Hypertextual Web Search Engine」**（照 landscape）——PageRank 原始論文，讀第 2.1 節隨機衝浪者與穩態（接 ch21）。
+  - **Brin & Page (1998),「The Anatomy of a Large-Scale Hypertextual Web Search Engine」**——PageRank 原始論文，讀第 2.1 節隨機衝浪者與穩態（接 ch21）。
 
 ---
 
@@ -108,4 +108,4 @@
 
 這條銜接最隱微也最迷人：信賴區間與 p 值的正確意義，骨子裡是一個**量詞結構**，跟 TLA+ 的 ∀∃ 是同一種思考。
 
-- **從 ch17（估計與信賴區間）接過去最順**。「95% 信賴區間」的正確意義是頻率派的量詞陳述：**對所有真值**，用這套程序反覆抽樣，**存在 95% 的比例**會涵蓋真值（Neyman 1937，照 landscape）——它說的是「**製造區間這個程序**的長期涵蓋率」，不是「**這一條**區間」的機率。這個「∀真值・程序保證涵蓋率」的結構，跟 TLA+ 用 ∀∃ 量詞刻畫「所有執行路徑都滿足某性質」是同構的對抗式思考：你不是斷言某個個案，而是斷言一個程序對所有情況的保證。ch18 的 p 值（「假設 H₀，看資料有多極端」的反證法結構）同理——兩者都是「先固定一個全稱假設，再量化證據」，與形式化方法「先寫不變量、再驗所有狀態」是同一種腦袋。讀完本書 ch17、ch18，再去《把系統寫成定理》看 ∀∃ 怎麼把「正確性」變成可驗證的斷言，你會對「精確地說『我有多確定』」這件事有立體的體感。
+- **從 ch17（估計與信賴區間）接過去最順**。「95% 信賴區間」的正確意義是頻率派的量詞陳述：**對所有真值**，用這套程序反覆抽樣，**存在 95% 的比例**會涵蓋真值（Neyman 1937）——它說的是「**製造區間這個程序**的長期涵蓋率」，不是「**這一條**區間」的機率。這個「∀真值・程序保證涵蓋率」的結構，跟 TLA+ 用 ∀∃ 量詞刻畫「所有執行路徑都滿足某性質」是同構的對抗式思考：你不是斷言某個個案，而是斷言一個程序對所有情況的保證。ch18 的 p 值（「假設 H₀，看資料有多極端」的反證法結構）同理——兩者都是「先固定一個全稱假設，再量化證據」，與形式化方法「先寫不變量、再驗所有狀態」是同一種腦袋。讀完本書 ch17、ch18，再去《把系統寫成定理》看 ∀∃ 怎麼把「正確性」變成可驗證的斷言，你會對「精確地說『我有多確定』」這件事有立體的體感。

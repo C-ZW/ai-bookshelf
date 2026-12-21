@@ -4,7 +4,7 @@
 >
 > 「首見章」指的是該詞**被定義、被解釋**的那一章，**不是它在 ch01 的全書路線圖或某章章名裡被提前點名的地方**。所以像 TPU、資料牆、推理模型這些詞，雖然在 ch01 的地圖裡早早露過臉，這裡仍標它真正落地、講透的那一章。定義刻意寫得長一點，因為本書的驗收靠「講得出口」。
 >
-> 按主題分區（架構／訓練與對齊／推理／評測／算力·基礎設施／資料／可解釋性·安全／本書框架），求好掃。時效性事實（版本、價格、硬體數字、排名）一律以正文與 `_meta/landscape-2026-06.md` 為準、標「截至 2026-06」；本表只收**穩定的概念定義**。
+> 按主題分區（架構／訓練與對齊／推理／評測／算力·基礎設施／資料／可解釋性·安全／本書框架），求好掃。時效性事實（版本、價格、硬體數字、排名）一律以正文最新基準為準、標「截至 2026-12」；本表只收**穩定的概念定義**。
 
 ## 架構（同一張藍圖的零件）
 
@@ -16,7 +16,7 @@
 | RoPE | 旋轉位置編碼（Rotary Position Embedding） | 靠旋轉 Q/K 向量來編碼「字在第幾個位置」，是支撐長上下文的近乎通用標配（Llama、Qwen、Mistral、Gemma 都用）。 | ch01 |
 | GQA | 分組查詢注意力（Grouped-Query Attention） | 讓多個查詢頭共用同一份 KV，把 KV cache 砍小、推論加快；是 2025 年以來的**預設**效率招。 | ch01 |
 | MLA | 多頭潛在注意力（Multi-head Latent Attention） | 把 KV 壓進低維潛在空間，KV cache 砍得比 GQA 更兇——DeepSeek 的招牌（V2 起）。「MLA 就是 DeepSeek 的 cache library」。 | ch11 |
-| MoE | 混合專家（Mixture-of-Experts） | 把前饋層拆成很多「專家」子網路，每個 token 只走其中幾個：**總參數巨大、實際算的很少**。DeepSeek、Mistral、Qwen、Llama 4、Grok 5（宣稱）都愛用。 | ch01 |
+| MoE | 混合專家（Mixture-of-Experts） | 把前饋層拆成很多「專家」子網路，每個 token 只走其中幾個：**總參數巨大、實際算的很少**。DeepSeek、Mistral、Qwen、Llama 4、Muse Spark Open 等都愛用。 | ch01 |
 | MTP | 多 token 預測（Multi-Token Prediction） | 訓練時一次預測未來好幾個 token，把學習訊號變得更密——DeepSeek-V3 用的效率招之一。 | ch11 |
 | FP8 | FP8（8 位元浮點訓練） | 用更省的 8 位元浮點數做訓練計算，記憶體與算力都更省；DeepSeek-V3 在算力被卡的處境下靠它擠效率。 | ch11 |
 | KV cache | KV 快取 | 推論時把已算過的 Key/Value 存下來、避免重算的記憶體；它越胖、長上下文與大模型的服務越貴。讀者已從 AI Infra 書熟悉——本書只當錨點，GQA/MLA 都是在省它。 | ch01 |
@@ -34,14 +34,14 @@
 | RLAIF | AI 回饋強化學習（RL from AI Feedback） | 把 RLHF 裡大量的「人」換成「AI 照一份原則自評」，省掉昂貴的人工標註——Anthropic 的 Constitutional AI 的引擎。 | ch07 |
 | Constitutional AI | 憲法式 AI | Anthropic（Bai et al., 2022）的招牌：先寫一份「憲法」，讓模型照憲法**自我批評、自我修正**自己的回答（「給憲法→照鏡子→改」的迴路），把對齊變成可規模化的工程。 | ch07 |
 | RLVR | 可驗證獎勵的強化學習（RL from Verifiable Rewards） | 丟掉學出來的 reward model，改用**客觀訊號**當獎勵（答案對不對？程式能不能編譯？）。只在「可驗證領域」站得住，所以推理時代偏愛數學與程式碼。 | ch14 |
-| GRPO | 群組相對策略最佳化（Group Relative Policy Optimization） | DeepSeek 的 RL 算法（DeepSeekMath 起，用於 R1）：**砍掉 critic／reward model**，改用一群樣本互相比較來打分，省記憶體。「GRPO 就是他們那次砍掉中間服務」。 | ch11 |
+| GRPO | 群組相對策略最佳化（Group Relative Policy Optimization） | DeepSeek 的 RL 演算法（DeepSeekMath 起，用於 R1）：**砍掉 critic／reward model**，改用一群樣本互相比較來打分，省記憶體。「GRPO 就是他們那次砍掉中間服務」。 | ch11 |
 | distillation | 蒸餾 | 拿一個強模型的輸出去訓練另一個模型，把能力「萃取」過去。是全書「收斂壓力」的主力機制之一：權重一開放、行為一外洩，就會被人拿去當蒸餾的老師——配方藏得住、行為藏不住。 | ch03 |
 
 ## 推理（o1 之後的範式轉移）
 
 | English | 中文（台灣） | 一句話定義 | 首見章 |
 |---|---|---|---|
-| reasoning model | 推理模型 | 回答前先「想」一段、而且**越想越聰明**的模型（OpenAI o1，2024 末開頭）。兩個範式轉移：監督式→RL、以及把算力砸在**推論期**而非只在訓練期。截至 2026-06 已是桌面門檻、非差異化。 | ch14 |
+| reasoning model | 推理模型 | 回答前先「想」一段、而且**越想越聰明**的模型（OpenAI o1，2024 末開頭）。兩個範式轉移：監督式→RL、以及把算力砸在**推論期**而非只在訓練期。截至 2026-12 已收編進各家統一旗艦的思考深度旋鈕、成為桌面門檻。 | ch14 |
 | test-time compute | 推論期算力（test-time / 思考期算力） | 「想久一點＝更聰明」：在回答時多花算力做隱性搜尋換更好結果。對應你「給一個 job 更多 CPU 時間換更好結果」的延遲換品質取捨。 | ch14 |
 | chain-of-thought | 思維鏈（CoT） | 讓模型把推理過程一步步寫出來再給答案；o1 用 RL 在 CoT 上做隱性搜尋，用「最後答案對不對」當訊號獎勵有效的思路。 | ch14 |
 
@@ -49,18 +49,20 @@
 
 | English | 中文（台灣） | 一句話定義 | 首見章 |
 |---|---|---|---|
-| benchmark | 基準測試 | 量模型某種能力的標準化測驗（MMLU-Pro、GPQA、SWE-bench、AIME、LMArena…）。本書的核心警告：單一數字會騙人，要分任務、看分布、三類交叉驗證。 | ch04 |
+| benchmark | 基準測試 | 量模型某種能力的標準化測驗（SWE-bench Pro、Terminal-Bench、ARC-AGI、HLE-Rolling、`arena.ai`…）。本書的核心警告：單一數字會騙人，要分任務、看分布、三類交叉驗證。 | ch04 |
 | contamination | （資料）污染 | benchmark 的題目漏進了訓練資料，模型是**背答案**而不是**推理**，分數虛高。對應你看壓測報告時「這個漂亮數字是不是作弊來的」的警覺。 | ch04 |
-| saturation | 飽和 | 頂尖模型在某個 benchmark 上擠成一團、分不出高下（截至 2026-06，MMLU-Pro 擠在 88–94%、GPQA 約 94%）——分數還在動，但已經量不出真差距。 | ch04 |
-| open-weight vs open-source | 開放權重 vs 開源 | **必須拆穿的字**：絕大多數被叫「開源」的前沿模型其實只到「開放權重」——給你 binary（權重）能下載自部署，但**不給食譜**（訓練資料配比、訓練碼多半不公開），授權常有 MAU／地區限制。真·OSI 全開（如 OLMo）少之又少。 | ch13 |
+| saturation | 飽和 | 頂尖模型在某個 benchmark 上擠成一團、分不出高下（截至 2026-12，MMLU-Pro 與 GPQA Diamond 達 ~95–96%、SWE-bench Verified 更已於 2026-02 因洩漏與缺陷退役）——分數還在動，但已經量不出真差距。 | ch04 |
+| open-weight vs open-source | 開放權重 vs 開源 | **必須拆穿的字**：絕大多數被叫「開源」的前沿模型其實只到「開放權重」——給你 binary（權重）能下載自部署，但**不給食譜**（訓練資料配比、訓練碼多半不公開），授權常有 MAU／地區／反 MaaS 轉售限制。真·OSI 全開（如 OLMo）少之又少。 | ch13 |
+| tiered open-weight licensing | 分級開放權重授權 | 2026 下半年開放陣營的策略收斂：中小尺寸維持 Apache 2.0 換取開發者生態，大型旗艦則加上防第三方 MaaS 轉售的自訂條款（如 Mistral Ecosystem License、Muse Model License）或直接轉為閉源 API 獨占（如 Qwen4-Max）。 | ch20 |
 
 ## 算力·基礎設施（能不能養出某類模型的硬約束）
 
 | English | 中文（台灣） | 一句話定義 | 首見章 |
 |---|---|---|---|
-| TPU | 張量處理器（Tensor Processing Unit） | Google 自研的訓練／推論晶片（Ironwood＝TPU v7）。**垂直整合**（模型工程師和晶片工程師同桌設計）讓長序列訓練／服務成本可控——本書「Google 長上下文強」那條因果鏈的源頭。 | ch06 |
-| Trainium | Trainium（AWS 自研晶片） | Amazon 自研的訓練晶片；Anthropic 主力算力（Project Rainier，搭配 Google TPU）。代表「不自研矽、也不主押 Nvidia」的第三條路——分散風險，但缺最底層協同設計紅利。 | ch07 |
-| Colossus | Colossus（xAI 超級叢集） | xAI 在 Memphis 自建的超大 GPU 叢集（報導 ~55.5 萬顆、~2GW⚠️，數字為 Musk／媒體自述、快速變動）。真正的故事是**速度**：從零到頂級叢集快得驚人，把「建叢集的時間」變成競爭武器。 | ch10 |
+| TPU | 張量處理器（Tensor Processing Unit） | Google 自研的訓練／推論晶片（v7 Ironwood、v8 8t/8i/8i Max）。**垂直整合**（模型工程師和晶片工程師同桌設計）讓長序列訓練／服務成本可控；2026 下半年起打破只供內部傳統、開始外售機櫃並開源 TorchTPU。 | ch06 |
+| TorchTPU | TorchTPU（PyTorch-TPU 橋接層） | Google 與 Meta 於 2026-10 聯合開源的軟體層，讓 PyTorch 工作負載能原生跑在 Google TPU 上，大幅降低遷移門檻，支撐 Google 外售 TPU 機櫃與多雲生態擴張。 | ch20 |
+| Trainium | Trainium（AWS 自研晶片） | Amazon 自研的訓練晶片（Trainium3／3SR）；Anthropic 主力算力（Project Rainier，搭配 Google TPU 與租用 xAI Colossus 1）。代表「不自研矽、也不主押單一供應商」的多雲分散策略。 | ch07 |
+| Colossus | Colossus（xAI 超級叢集） | xAI 在 Memphis 一帶自建的超大 GPU 叢集（Colossus 1 甚至出租逾 22 萬卡給對手 Anthropic；Colossus 2 報導擴張至 ~55.5 萬顆級⚠️，數字為自述且面臨環保訴訟）。真正的故事是**速度**：把「建叢集的時間」變成武器。 | ch10 |
 
 ## 資料（最不透明、卻可能最有決定性的一格）
 
@@ -74,8 +76,11 @@
 
 | English | 中文（台灣） | 一句話定義 | 首見章 |
 |---|---|---|---|
-| sparse autoencoder | 稀疏自編碼器（SAE） | 用一個輔助小網路，把「一個神經元同時管很多無關概念（多義性）」那團糊訊號，拆解成一個個只對應**單一概念**的「特徵（feature）」（如「金門大橋」「諂媚」各一個）。Anthropic 2024 從 Claude 3 Sonnet 抽出數百萬個。 | ch07 |
-| interpretability | 可解釋性 | 「模型的神經科學」：訓練完的權重連造它的人都不全懂，可解釋性就是拿探針去戳這個黑箱、找出 feature／circuit。對應你對黑箱系統做 observability 的直覺；目前還很早期。 | ch19 |
+| sparse autoencoder | 稀疏自編碼器（SAE） | 用一個輔助小網路，把「一個神經元同時管很多無關概念（多義性）」那團糊訊號，拆解成一個個只對應**單一概念**的「特徵（feature）」（如「金門大橋」「諂媚」）。2026 年評測（*SAEBench* 等）顯示線性探針在安全／OOD 任務上常追平或打敗 SAE，暴露出其攤提缺口。 | ch07 |
+| interpretability | 可解釋性 | 「模型的神經科學」：訓練完的權重連造它的人都不全懂，可解釋性就是拿探針去戳這個黑箱、找出 feature／circuit。對應你對黑箱系統做 observability 的直覺；截至 2026-12 仍在快速試錯換代。 | ch19 |
+| Jacobian Lens / Global Workspace | Jacobian 透鏡／全域工作區 | Gurnee 等人（Anthropic, 2026-07）提出的可解釋性方法：透過計算路徑敏感度分析，揭示模型內部存在容量受限的「廣播工作區」用於無聲推理，並探索藉此偵測未說出口的不對齊意圖。 | ch19 |
+| Natural Language Autoencoder | 自然語言自編碼器（NLA） | Anthropic 於 2026 年底推進的新可解釋性路線：直接將神經網路內部活化編解碼為自然語言描述，試圖繞過人工為數百萬個 SAE 特徵逐一命名的瓶頸。 | ch19 |
+| Cyber Verification Program (CVP) | 網路安全驗證計畫（CVP） | Anthropic 於 2026-10 推出的三級審查存取架構（Defense / Red Team / Specialized Access，由 Project Glasswing 演變而來），在 2026-06 緊急出口管制風波後，用來分級管制高風險網安模型能力（如 Mythos 5.2）。 | ch07 |
 
 ## 本書框架（ch03 定調、每章回收的那把尺）
 

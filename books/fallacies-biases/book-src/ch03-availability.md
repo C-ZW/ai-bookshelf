@@ -108,7 +108,7 @@ Lichtenstein、Slovic、Fischhoff、Layman 與 Combs 在 1978 年的〈Judged Fr
         媒體 + 戲劇性 + 近期 把「好想起來」推高，但不動真實頻率
 ```
 
-> **可得性捷思整體上是個相對站得住的現象**（2026-06；它的核心——好提取的被判更頻繁——在許多脈絡反覆出現，不像本書後面要打折的 power posing、社會促發那批在再現性危機裡塌掉的效果）。但要誠實 hedge 兩點：(1) 上面那些**具體死因的高低估比例是 1978 年某次研究在某個樣本上的數字**，不是恆定常數，媒體環境變了數字也會變；(2) 風險知覺其實是「可得性」和「情緒（affect）」兩條路一起作用，學界對哪條主導仍有討論。我引用方向（生動的被高估）而不押死任一個百分比。
+> **可得性捷思整體上是個相對站得住的現象**（2026-06；它的核心——好提取的被判更頻繁——在許多脈絡反覆出現，不像本書後面要打折的 power posing、社會促發那批在再現性危機裡塌掉的效果）。但要誠實保留兩點分寸：(1) 上面那些**具體死因的高低估比例是 1978 年某次研究在某個樣本上的數字**，不是恆定常數，媒體環境變了數字也會變；(2) 風險知覺其實是「可得性」和「情緒（affect）」兩條路一起作用，學界對哪條主導仍有討論。我引用方向（生動的被高估）而不押死任一個百分比。
 
 注意這個偏差方向對你 on-call 的意義：**你最怕的故障類型，往往是上次最痛、最戲劇的那種，而不是統計上最常發生的那種。** 連線池爆掉很戲劇（半夜、全站、被 call 醒），慢查詢累積很安靜（P99 慢慢爬、沒人被吵醒）。於是你的注意力、你的監控告警、你補的 runbook，都不成比例地偏向「戲劇型故障」，冷落了「安靜但更頻繁」的那類。這不是你不專業——這是可得性捷思在替你排優先序，而你沒發現。
 
@@ -217,6 +217,6 @@ Lichtenstein、Slovic、Fischhoff、Layman 與 Combs 在 1978 年的〈Judged Fr
 
 - Tversky, A. & Kahneman, D. (1973).〈Availability: A Heuristic for Judging Frequency and Probability〉，*Cognitive Psychology* 5:207–232。可得性捷思的原始論文；讀它的字母題與「想像難易度」實驗段落，看機制怎麼被乾淨地分離出來。
 - Tversky, A. & Kahneman, D. (1974).〈Judgment under Uncertainty: Heuristics and Biases〉，*Science* 185:1124–1131（https://www.science.org/doi/10.1126/science.185.4157.1124）。三捷思總綱，可得性是其中第一個；一篇就看完三大捷思的骨架（也是 ch02、ch04 的共同底本）。
-- Lichtenstein, S. et al. (1978).〈Judged Frequency of Lethal Events〉，*Journal of Experimental Psychology: Human Learning and Memory*。死因頻率高低估的經典資料來源；讀它對「被報導 vs 真實頻率」落差的呈現，但記得那些百分比是 1978 年某次研究的數字、需 hedge。
+- Lichtenstein, S. et al. (1978).〈Judged Frequency of Lethal Events〉，*Journal of Experimental Psychology: Human Learning and Memory*。死因頻率高低估的經典資料來源；讀它對「被報導 vs 真實頻率」落差的呈現，但記得那些百分比是 1978 年某次研究的數字，不宜當成恆定常數。
 - 《馴服隨機》談基率與條件機率。本章只講「為何直覺把頻率估偏」，**頻率與機率到底怎麼算、基率怎麼進貝氏更新**指向它（本書 ch10 基率忽視會接上這條線，把可得性與代表性的翻車匯流到機率脈絡）。
 - 維基百科「Availability heuristic」條目（https://en.wikipedia.org/wiki/Availability_heuristic）。當作交叉查證的起點而非終點；條目裡的風險知覺例子要對照原始研究與時點看，別當定論。

@@ -93,6 +93,8 @@ tail latency 指延遲分布的尾端——p99、p999、最大值，而非平均
 
 **worked example（fan-out 放大）**：搜尋頁向 50 個分片並行查、等齊才回。單分片 p99 = 100 ms、中位數 = 10 ms。整體碰到「至少一個分片落在它自己 p99 尾巴」的機率 = 1−0.99^50 ≈ **39.5%**——意思是約四成的搜尋請求端到端 ≥100 ms，儘管單分片中位數只有 10 ms。加上 hedged requests（過了 30 ms 還沒回就對沖到副本），把單分片有效 p99 從 100 ms 壓到約 35 ms，整體「至少一慢」的尾巴隨之大幅收斂——代價是約多打了百分之幾的查詢量到副本上。
 
+![Fan-out 尾巴放大：並行呼叫 N 個後端時至少碰到一次慢請求的機率](figures/fig03-fanout-tail.png)
+
 ### 何時需要
 
 - **需要**：高 fan-out 的讀路徑（搜尋、聚合、儀表板）；對 p99/p999 有硬 SLO；使用者一次操作串接多個服務（尾巴沿路徑放大）；後端有多副本可供對沖。
@@ -241,7 +243,7 @@ N+1 查詢是：取一份清單花 1 次查詢（拿到 N 個項目），接著�
 | 公式定池大小（`(cores×2)+spindle`） | 吞吐接近 DB 上限、避免內部排隊 | 直連 DB 的服務 | 是起點不是終點，須用負載測試校正；用 DB 實體核心數，不是應用核心數 |
 | 短 `connectionTimeout`（1–5 s） | 池滿時快速失敗、不堆積 | 線上同步請求 | 太短在正常尖峰誤殺；要配合 max 池大小與監控一起調 |
 | `maxLifetime` < DB/FW 閒置超時 | 避免用到已被對端默默關掉的死連線 | 有 idle timeout 的 DB/中間設備 | 設太短頻繁重建連線（握手成本）；要比下游 timeout 略小留餘裕 |
-| PgBouncer transaction 模式 | 上千客戶端收斂成數十 DB 連線 | 多實例/serverless、短交易 | session 狀態（prepared statement/advisory lock/temp table）不跨交易保留，ORM 預設要相容調整 |
+| PgBouncer transaction 模式 | 上千用戶端收斂成數十 DB 連線 | 多實例/serverless、短交易 | session 狀態（prepared statement/advisory lock/temp table）不跨交易保留，ORM 預設要相容調整 |
 | 連線池指標監控 | 提早發現耗盡/等待/泄漏 | 所有用池的服務 | 沒有 waiting/timeout 指標等於盲調；只看 CPU 看不到池問題 |
 
 **worked example（池大小撞穿 DB）**：應用每實例 HikariCP `maximumPoolSize=20`，autoscale 從 5 個實例擴到 30。DB 的 `max_connections=200`。直連時 DB 看到的連線 = 20 × 30 = **600**，遠超 200——新連線被拒、應用端報「too many connections」、整片掛掉，而且這發生在「流量大到要擴容」的最糟時刻。兩個修法：(a) 把每實例池調到符合 `(cores×2)+spindle`——若 DB 是 8 核 SSD，最佳並行查詢約 `(8×2)+1=17`，那麼**全體**實例共享的有效並發應接近 17 而非 600，逐實例池該設得很小（如 2–4）並前置 pooler；(b) 擺 PgBouncer，應用端開 600 條到 PgBouncer，PgBouncer 用 transaction 模式把對 DB 的實際連線壓在 `default_pool_size`（如 20）內。多實例/serverless 幾乎一定要走 (b)。

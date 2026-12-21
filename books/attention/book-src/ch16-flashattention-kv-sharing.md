@@ -207,7 +207,7 @@ FlashAttention 省的是「算注意力時的搬運」。還有一條正交的�
 
 先講動機。ch08 講過多頭注意力：把 d_model 切成 h 顆頭，每顆頭**各有**自己的 W_Q、W_K、W_V。在自迴歸生成時（ch11 的因果模型），為了不每寫一個 token 都重算過去所有 token 的 K/V，會把已算的 K/V **快取**起來（這就是 KV cache，深度指向《從後端到 AI Infra》ch05）。問題來了：**每顆頭各存一份 K/V**，h=8 顆頭就是 8 份 K、8 份 V。序列一長、batch 一大，這份快取會吃掉大量記憶體與頻寬——而每生成一個 token 都要把整份 KV cache 從 HBM 讀一遍，這又是個 memory-bound 的痛。
 
-橋接你的直覺：這就像你有 8 個 worker，每個都各自存一份**幾乎一樣**的 routing table。一個自然的念頭是——能不能讓它們**共用**一份？KV 共享就是這個念頭的三個版本（2026-06 查證，皆照 landscape §4）：
+橋接你的直覺：這就像你有 8 個 worker，每個都各自存一份**幾乎一樣**的 routing table。一個自然的念頭是——能不能讓它們**共用**一份？KV 共享就是這個念頭的三個版本（2026-06 查證）：
 
 ```text
 方案    Q 的頭     K/V 的頭            共享什麼            省什麼            代價
@@ -222,7 +222,11 @@ MLA     h 顆       低秩潛在向量         壓成低維再用時還原    KV
 
 - **MQA（Multi-Query Attention，Shazeer 2019，arXiv 1911.02150）**：最激進。所有 Q 頭**共享同一份** K/V。h=8 顆頭原本要存 8 份 K/V，現在只存 1 份——KV cache 直接砍到 1/8。代價是所有頭被迫用同一組 key/value，表達力受限（不同頭原本能看不同子空間的 key，現在 key 都一樣了）。
 - **GQA（Grouped-Query Attention，Ainslie et al. 2023，arXiv 2305.13245）**：折衷。把 h 顆 Q 頭分成 g 組，**每組共享一份** K/V（g=1 退化成 MQA、g=h 退化成 MHA）。它在「省記憶體」和「保表達力」之間給了一個可調的旋鈕，品質接近 MHA、速度接近 MQA——**Llama 2/3、Mistral、Qwen2 等廣泛採用**（2026-06 查證），是目前開源 LLM 的主流選擇。
-- **MLA（Multi-Head Latent Attention，DeepSeek 開創，DeepSeek-V2 2024 起）**：另闢蹊徑。不是「共享頭」，而是把 K/V **壓到一個低秩的潛在向量（latent vector）**存起來，用的時候再投影還原。KV cache 比 GQA 還省（landscape §4：DeepSeek 報每 token KV ~70 KB，對比 Llama-3.1-405B 約 516 KB）。低秩壓縮的直覺接《矩陣是動詞》的 SVD/低秩（ch19–20）——一個矩陣的「主要資訊」常能用遠少的維度近似裝下。
+- **MLA（Multi-Head Latent Attention，DeepSeek 開創，DeepSeek-V2 2024 起）**：另闢蹊徑。不是「共享頭」，而是把 K/V **壓到一個低秩的潛在向量（latent vector）**存起來，用的時候再投影還原。KV cache 比 GQA 還省（DeepSeek 報每 token KV ~70 KB，對比 Llama-3.1-405B 約 516 KB）。低秩壓縮的直覺接《矩陣是動詞》的 SVD/低秩（ch19–20）——一個矩陣的「主要資訊」常能用遠少的維度近似裝下。
+
+![KV Cache 記憶體成長：MHA / GQA / MQA / MLA](figures/fig16-kv-cache.png)
+
+*圖：單一請求（batch=1, FP16）下，MHA、GQA、MQA 與 MLA 的 KV Cache 用量隨序列長度線性成長（對數座標）。以 Llama-3.1-405B（GQA 約 516 KB/token）與 DeepSeek MLA（約 70 KB/token）為基準。*
 
 三者的共同點，正好回扣三步骨架：它們**都沒動「打分→正規化→混合」的算法**，動的是「**K/V 這份資料怎麼存、幾顆頭共用一份**」。打分還是 q·k、正規化還是 softmax、混合還是加權 value——只是參與打分的那些 key、被混合的那些 value，背後共用了同一份儲存。
 
@@ -246,7 +250,7 @@ MLA     h 顆       低秩潛在向量         壓成低維再用時還原    KV
   • roofline、prefill/decode 分離、量化、batching（ch02/ch06/ch07）
 ```
 
-你只要記得：**本章給你的是「為什麼這些招數有效」的原理直覺；「怎麼在真實硬體上把它們榨到極致」是另一本書的工程深度。** 看到自己想問「那 H100 上到底跑多快」，就是該翻過去的信號（FlashAttention-3 在 Hopper 上的具體 TFLOPs 數字 landscape §4 有記、本書不展開）。
+你只要記得：**本章給你的是「為什麼這些招數有效」的原理直覺；「怎麼在真實硬體上把它們榨到極致」是另一本書的工程深度。** 看到自己想問「那 H100 上到底跑多快」，就是該翻過去的信號（本書不展開 Hopper 上的具體 TFLOPs 數字）。
 
 ## 故障模式與直覺陷阱
 

@@ -15,9 +15,9 @@ purpose: 本書時效性事實基準。章節遇到版本/語意/狀態類事實
 
 ## 1. Amazon SQS — 投遞語意與上限
 
-**結論：** Standard queue 為 at-least-once delivery、可能 duplicates、best-effort ordering；FIFO queue 在 5 分鐘 deduplication window 內提供 exactly-once processing、strict ordering。Visibility timeout 預設 30s、最大 12h、最小 0s；DLQ 支援；message retention 預設 4 天、最小 60s、最大 14 天（1,209,600s）。FIFO 預設吞吐為每 partition 每秒 300 非批次／3,000 批次；high throughput mode 在主要 region 可達約 70,000 messages/s（批次，region-dependent）。
+**結論：** Standard queue 為 at-least-once delivery、可能 duplicates、best-effort ordering；FIFO queue 在 5 分鐘 deduplication window 內提供 exactly-once processing、strict ordering。Visibility timeout 預設 30s、最大 12h、最小 0s；DLQ 支援；message retention 預設 4 天、最小 60s、最大 14 天（1,209,600s）。FIFO 預設吞吐為整條佇列共用每 API action 每秒 300 非批次／3,000 批次；開啟 high throughput mode（`FifoThroughputLimit=perMessageGroupId`）後，每 message group／partition 各自 300／3,000，主要 region（us-east-1／us-west-2／eu-west-1）非批次即可達約 70,000 messages/s、含批次更高（region-dependent）。
 
-⚠️ **老化事實（需更正）：** SQS 單則訊息上限現為 **1 MiB（1,048,576 bytes）**，不是常被記得的 256 KB。**年份校正（2026-06-21，兩來源確認，原稿誤記 2022）**：256 KB 上限存在很久，AWS 於 **2025-08-04** 才把單則上限提升到 1 MiB（來源：AWS what's-new 公告＋多家同日第三方報導）。對讀者（2019–2024 在職）而言「256 KB」在當年是**正確**的，是世界 2025 才變——這是一個「記憶當年沒錯、世界後來變了」型的老化事實，不是「你一直記錯」。超過上限用 Extended Client Library 把 payload 放 S3、最大 **2 GB**。high throughput FIFO 的精確 TPS 隨 region 變動，引用時宜標「最高約 70,000 msg/s（批次，主要 region），region-dependent」而非單一全域數字。
+⚠️ **老化事實（需更正）：** SQS 單則訊息上限現為 **1 MiB（1,048,576 bytes）**，不是常被記得的 256 KB。**年份校正（2026-06-21，兩來源確認，原稿誤記 2022）**：256 KB 上限存在很久，AWS 於 **2025-08-04** 才把單則上限提升到 1 MiB（來源：AWS what's-new 公告＋多家同日第三方報導）。對讀者（2019–2024 在職）而言「256 KB」在當年是**正確**的，是世界 2025 才變——這是一個「記憶當年沒錯、世界後來變了」型的老化事實，不是「你一直記錯」。超過上限用 Extended Client Library 把 payload 放 S3、最大 **2 GB**。high throughput FIFO 的精確 TPS 隨 region 變動，引用時宜標「主要 region 非批次即可達約 70,000 msg/s、含批次更高（region-dependent）」而非單一全域數字。
 
 **來源：**
 - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
@@ -244,7 +244,7 @@ Valkey fork：由 Linux Foundation 主導、2024 自 **Redis 7.2.4** fork、採 
 
 ## 18. AWS ALB vs API Gateway
 
-**結論：** **ALB**（L7 load balancer）以 target groups 為核心、支援 host/path/header-based routing，但不做 per-request request/response transformation、原生 auth 有限（OIDC/Cognito listener auth 可、但非 per-request fine-grained）、無原生 throttling（需搭 WAF 做 rate limiting）；成本走 LCU 模型，高吞吐下較便宜、延遲較低。**API Gateway** 提供 throttling（REST API 帳號預設約 10,000 RPS burst / 5,000 RPS steady-state per region）、auth（JWT / Lambda authorizers / IAM）、request transformation、usage plans，整體較貴。**HTTP API vs REST API**：HTTP API 較新、約便宜 70%、延遲較低、支援 JWT authorizer，但缺 VTL mapping templates、usage plans、API keys、private endpoints 等；REST API 功能最完整。經驗法則：需 VTL transform / usage plans / API keys → REST API；只要便宜快速 proxy + 簡單 JWT auth → HTTP API；純 L7 routing 到容器/EC2 且不需 per-request auth/transform → ALB。
+**結論：** **ALB**（L7 load balancer）以 target groups 為核心、支援 host/path/header-based routing，但不做 per-request request/response transformation、原生 auth 有限（OIDC/Cognito listener auth 可、但非 per-request fine-grained）、無原生 throttling（需搭 WAF 做 rate limiting）；成本走 LCU 模型，高吞吐下較便宜、延遲較低。**API Gateway** 提供 throttling（REST API 帳號預設約 10,000 RPS steady-state / 5,000 RPS burst per region）、auth（JWT / Lambda authorizers / IAM）、request transformation、usage plans，整體較貴。**HTTP API vs REST API**：HTTP API 較新、約便宜 70%、延遲較低、支援 JWT authorizer，但缺 VTL mapping templates、usage plans、API keys、private endpoints 等；REST API 功能最完整。經驗法則：需 VTL transform / usage plans / API keys → REST API；只要便宜快速 proxy + 簡單 JWT auth → HTTP API；純 L7 routing 到容器/EC2 且不需 per-request auth/transform → ALB。
 
 **來源：**
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
@@ -324,7 +324,7 @@ Valkey fork：由 Linux Foundation 主導、2024 自 **Redis 7.2.4** fork、採 
 以下項目未能從一手官方來源逐字鎖定，或本質上會隨時間漂移，下次掃描（review_after_days 到期）時優先複查：
 
 1. **SQS synchronous payload 6 MB** — 多來源一致但 AWS Lambda agent 未逐字 fetch quotas 頁；高可信，建議直接 fetch Lambda quotas 頁定錨。（註：6 MB 屬 Lambda sync invoke 限制，非 SQS 本身。）
-2. **high throughput FIFO 的精確 TPS** — AWS 以「per API request TPS / per-partition 3,000 批次」表述、無單一全域數字；「約 70,000 msg/s（批次，主要 region）」為 region-dependent，引用須標 region。
+2. **high throughput FIFO 的精確 TPS** — AWS 以「per API request TPS / per message group（partition）300 非批次／3,000 批次」表述、無單一全域數字；主要 region（us-east-1／us-west-2／eu-west-1）非批次即可達約 70,000 msg/s、含批次更高（region-dependent），引用須標 region。
 3. **Valkey distro 精確版本號**（Fedora 42／Ubuntu 26.04／Debian 13 等）與廠商效能宣稱（快 8%／省 20%／AWS 已遷數百萬節點）— 多來自部落格而非官方逐一公告；建議概括陳述，勿綁死數字。
 4. **BullMQ 與 Redis 的關係** — 未找到 Redis Ltd. 收購 Taskforce.sh / BullMQ 的證據；目前證據指向「由 Taskforce.sh 維護」。若書中需斷言歸屬，須另找官方併購公告，否則寫「Taskforce.sh 維護」。
 5. **Snyk 定價**（$25/dev/月、free 配額）— 時效敏感，以官網 pricing 頁為準、標查證日期。

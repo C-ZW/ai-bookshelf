@@ -280,7 +280,7 @@ ch03 遺忘是功能            ch06 植入：商場走失       ch10 閃光燈�
 ## 延伸閱讀
 
 - **Bartlett, F. C. (1932). _Remembering: A Study in Experimental and Social Psychology_.** 原典。不必通讀，重點看《鬼魂的戰爭》那則故事原文與他對「重建」「schema」的論述——你會發現他講的比多數二手轉述都更謹慎、更像在提假說而非下定論。
-- **McGraw Hill,「Reconstructive Memory & Schema Theory」**（https://www.mheducation.ca/blog/series-classic-learning-science-reconstructive-memory-schema-theory/）。本章 landscape 來源之一，把重建記憶與 schema 理論講得清楚、適合校對「課本版說法」，但記得課本版常省略方法學爭議。
+- **McGraw Hill,「Reconstructive Memory & Schema Theory」**（https://www.mheducation.ca/blog/series-classic-learning-science-reconstructive-memory-schema-theory/）。把重建記憶與 schema 理論講得清楚、適合校對「課本版說法」，但記得課本版常省略方法學爭議。
 - **Gauld, A. & Stephenson, G. M. (1967).「Some experiments relating to Bartlett's theory of remembering.」**（_British Journal of Psychology_）。本章「結論對、證據弱」這一節的關鍵後續——讀它怎麼用一個指示語的操弄就讓扭曲大幅縮水。是本書「重建有條件」母題的源頭之一。
 - **「Bartlett revisited: Direct comparison of repeated reproduction and serial reproduction techniques」**（_Journal of Applied Research in Memory and Cognition_, 2014；https://www.sciencedirect.com/science/article/abs/pii/S2211368114000485）。直接比較兩種方法的現代研究——如果你想把「重複再生 vs 連續再生別混用」這件事弄到很實，讀這篇。
 

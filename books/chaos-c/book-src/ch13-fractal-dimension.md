@@ -237,7 +237,7 @@ Cantor 集那一行我順手算給你看：ln2/ln3 = 0.6931/1.0986 ≈ **0.6309*
 
 現在把這一整套尺，套回 Part III 的主角——ch11 那隻勞侖次（Lorenz）蝴蝶吸子。
 
-ch11 我說過它「比面多一點」，當時那是一句憑感覺的話。現在它有數字了：**勞侖次吸子的碎維度約 2.06**（以 landscape 為準；常引的 Kaplan–Yorke 維度 ≈ 2.062，關聯維度 ≈ 2.055，概括成「≈ 2.06」）。這個吸子活在 3 維的相空間（x, y, z 三個座標）裡，但它本身的維度**不是 3、也不是 2，是 2.06**——卡在 2 和 3 之間，剛好擦過 2 一點點。
+ch11 我說過它「比面多一點」，當時那是一句憑感覺的話。現在它有數字了：**勞侖次吸子的碎維度約 2.06**（常引的 Kaplan–Yorke 維度 ≈ 2.062，關聯維度 ≈ 2.055，概括成「≈ 2.06」）。這個吸子活在 3 維的相空間（x, y, z 三個座標）裡，但它本身的維度**不是 3、也不是 2，是 2.06**——卡在 2 和 3 之間，剛好擦過 2 一點點。
 
 「2.06」這個數，把 ch11 那三件看似打架的事一次說圓了：
 
@@ -266,7 +266,7 @@ ch11 我說過它「比面多一點」，當時那是一句憑感覺的話。現
 碎維度是「聽起來懂、算起來錯、講起來歪」的重災區。三個誤解我見過最多：
 
 ```text
-  誤解                          會在哪一步出錯                正確版（以 landscape／手算查證）
+  誤解                          會在哪一步出錯                正確版（經查證／手算核對）
   ──────────────────────────  ──────────────────────────  ──────────────────────────────
   「維度一定是整數，1.26 是      把 1.26 當成「測量誤差」或    維度本來就可以是分數。D = lnN/ln(1/s)
    近似或四捨五入沒做完」          「還沒收斂到 2」，想著          對碎形算出的就是個無理數（ln4/ln3）。
@@ -391,5 +391,5 @@ ch11 說勞侖次吸子「比面多一點」，本章給了維度 ≈ 2.06。請
 - **Mandelbrot, "How Long Is the Coast of Britain? Statistical Self-Similarity and Fractional Dimension," *Science* 卷 156（1967）**——「分數維度」（fractional dimension）這個詞與概念的原始出處（ch12 已引）。本章是它的數字版：讀它如何從「量尺越短、長度越長」的 log-log 直線斜率，正式定義出一個分數維度。（2026-06，卷號 156，常被誤植 165。）
 - **Falconer, *Fractal Geometry: Mathematical Foundations and Applications*（碎形幾何標準教科書）**——想看本章誠實標示「不展開」的 Hausdorff 維度測度定義（s 維 Hausdorff 測度如何在臨界 s 從無窮跳到零），以及盒計數維度與 Hausdorff 維度何時相等、何時不等，這本是經典入門。讀第 2–3 章（維度的定義與基本性質）即可，不必啃全書。（2026-06）
 - **plus.maths.org, "How to compute the dimension of a fractal"**——用 Koch、Sierpiński 一步步示範 D = ln N / ln(1/s) 與盒計數的科普文章，圖文清楚。想找「比本章更多範例的練手」可讀它，把 N 與 s 多代幾個碎形熟悉公式。（2026-06，線上免費。）
-- **Sprott, "Lyapunov Exponent and Dimension of the Lorenz Attractor"（sprott.physics.wisc.edu）**——勞侖次吸子各種維度數字（Kaplan–Yorke ≈ 2.062、關聯維度 ≈ 2.055、容量維度 ≈ 2.00）的權威出處與算法。想知道「2.06」是怎麼從 Lyapunov 指數估出來、為什麼 Kaplan–Yorke 比關聯維度可信，讀它。（2026-06；本章吸子維度即以此與 landscape 為準。）
+- **Sprott, "Lyapunov Exponent and Dimension of the Lorenz Attractor"（sprott.physics.wisc.edu）**——勞侖次吸子各種維度數字（Kaplan–Yorke ≈ 2.062、關聯維度 ≈ 2.055、容量維度 ≈ 2.00）的權威出處與算法。想知道「2.06」是怎麼從 Lyapunov 指數估出來、為什麼 Kaplan–Yorke 比關聯維度可信，讀它。（2026-06）
 - **本書 ch14〈Lyapunov 指數〉**——本章把「混沌有形狀、形狀是碎形、碎形有分數維」收尾；下一章換個角度量混沌——不量空間的維度，量**時間**裡相鄰軌跡分離有多快（Lyapunov 指數 λ）。你會發現估勞侖次吸子維度 2.06 用的 Kaplan–Yorke 公式，原料正是那組 Lyapunov 指數——兩章是同一批數字的一體兩面。

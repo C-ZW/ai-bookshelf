@@ -3,7 +3,8 @@
   "title": "企業級 Agent 工程",
   "subtitle": "用 Claude API 打造可上線、可觀測、可控成本的代理系統",
   "footer": "內容基準 2026-11（12 章＋附錄 A＋TS/Python 雙語言完整範例）",
-  "inline_images": false,
+  "inline_images": true,
+  "math": false,
   "output": "index.html",
   "groups": [
     {
@@ -48,16 +49,6 @@
       "title": "附錄",
       "files": [
         "../book-src/appendix-code-index.md"
-      ]
-    },
-    {
-      "title": "內部文件（_meta）",
-      "files": [
-        "../book-src/_meta/outline.md",
-        "../book-src/_meta/style-guide.md",
-        "../book-src/_meta/maintenance.md",
-        "../book-src/_meta/landscape-2026-11.md",
-        "../book-src/_meta/terms.md"
       ]
     }
   ]

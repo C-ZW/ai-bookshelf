@@ -1,0 +1,66 @@
+{
+  "id": "persuade",
+  "title": "說服的結構",
+  "subtitle": "從講贏辯論到改變行動",
+  "footer": "內容基準 2026-12",
+  "output": "index.html",
+  "inline_images": true,
+  "math": false,
+  "groups": [
+    {
+      "title": "Part I — 為什麼「講贏了」卻沒說服人？",
+      "files": [
+        "../book-src/ch01-winning-vs-persuading.md",
+        "../book-src/ch02-ethos-before-logos.md"
+      ]
+    },
+    {
+      "title": "Part II — 診斷阻力：對方到底卡在哪一層？",
+      "files": [
+        "../book-src/ch03-five-layer-resistance.md",
+        "../book-src/ch04-status-quo-and-incentives.md",
+        "../book-src/ch05-face-and-identity.md"
+      ]
+    },
+    {
+      "title": "Part III — 框架與注意力重排",
+      "files": [
+        "../book-src/ch06-framing-and-reference-points.md",
+        "../book-src/ch07-moral-reframing.md",
+        "../book-src/ch08-choice-architecture-and-defaults.md"
+      ]
+    },
+    {
+      "title": "Part IV — 論證的結構工程",
+      "files": [
+        "../book-src/ch09-toulmin-hidden-warrants.md",
+        "../book-src/ch10-steelman-and-inoculation.md",
+        "../book-src/ch11-analogical-bridging.md"
+      ]
+    },
+    {
+      "title": "Part V — 讓對方自己說服自己",
+      "files": [
+        "../book-src/ch12-socratic-questioning.md",
+        "../book-src/ch13-motivational-interviewing.md",
+        "../book-src/ch14-street-epistemology.md"
+      ]
+    },
+    {
+      "title": "Part VI — 從「同意」到「行動」",
+      "files": [
+        "../book-src/ch15-narrative-and-mental-simulation.md",
+        "../book-src/ch16-micro-commitments-and-friction.md",
+        "../book-src/ch17-stakeholder-alignment-and-agenda.md"
+      ]
+    },
+    {
+      "title": "Part VII — 說服 vs 操縱的邊界與總整合",
+      "files": [
+        "../book-src/ch18-ethics-of-persuasion.md",
+        "../book-src/ch19-persuasion-defense.md",
+        "../book-src/ch20-end-to-end-playbook.md"
+      ]
+    }
+  ]
+}

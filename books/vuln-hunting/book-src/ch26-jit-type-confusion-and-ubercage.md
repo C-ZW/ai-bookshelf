@@ -96,7 +96,7 @@ JS 原始碼 ──▶ Ignition（位元碼直譯器 + Feedback Vector 收集執
 
 程式碼剛跑起來時，Ignition 直譯器會在每次讀寫屬性或陣列元素時，透過 Inline Cache（IC）把實際看過的 `Map` 跟型別記進 Feedback Vector。等某個函式被呼叫夠多次、變成熱點進入 **Maglev** 或 **TurboFan** 時，編譯器就會根據前面收集到的紀錄產出專門化的中間表示（IR），並在開頭放進兩個關鍵的保護節點（Guards）：
 
-第一個是 **`CheckMaps`**。它負責檢查傳入物件的 `Map` 指標是不是跟當初假設的一模一樣；如果執行期突然傳進來不同形狀或不同 `ElementsKind` 的物件，就會立刻觸發 **Eager Deoptimization**（急切去最佳化），丟掉最佳化棧幀，安全退回 Ignition 直譯器慢慢跑。
+第一個是 **`CheckMaps`**。它負責檢查傳入物件的 `Map` 指標是不是跟當初假設的一模一樣；如果執行期突然傳進來不同形狀或不同 `ElementsKind` 的物件，就會立刻觸發 **Eager Deoptimization**（急切去最佳化），丟掉最佳化堆疊框，安全退回 Ignition 直譯器慢慢跑。
 
 第二個是 **`CheckBounds`**，負責在存取陣列前確認索引值符合無號範圍 `0 <= index < length`。
 

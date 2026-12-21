@@ -122,6 +122,8 @@ Consistent hashing（David Karger 等，1997 年 STOC 論文〈Consistent Hashin
 
 **Worked example（搬動量對照）**：1,000 萬個 key、4 個節點。用 `% N` 從 4 加到 5：約 1,000萬 × (1 − 1/5) = 約 **800 萬** key 改變歸屬（80%）。用 consistent hashing 從 4 加到 5：理論只搬約 K/N_new = 1,000萬 / 5 = **約 200 萬** key（20%，新節點從各舊節點各接一小段）。差距 4 倍，對快取就是 miss 率從 80% 降到 20%。
 
+![擴充 1 個節點時的 Key 重新映射比例：取模雜湊 vs 一致性雜湊](figures/fig04-consistent-hashing.png)
+
 ### 何時需要
 
 當節點集合**會動態變化**（自動擴縮、節點故障替換、滾動部署）且資料/連線有狀態綁定（快取、sticky 路由、有狀態分片）時，需要 consistent hashing 把擴縮的搬動成本壓到最小。若節點數固定不變、或無狀態（任一節點都能處理任一請求，靠 L4/L7 LB 輪詢即可，見負載均衡，領域 N），就**不需要**——直接 round-robin 或 `% N` 更簡單。把 consistent hashing 用在無狀態服務上是徒增複雜度。

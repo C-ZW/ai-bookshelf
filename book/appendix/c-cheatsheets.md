@@ -312,7 +312,7 @@ spec:
   - type: prometheus              # 第二訊號：KV 利用率，攔截長 context 流量的記憶體軸
     metadata:
       serverAddress: http://prometheus-operated.monitoring.svc:9090
-      query: avg(vllm:kv_cache_usage_perc{job="vllm-chat-70b"})
+      query: max(vllm:kv_cache_usage_perc{job="vllm-chat-70b"})
       threshold: "0.85"
 ```
 

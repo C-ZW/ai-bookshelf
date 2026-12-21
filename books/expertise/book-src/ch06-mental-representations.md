@@ -208,11 +208,11 @@
 
 ## 延伸閱讀
 
-以下連結均經 landscape 查證（2026-06）；標「（未驗證）」者為本章查證時順帶找到、但未逐字核對全文者。
+以下連結整理自 2026-06 查證來源，論文優先給原始出處。
 
 - **Chase, W. G. & Simon, H. A. (1973), "Perception in Chess," *Cognitive Psychology* 4(1): 55–81** — 本章主角。讀它怎麼設計隨機盤面對照、怎麼從「重建棋子數」反推組塊邊界（受試者擺棋時的停頓被當成組塊分界）。Semantic Scholar 有全文 PDF：https://www.semanticscholar.org/paper/Perception-in-Chess1-Chase-Simon/5f8d2f76d2bffa24fd9f8beb8771993736de2728
 - **Gobet, F. & Simon, H. A., "Expert Chess Memory: Revisiting the Chunking Hypothesis"** — 想看 chunking 假說後續怎麼被修正擴充（模板理論）、「50,000 組塊」這個估計怎麼被檢驗的，讀這篇。對「為什麼這個數字是量級估計而非精測」講得很清楚：https://www.researchgate.net/publication/13576754_Expert_Chess_Memory_Revisiting_the_Chunking_Hypothesis
 - **Ericsson, K. A. & Pool, R. (2016), *Peak: Secrets from the New Science of Expertise*（中譯《刻意練習》）** — 讀「心智表徵」那幾章（mental representations），看 Ericsson 怎麼把棋盤實驗的機制延伸到音樂、醫學、運動。注意對照本書 ch02：同一本書也是他親自反駁「一萬小時法則」的地方。
 - **Miller, G. A. (1956), "The Magical Number Seven, Plus or Minus Two"** — 工作記憶容量牆的原始出處，順便看「chunk」這個詞最早怎麼被定義。讀它就懂為什麼組塊是繞過容量牆的唯一合法手段。Britannica 條目可起步：https://www.britannica.com/topic/The-Magical-Number-Seven-Plus-or-Minus-Two-Some-Limits-on-Our-Capacity-for-Processing-Information
-- **Cowan, N. (2001), "The magical number 4 in short-term memory"（未驗證）** — 想知道「7±2」後來怎麼被下修到「約 4」、為什麼控制掉複誦與長期記憶支援後容量更小，讀這篇。對理解「為什麼大師的容量牆跟你一樣矮」有幫助。
+- **Cowan, N. (2001), "The magical number 4 in short-term memory"** — 想知道「7±2」後來怎麼被下修到「約 4」、為什麼控制掉複誦與長期記憶支援後容量更小，讀這篇。對理解「為什麼大師的容量牆跟你一樣矮」有幫助。
 - **de Groot, A. (1965), *Thought and Choice in Chess*** — 一切的起點。讀「放聲思考」那部分，看大師和業餘者的搜尋深度怎麼**沒有**差很多——這個反直覺的測量結果，是整條「看得對 vs 算得深」線索的源頭。

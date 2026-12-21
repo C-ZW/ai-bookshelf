@@ -1,8 +1,8 @@
 # 附錄 C — 延伸閱讀總地圖
 
-> **本附錄的用途**：彙整全書 16 章「延伸閱讀」段落已列出的資源，加上 landscape-2026-06.md 驗證過的補充，組織成三條主線路線圖，方便你決定讀完書之後往哪裡走。
+> **本附錄的用途**：彙整全書 16 章「延伸閱讀」段落已列出的資源，加上額外查證過的補充，組織成三條主線路線圖，方便你決定讀完書之後往哪裡走。
 >
-> 收錄標準：landscape 或各章已驗證的連結直接列出；沒把握的標「（未驗證）」，絕不放編造連結。
+> 收錄標準：已驗證的連結直接列出；沒把握的標「（未驗證）」，絕不放編造連結。
 
 ---
 
@@ -24,7 +24,7 @@
 
 **Daniel Schacter（丹尼爾·沙克特），*The Seven Sins of Memory*（《記憶七罪》）**（2001）
 
-重建論最好讀的科普入門，把記憶的七種系統性出錯方式整理成一個框架——本書後面的污染、誤導、來源混淆都對應到他的「罪」。從第一章「短暫性（transience）」和「錯認（misattribution）」讀起，正好接回本書的遺忘 vs 重建之分。第三章「Misattribution」對來源監控有出色的科普敘述，含隱記症（cryptomnesia）案例。（landscape 列為附錄 C 候選）
+重建論最好讀的科普入門，把記憶的七種系統性出錯方式整理成一個框架——本書後面的污染、誤導、來源混淆都對應到他的「罪」。從第一章「短暫性（transience）」和「錯認（misattribution）」讀起，正好接回本書的遺忘 vs 重建之分。第三章「Misattribution」對來源監控有出色的科普敘述，含隱記症（cryptomnesia）案例。
 
 ### A2 — 原典精選（按主題）
 
@@ -90,7 +90,7 @@ PubMed: https://pubmed.ncbi.nlm.nih.gov/27287939/
   https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1268757/full
 
 - National Geographic「And the Memory Wars Wage On」  
-  https://www.nationalgeographic.com/science/article/and-the-memory-wars-wage-on （landscape §十三驗證，標時效性）
+  https://www.nationalgeographic.com/science/article/and-the-memory-wars-wage-on （2026-06 驗證，標時效性）
 
 ### B3 — 植入假記憶的邊界
 
@@ -108,7 +108,7 @@ PubMed: https://pubmed.ncbi.nlm.nih.gov/27287939/
 ### B4 — 科普影片
 
 **Elizabeth Loftus（蘿芙托斯）TED Talk「How reliable is your memory?」**  
-蘿芙托斯本人講植入研究與法庭應用，20 分鐘濃縮，含她對「記憶可塑 vs 不是一切都假」如何拿捏的立場。看完再讀 ch05/ch06 會更有感。（landscape 列為附錄 C 候選；連結搜 TED.com「Elizabeth Loftus」即可，未驗證精確 URL）
+蘿芙托斯本人講植入研究與法庭應用，20 分鐘濃縮，含她對「記憶可塑 vs 不是一切都假」如何拿捏的立場。看完再讀 ch05/ch06 會更有感。（連結搜 TED.com「Elizabeth Loftus」即可，未驗證精確 URL）
 
 ### B5 — 大眾信念調查
 
@@ -125,21 +125,21 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0022757
 | 資源 | 值得讀什麼 |
 |---|---|
 | **Roediger & Karpicke（2006）*Psychological Science***（現代引爆點） | 看「重讀三次 vs 測試一次」在延遲測驗上的差距圖；設計清楚、易讀 |
-| **Rowland（2014）*Psychological Bulletin*，140(6)** | 159 個研究的 meta，g=0.50 的整體效應量與調節變數（初次提取成功率 >75% 效應更強）；有數字支撐時查閱。（landscape §十二驗證） |
+| **Rowland（2014）*Psychological Bulletin*，140(6)** | 159 個研究的 meta，g=0.50 的整體效應量與調節變數（初次提取成功率 >75% 效應更強）；有數字支撐時查閱。 |
 | **Roediger & Karpicke 研究概覽（PMC）** | https://pmc.ncbi.nlm.nih.gov/articles/PMC3983480/ |
 
 ### C2 — 間隔效應（spacing effect）
 
 **Bowen et al.（2024）「Single-paper meta-analyses of the effects of spaced retrieval practice in nine introductory STEM courses」*International Journal of STEM Education***  
 https://link.springer.com/article/10.1186/s40594-024-00468-5  
-對教室落地效果的誠實評估：效應存在但比實驗室小、依設計而異；讀「半杯水 vs 半杯水」的討論方式。（landscape §十二驗證，2026-06）
+對教室落地效果的誠實評估：效應存在但比實驗室小、依設計而異；讀「半杯水 vs 半杯水」的討論方式。（2026-06 驗證）
 
 ### C3 — 記憶宮殿（method of loci）
 
 | 資源 | 值得讀什麼 |
 |---|---|
 | **Dresler et al.（2017）*Neuron*，93(5)** | 六週訓練讓普通人記憶廣度從 26 詞到 62 詞；重點是訓練效應圖與「腦連結模式向記憶運動員靠攏」。ResearchGate 摘要：https://www.researchgate.net/publication/389335559 |
-| **Ondřej et al.（2025）*British Journal of Psychology*** | 最新系統性回顧與 meta-analysis（d≈0.88，BF=161.94）；同時誠實標出研究偏誤風險。PubMed ID: 40457944；連結：https://bpspsychub.onlinelibrary.wiley.com/doi/full/10.1111/bjop.12799 （landscape §十驗證，2026-06） |
+| **Ondřej et al.（2025）*British Journal of Psychology*** | 最新系統性回顧與 meta-analysis（d≈0.88，BF=161.94）；同時誠實標出研究偏誤風險。PubMed ID: 40457944；連結：https://bpspsychub.onlinelibrary.wiley.com/doi/full/10.1111/bjop.12799 （2026-06 驗證） |
 
 ### C4 — 合意困難（desirable difficulties）
 
@@ -156,7 +156,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC11965258/
 
 **Murre & Dros（2015）*PLOS ONE***  
 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644  
-一條 1885 年的 n=1 結果如何在 130 年後被一個人花 70 小時重做出來；讀曲線圖與「24 小時小上揚」那段，是 Ebbinghaus 方法勇氣的最好紀念。（landscape §八驗證）
+一條 1885 年的 n=1 結果如何在 130 年後被一個人花 70 小時重做出來；讀曲線圖與「24 小時小上揚」那段，是 Ebbinghaus 方法勇氣的最好紀念。
 
 ---
 

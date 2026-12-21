@@ -1,4 +1,4 @@
-# 第 4 章 持久化狀態、多層記憶與企業知識檢索（Agentic RAG）
+# 第 4 章：持久化狀態、多層記憶與企業知識檢索（Agentic RAG）
 
 ## 從你已知的出發
 
@@ -155,7 +155,7 @@ export function verifyCitations(
 
 ## 動手做
 
-本章完整可執行範例分別位於 [examples/ts/ch04/index.ts](examples/ts/ch04/index.ts) 與 [examples/py/ch04/main.py](examples/py/ch04/main.py)（本機模擬程式，未直接呼叫真實 Anthropic SDK、MCP 或 Batch API）。兩個範例都實作了：
+本章完整可執行範例分別位於 [examples/ts/ch04/index.ts](../examples/ts/ch04/index.ts) 與 [examples/py/ch04/main.py](../examples/py/ch04/main.py)（本機模擬程式，未直接呼叫真實 Anthropic SDK、MCP 或 Batch API）。兩個範例都實作了：
 1. `SessionStateStore`（Python 版使用內建 `sqlite3` 模擬 PostgreSQL `agent_sessions` 複合主鍵、`version` 樂觀鎖與 TTL 過期檢查）。
 2. `MultiTenantKnowledgeBase` / `hybrid_search`（強制 `tenant_id` 與 `acl_roles` 前置過濾，並以 RRF 融合 BM25 與向量餘弦分數）。
 3. `verifyCitations` / `verify_citations`（比對輸出中的 `[doc_id#clause_id]` 是否皆來自本次授權檢索結果，並攔截漏引）。

@@ -150,7 +150,7 @@
 
 - **John Nash〈Non-Cooperative Games〉（*Annals of Mathematics* 54, 1951: 286–295）**—— 服務 ch02。納許均衡的原始論文，定義其實只佔幾頁、出奇地短；讀它感受「一個改寫一門學科的定義可以多麼樸素」。
 - **John von Neumann〈Zur Theorie der Gesellschaftsspiele〉（*Mathematische Annalen* 100, 1928: 295–320）**—— 服務 ch04／ch05。極小極大定理的原始論文（德文）。不必啃原文，但記住落點：**極小極大屬於 1928 這篇、不是 1944 那本《Theory of Games and Economic Behavior》**，且結論**只**對兩人零和成立。歷史背景可配 Privatdozent 的科普文（privatdozent.co/p/john-von-neumanns-minimax-theorem）。
-- **Maynard Smith & Price〈The Logic of Animal Conflict〉（*Nature* 246: 15–18, 1973）**—— 服務 ch09。ESS 的原始論文、鷹鴿賽局的出處；讀前兩頁就能看到「無法被入侵的策略」這個定義怎麼從動物打架的觀察長出來。（landscape 已驗證卷頁歸屬。）
+- **Maynard Smith & Price〈The Logic of Animal Conflict〉（*Nature* 246: 15–18, 1973）**—— 服務 ch09。ESS 的原始論文、鷹鴿賽局的出處；讀前兩頁就能看到「無法被入侵的策略」這個定義怎麼從動物打架的觀察長出來。
 - **George Akerlof〈The Market for Lemons〉（*QJE* 84(3), 1970: 488–500）**—— 服務 ch11。逆選擇與市場崩潰的原始論文，短而經典；維基條目（en.wikipedia.org/wiki/The_Market_for_Lemons）把好車退場的螺旋講得很清楚，是理解「資訊不對稱如何絞殺市場」的最佳入口。
 - **Güth, Schmittberger & Schwarze〈An Experimental Analysis of Ultimatum Bargaining〉（*J. of Economic Behavior & Organization*, 1982）**—— 服務 ch12。最後通牒賽局的原始論文；想看「近半提議、低提議被拒」第一次被記錄下來的樣子，讀它的結果表。
 - **Berg, Dickhaut & McCabe〈Trust, Reciprocity, and Social History〉（*Games and Economic Behavior*, 1995）**—— 服務 ch12。信任／投資賽局的原始設計；讀它怎麼用「乘三倍＋自由回送」把抽象的「信任」變成可以拿尺量的錢。
@@ -205,7 +205,7 @@
 - **Wikipedia〈Price of Anarchy〉與〈Pigou's Example〉**—— 服務 ch17。快速複習 PoA 定義、Koutsoupias–Papadimitriou 1999 的來歷、Pigou 例的標準推導，對齊本章 worked example。
 - **Wikipedia〈Fisher's principle〉**—— 服務 ch17。費雪 1:1 性別比論證的標準陳述，含 Hamilton 對「局部交配 → 偏雌」的修正；想確認本章「隨機交配假設」hedge 的出處看這條。
 - **Wikipedia〈Focal point (game theory)〉**（en.wikipedia.org/wiki/Focal_point_(game_theory)）—— 服務 ch10。謝林點的快速綜述與紐約實驗（中央車站、中午）的數字來源，含後續行為實驗整理。
-- **Mitchell〈Mitzenmacher, The Power of Two Choices in Randomized Load Balancing〉（1996 博士論文）**（eecs.harvard.edu/~michaelm）—— 服務 ch05。本章開頭「隨機分流」工程直覺的嚴謹版：隨機化為什麼能在分散式負載均衡裡打破壞同步。
+- **Michael Mitzenmacher〈The Power of Two Choices in Randomized Load Balancing〉（1996 博士論文）**（eecs.harvard.edu/~michaelm）—— 服務 ch05。本章開頭「隨機分流」工程直覺的嚴謹版：隨機化為什麼能在分散式負載均衡裡打破壞同步。
 - **Avinash Dixit, David McAdams & Susan Skeath〈The Cuban Missile Crisis as a Dynamic Chicken Game〉（SSRN）**—— 服務 ch17。「古巴飛彈危機＝chicken」這個比喻被認真辯論（既用它又修正它）的代表作；正是本章「應用要標前提、別吹成預測」的活教材，與批評它的文獻一起看最有收穫。
 
 ---

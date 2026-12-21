@@ -311,5 +311,5 @@ width  0.0001: range  0.09978   range/width   997.8
 - G. H. Hardy,〈Weierstrass's non-differentiable function〉（Trans. AMS, 1916）：https://www.ams.org/journals/tran/1916-017-03/S0002-9947-1916-1501044-1/S0002-9947-1916-1501044-1.pdf ——放寬條件 ab ≥ 1 的原始論文，前兩頁的歷史回顧與條件陳述就值回票價（2026-06 連結查證）。
 - Quanta Magazine,〈The Jagged, Monstrous Function That Broke Calculus〉（2025-01）：https://www.quantamagazine.org/the-jagged-monstrous-function-that-broke-calculus-20250123/ ——怪獸史的科普敘事版，適合讀完本章躺著複習（2026-06 連結查證）。
 - Johan Thim,《Continuous Nowhere Differentiable Functions》（Luleå 碩士論文, 2003）：https://ltu.diva-portal.org/smash/get/diva2:1022983/FULLTEXT01 ——怪獸圖鑑：Bolzano、Takagi、van der Waerden……每隻都附完整證明，「鋸齒疊加」路線在這裡看（2026-06 連結查證）。
-- Mörters & Peres,《Brownian Motion》：https://www.mi.uni-koeln.de/~moerters/book/book.pdf ——定理 1.27 就是「路徑以機率 1 處處不可微」，想看正牌證明讀第一章即可（landscape 驗證連結）。
+- Mörters & Peres,《Brownian Motion》：https://www.mi.uni-koeln.de/~moerters/book/book.pdf ——定理 1.27 就是「路徑以機率 1 處處不可微」，想看正牌證明讀第一章即可（2026-06 連結查證）。
 - Weixiao Shen,〈Hausdorff dimension of the graphs of the classical Weierstrass functions〉：https://arxiv.org/abs/1505.03986 ——本章末那句「維度約 1.37」的出處，只讀引言就能看懂結果的意義（2026-06 連結查證）。

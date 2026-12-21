@@ -1,6 +1,6 @@
 # 附錄 C：CWE Top 25 / OWASP Top 10:2025 / OWASP API Top 10:2023 / CVSS v4.0 與本書章節速查對照表
 
-本附錄將業界四大主流安全分類與嚴重度量化標準——**OWASP Top 10:2025**、**OWASP API Security Top 10:2023**、**MITRE CWE Top 25**（2025–2026 基準版）以及 **FIRST CVSS v4.0 + EPSS + CISA KEV**——與《邊界失守》全書 37 個已完稿章節及 **NexusPay** 系統模型完整對齊（外部基準截至 2026-11，對齊 `_meta/landscape-2026-11.md`）。
+本附錄將業界四大主流安全分類與嚴重度量化標準——**OWASP Top 10:2025**、**OWASP API Security Top 10:2023**、**MITRE CWE Top 25**（2025–2026 基準版）以及 **FIRST CVSS v4.0 + EPSS + CISA KEV**——與《邊界失守》全書 37 個已完稿章節及 **NexusPay** 系統模型完整對齊（外部基準截至 2026-11）。
 
 無論你在撰寫漏洞揭露報告（GHSA / Bug Bounty）、設計企業 SDLC 安全閘門，或準備 Product Security / AppSec 面試，皆可透過本表在 30 秒內完成「標準編號 ↔ 底層機制章節 ↔ 結構性防禦（Paved Road）」的雙向查找。
 
@@ -80,7 +80,7 @@ OWASP Top 10:2025（2025 年底釋出、2026 年初正式定版）延續以資�
 
 ## 四、CVSS v4.0 + EPSS + CISA KEV 嚴重度量化與 SLA 分流速查表
 
-FIRST 於 2023-11 正式發布 **CVSS v4.0**（對齊 `_meta/landscape-2026-11.md` 與 `ch33`、`ch34`、`ch36`）。相較於舊版 v3.1，CVSS v4.0 廢除了籠統的 `Scope (S:U/C)`，改為：
+FIRST 於 2023-11 正式發布 **CVSS v4.0**（對齊 `ch33`、`ch34`、`ch36`）。相較於舊版 v3.1，CVSS v4.0 廢除了籠統的 `Scope (S:U/C)`，改為：
 1. 新增 **Attack Requirements（`AT:N/P`）**：精確區分「無額外前置條件（`AT:N`）」與「依賴目標端特定部署配置或微秒級競爭條件視窗（`AT:P`）」。
 2. 將影響面明確拆分為 **Vulnerable System（受漏洞影響系統本身：`VC` / `VI` / `VA`）** 與 **Subsequent System（跨邊界受牽連之下游系統：`SC` / `SI` / `SA`）**。
 
@@ -121,7 +121,7 @@ FIRST 於 2023-11 正式發布 **CVSS v4.0**（對齊 `_meta/landscape-2026-11.m
   （基準分數：10.0 Critical -> 立即啟動 24 小時緊急止血 SLA）
 ```
 
-### 3. 企業 AppSec 三維分流與修復 SLA 決策矩陣（對齊 `_meta/running-examples.md` 與 Ch34）
+### 3. 企業 AppSec 三維分流與修復 SLA 決策矩陣（對齊 Ch34）
 
 實務上絕不可單靠靜態 CVSS 分數派工，必須結合 **可達性分析（Reachability）**、**EPSS（Exploit Prediction Scoring System，未來 30 天實戰被利用機率）** 與 **CISA KEV（已知被活躍利用漏洞目錄）**：
 

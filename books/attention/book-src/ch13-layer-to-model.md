@@ -48,14 +48,14 @@ ch23 總收官：同一個 it      ★ 三步骨架貫穿全書          ★＝�
 
 ## 一層 transformer block：兩個 sublayer 的標準三明治
 
-原始 Transformer（Vaswani 2017，§3.1，landscape §2）把一層定義得非常規整：**一層 encoder block ＝ 兩個 sublayer**，每個 sublayer 都包在同一個「殘差 ＋ LayerNorm」的三明治裡。
+原始 Transformer（Vaswani 2017，§3.1）把一層定義得非常規整：**一層 encoder block ＝ 兩個 sublayer**，每個 sublayer 都包在同一個「殘差 ＋ LayerNorm」的三明治裡。
 
 ```text
 sublayer 1：多頭自注意力（multi-head self-attention）
 sublayer 2：逐位置前饋網路（position-wise FFN）
 ```
 
-兩個 sublayer 用的是**完全相同的包裝公式**。原文寫得很乾脆（landscape §2 覆核，2026-06）：每個 sublayer 的輸出是
+兩個 sublayer 用的是**完全相同的包裝公式**。原文寫得很乾脆（2026-06 覆核）：每個 sublayer 的輸出是
 
 ```text
 LayerNorm( x + Sublayer(x) )
@@ -69,7 +69,7 @@ LayerNorm( x + Sublayer(x) )
 2. **加回去（殘差）**：`x + Sublayer(x)`——把原輸入直接加回算出來的東西。
 3. **穩壓（LayerNorm）**：把相加的結果正規化，再送給下一個 sublayer。
 
-> **這是原始 Transformer 的順序，叫 Post-LN（LayerNorm 在殘差相加之後）**（2026-06 查證）。2020 年後多數大型 LLM 改用 **Pre-LN**（`x + Sublayer(LayerNorm(x))`，把 LayerNorm 挪到 sublayer 前面），因為它在堆很深時訓練更穩、不太需要小心翼翼地暖身學習率（On Layer Normalization in the Transformer Architecture，Xiong 2020 查證）。哪種放法對訓練穩定性影響很大，但**那是訓練工程的事，本書不展開**（指向《從後端到 AI Infra》與深度學習專書）。對「注意力住在哪裡」這個原理問題，Post-LN 和 Pre-LN 的差別只是「LayerNorm 放殘差前還是後」——三明治的兩片麵包換了位置，夾的料（注意力＋殘差）沒變。本章用原始的 Post-LN 講，因為它是 landscape 的事實基準。
+> **這是原始 Transformer 的順序，叫 Post-LN（LayerNorm 在殘差相加之後）**（2026-06 查證）。2020 年後多數大型 LLM 改用 **Pre-LN**（`x + Sublayer(LayerNorm(x))`，把 LayerNorm 挪到 sublayer 前面），因為它在堆很深時訓練更穩、不太需要小心翼翼地暖身學習率（On Layer Normalization in the Transformer Architecture，Xiong 2020 查證）。哪種放法對訓練穩定性影響很大，但**那是訓練工程的事，本書不展開**（指向《從後端到 AI Infra》與深度學習專書）。對「注意力住在哪裡」這個原理問題，Post-LN 和 Pre-LN 的差別只是「LayerNorm 放殘差前還是後」——三明治的兩片麵包換了位置，夾的料（注意力＋殘差）沒變。本章用原始的 Post-LN 講，因為它是原始論文的事實基準。
 
 所以一層完整的 block，是這兩個三明治串起來：
 
@@ -114,7 +114,7 @@ LayerNorm( x + Sublayer(x) )
 
 **它是什麼**：殘差連接就是那條旁路——`輸出 = 輸入 + sublayer(輸入)`。sublayer 不再負責「重寫」輸入，而是負責**算出一個要疊加上去的修正量（residual，殘差）**。這有兩個好處：
 
-- **資訊直通**：原輸入永遠有一條不被改寫的路徑通到最後（這正是為什麼原始 Transformer 規定所有 sublayer 和 embedding 都是同一個維度 d_model=512——不同維度沒法直接相加，landscape §2）。
+- **資訊直通**：原輸入永遠有一條不被改寫的路徑通到最後（這正是為什麼原始 Transformer 規定所有 sublayer 和 embedding 都是同一個維度 d_model=512——不同維度沒法直接相加）。
 - **梯度直通**：`x + sublayer(x)` 對 x 求導，那個 `+x` 貢獻一個常數 1 的梯度路徑，梯度可以「抄近路」直接傳回底層，不必穿過每一層的非線性。
 
 工程類比你已經有了：殘差就是你那條「原始輸入帶過去」的旁路。這一層只在原值上**疊加**它的判斷，而不是推倒重來。萬一這層學歪了（輸出接近 0），殘差讓它至少退化成「原樣通過」，不會把資訊砸爛。
@@ -131,7 +131,7 @@ LayerNorm( x + Sublayer(x) )
 
 **不裝它會怎樣**：這是最深刻的一個。**注意力本身幾乎是線性的**——加權混合就是 value 的加權平均（ch05），那是個線性運算；softmax 雖然非線性，但它只決定「權重」，混合那一步是線性的。如果一層裡只有注意力，那這一層對 value 做的本質上是「線性組合 ＋ 線性投影」。多層純線性疊起來，數學上等價於一個線性變換——表達力嚴重受限，而且會引發下一節的秩坍縮。**模型需要在每個位置注入真正的非線性**，這就是 FFN 的活。
 
-**它是什麼**：FFN 是一個套在**每個位置上、獨立且相同**的小型兩層網路（position-wise，逐位置；landscape §2，2026-06 覆核原文）：
+**它是什麼**：FFN 是一個套在**每個位置上、獨立且相同**的小型兩層網路（position-wise，逐位置；2026-06 覆核原文）：
 
 ```text
 FFN(x) = max(0, x·W₁ + b₁)·W₂ + b₂
@@ -139,7 +139,7 @@ FFN(x) = max(0, x·W₁ + b₁)·W₂ + b₂
               ReLU 非線性（負的歸零）
 ```
 
-原始 Transformer 的 FFN 把 d_model=512 先**擴張**到 d_ff=2048（4 倍），過一個 ReLU（負值歸零，提供非線性），再**收縮**回 512（landscape §2；查證 2026-06：d_ff 通常設為 d_model 的約 4 倍，俗稱 expand-and-contract，先膨脹再壓回）。為什麼擴張再收縮？膨脹到高維給網路更大的「工作空間」去做非線性切割，再壓回原維度好接下一層。同一個 FFN（同一組 W₁/W₂）作用在序列的**每一個位置**上——it 過一次、animal 過一次、street 過一次，各算各的，互不相干。
+原始 Transformer 的 FFN 把 d_model=512 先**擴張**到 d_ff=2048（4 倍），過一個 ReLU（負值歸零，提供非線性），再**收縮**回 512（2026-06 查證：d_ff 通常設為 d_model 的約 4 倍，俗稱 expand-and-contract，先膨脹再壓回）。為什麼擴張再收縮？膨脹到高維給網路更大的「工作空間」去做非線性切割，再壓回原維度好接下一層。同一個 FFN（同一組 W₁/W₂）作用在序列的**每一個位置**上——it 過一次、animal 過一次、street 過一次，各算各的，互不相干。
 
 > **這裡值得停十分鐘**：注意力和 FFN 的分工是 transformer 最優雅的設計之一。注意力是**唯一**會跨位置搬資訊的零件——它決定「誰看誰、拉什麼過來」。FFN 則完全**不跨位置**，它只在每個 token 拉到資訊後，原地做一次重型的非線性加工。一個橫向（社交），一個縱向（思考）。整個 transformer 就是「交流一次、思考一次」交替疊 N 層。很多人以為 transformer 的能力全在注意力——其實參數量的大頭往往在 FFN（d_ff 是 d_model 的 4 倍，FFN 的兩個矩陣比注意力的投影矩陣大）。注意力決定看哪裡，FFN 決定看到之後怎麼想。
 
@@ -149,7 +149,7 @@ FFN(x) = max(0, x·W₁ + b₁)·W₂ + b₂
 
 直覺先行：注意力的第三步是**加權平均**（ch05）。平均這個動作，本性就是**把東西拉近**——你把一群數平均，結果一定落在它們中間，比原來更集中。如果你一層層**只做平均、不做別的**，每個 token 都在不斷地「變成大家的平均」，那麼所有 token 會越來越像，最後**全部收斂到同一個向量**。一旦所有 token 變成同一個向量，這個序列的表示就只剩一個方向——數學上叫**秩坍縮（rank collapse）**：表示矩陣的秩掉到 1，整個序列攤平成一條線，模型再也分不出哪個 token 是哪個。
 
-這不是危言聳聽，是被嚴格證明的。**Dong, Cordonnier & Loukas 2021「Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth」**（ICML 2021 oral，arXiv 2103.03404，landscape §5，2026-06 查證）證明：**純** self-attention（沒有殘差、沒有 MLP/FFN）的輸出會以**雙指數**的速度坍縮到秩 1。雙指數有多快？快到幾層就崩——這幾乎是「立刻」的意思。論文的解藥也很明確：**殘差連接和 FFN 正是阻止這個坍縮的兩個關鍵**（原文：skip connections and MLPs stop the output from degeneration）。
+這不是危言聳聽，是被嚴格證明的。**Dong, Cordonnier & Loukas 2021「Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth」**（ICML 2021 oral，arXiv 2103.03404，2026-06 查證）證明：**純** self-attention（沒有殘差、沒有 MLP/FFN）的輸出會以**雙指數**的速度坍縮到秩 1。雙指數有多快？快到幾層就崩——這幾乎是「立刻」的意思。論文的解藥也很明確：**殘差連接和 FFN 正是阻止這個坍縮的兩個關鍵**（原文：skip connections and MLPs stop the output from degeneration）。
 
 ### Worked example：用脊椎親手看坍縮，再看殘差怎麼救
 
@@ -192,7 +192,7 @@ FFN(x) = max(0, x·W₁ + b₁)·W₂ + b₂
 
 ## 堆 N 層：從一層到一整個模型
 
-一層 block 講清楚了，剩下的「組裝」其實很簡單到有點反高潮：**把同樣結構的 block 疊 N 層，前一層的輸出當後一層的輸入。** 原始 Transformer 是 encoder、decoder 各 N=6 層（landscape §2）。今日的大模型動輒幾十到上百層，但每一層的結構就是上面那個三明治，沒有變。
+一層 block 講清楚了，剩下的「組裝」其實很簡單到有點反高潮：**把同樣結構的 block 疊 N 層，前一層的輸出當後一層的輸入。** 原始 Transformer 是 encoder、decoder 各 N=6 層。今日的大模型動輒幾十到上百層，但每一層的結構就是上面那個三明治，沒有變。
 
 為什麼要堆很多層？直覺：一層只能做「交流一次、消化一次」。語言的結構是有層次的——詞→片語→子句→句意。淺層的注意力傾向抓局部、表面的關係（相鄰詞、句法），深層的注意力在淺層處理過的表示之上，抓更抽象、更長程的關係（指代、語意、篇章）。堆疊讓模型**逐層精煉**：底層 it 先搞清楚句法位置，中層才在這基礎上解指代（it→animal），高層整合出句意。這跟你的多層 pipeline 同理——每一 stage 在前一 stage 的產出上做更高層的加工。
 
@@ -226,7 +226,7 @@ FFN(x) = max(0, x·W₁ + b₁)·W₂ + b₂
 
 ### encoder-only：BERT（雙向，理解）
 
-只用 encoder 那疊 block，注意力是**雙向**的 self-attention（沒有 causal mask，每個 token 看全句，ch07/ch11）。代表是 **BERT**（Devlin 2019，landscape §3）。雙向意味著它讀理解時整句都在手上，特別適合**理解類**任務——分類、抽取、填空。它的訓練目標是「克漏字」（masked language modeling，遮住一些詞讓模型猜，這也是它能雙向的原因：要猜中間的詞當然要看左右兩邊，2026-06 查證）。BERT 不擅長生成——它不是設計來逐字往下寫的。
+只用 encoder 那疊 block，注意力是**雙向**的 self-attention（沒有 causal mask，每個 token 看全句，ch07/ch11）。代表是 **BERT**（Devlin 2019）。雙向意味著它讀理解時整句都在手上，特別適合**理解類**任務——分類、抽取、填空。它的訓練目標是「克漏字」（masked language modeling，遮住一些詞讓模型猜，這也是它能雙向的原因：要猜中間的詞當然要看左右兩邊，2026-06 查證）。BERT 不擅長生成——它不是設計來逐字往下寫的。
 
 ### decoder-only：GPT（單向，生成）——今日主流 LLM 形態
 
@@ -278,8 +278,8 @@ x + Attention(x) = (1, 1, 1, 1) + (0.822, 0.266, 0.926, 0.380)
 
 ```text
 平均值 m = (1.822 + 1.266 + 1.926 + 1.380) / 4 = 6.394 / 4 = 1.5985
-各維減平均值：(0.224, −0.333, 0.327, −0.219)
-標準差 σ = √(各維離差平方的平均) = √( (0.224²+0.333²+0.327²+0.219²)/4 ) ≈ 0.281
+各維減平均值：(0.224, −0.333, 0.328, −0.219)
+標準差 σ = √(各維離差平方的平均) = √( (0.224²+0.333²+0.328²+0.219²)/4 ) ≈ 0.281
 
 LayerNorm 輸出 = (各維離差) / σ
               = (0.796, −1.184, 1.166, −0.778)

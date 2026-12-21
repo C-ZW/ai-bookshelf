@@ -254,6 +254,8 @@ if simgr.found:
 
 **混合式 Fuzzing**（Hybrid Fuzzing，早年由 Driller 開創先河，現在實戰的主力則是 **AFL++ 搭配 QSYM、SymCC 或 SymQEMU**）就是把這兩個人湊成一對互補的搭檔，接成一個非同步的雙向迴圈：
 
+![不同寬度條件分支之預期嘗試次數比較（純隨機變異 vs CMPLOG vs 混合式 Concolic）](figures/fig30-fuzzing-vs-hybrid.png)
+
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                    AFL++ 灰箱變異節點（5,000 exec/s）                   │

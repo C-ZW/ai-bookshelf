@@ -75,7 +75,7 @@ P(A|B) =  ───────────────
                P(B)
 ```
 
-這就是貝氏定理。沒有了。它不是一條新定律，它只是「交集機率兩種拆法相等」這件事，移項一下。Thomas Bayes 牧師那篇遺稿 1763 年 12 月 23 日在皇家學會被宣讀（他 1761 年就過世了，是好友 Richard Price 整理增補後送出去的），但要說清楚一件容易被吹過頭的事：**Bayes 本人並沒有證出我們今天寫的這條公式**。他解的是一個更迂迴的逆機率問題、還用了均勻先驗；今天教科書上這條乾淨的一般形式，主要是 Laplace 1774 年獨立做出來、並推廣的（2026-06，照 landscape）。所以有些人半開玩笑說這應該叫「Laplace 定理」。歷史歸功常常是這樣的——名字貼在第一個被記住的人身上，不一定是做最多的人。
+這就是貝氏定理。沒有了。它不是一條新定律，它只是「交集機率兩種拆法相等」這件事，移項一下。Thomas Bayes 牧師那篇遺稿 1763 年 12 月 23 日在皇家學會被宣讀（他 1761 年就過世了，是好友 Richard Price 整理增補後送出去的），但要說清楚一件容易被吹過頭的事：**Bayes 本人並沒有證出我們今天寫的這條公式**。他解的是一個更迂迴的逆機率問題、還用了均勻先驗；今天教科書上這條乾淨的一般形式，主要是 Laplace 1774 年獨立做出來、並推廣的（2026-06 查證）。所以有些人半開玩笑說這應該叫「Laplace 定理」。歷史歸功常常是這樣的——名字貼在第一個被記住的人身上，不一定是做最多的人。
 
 現在換上這章真正要用的記號。把 A 換成 H（假設，hypothesis）、B 換成 D（資料／證據，data）：
 
@@ -159,9 +159,11 @@ P(病|陽)  = 0.00099 / 0.05094 ≈ 0.0194 = 1.94%
 
 第一次看到這個數，沒有人不愣的。一個準確度 99% 的檢驗，給你一個陽性結果，而你有病的機率還不到 2%？這不是檢驗爛——這是基率（base rate）在說話。我們換個算法把它說清楚，順便交叉驗算。
 
+![貝氏醫檢陽性預測值曲線：敏感度 99%、偽陽性率 5% 時，對數基率從 0.01% 到 50% 對應的 P(病|陽)，標示本書基準點 0.1% → 1.94%](figures/fig-bayes-base-rate.png)
+
 ### 方法二：自然頻率法，直覺就回來了
 
-這是 Gigerenzer 和 Hoffrage 1995 年那篇研究的招牌手法（照 landscape）：別講機率，講人頭。把同一題改成「想像 10 萬個人」，不要小數、不要百分比，只數人。
+這是 Gigerenzer 和 Hoffrage 1995 年那篇研究的招牌手法：別講機率，講人頭。把同一題改成「想像 10 萬個人」，不要小數、不要百分比，只數人。
 
 想像隨機抓 10 萬人來做篩檢：
 
@@ -335,8 +337,8 @@ P(真有事 | 告警) ≈ 1 / 31 ≈ 3.2%
 ## 延伸閱讀
 
 - Gigerenzer, *Calculated Risks*（中譯《數字盲》一類）——自然頻率法的科普總綱，醫檢與法庭的貝氏誤判案例集，本章的篩檢震撼就出自這條線。先看講乳癌篩檢那章（2026-06，未驗證具體中譯版本）。
-- Gigerenzer & Hoffrage (1995), "How to Improve Bayesian Reasoning Without Instruction: Frequency Formats", *Psychological Review* 102(4):684–704——自然頻率法的原始論文，想看 16%→46% 那組數字的出處就讀它（照 landscape）。
+- Gigerenzer & Hoffrage (1995), "How to Improve Bayesian Reasoning Without Instruction: Frequency Formats", *Psychological Review* 102(4):684–704——自然頻率法的原始論文，想看 16%→46% 那組數字的出處就讀它。
 - Wikipedia, "Prosecutor's fallacy"——檢察官謬誤的標準條目，含 Sally Clark 與 People v. Collins 案例，看「transposed conditional」一節（2026-06，已查證）。
-- Stanford Encyclopedia of Philosophy, "Bayes' Theorem"——想搞清楚「Bayes 到底證了什麼、Laplace 又補了什麼」的權威來源，讀歷史歸屬那段（照 landscape）。
+- Stanford Encyclopedia of Philosophy, "Bayes' Theorem"——想搞清楚「Bayes 到底證了什麼、Laplace 又補了什麼」的權威來源，讀歷史歸屬那段。
 - 3Blue1Brown, "Bayes theorem, the geometry of changing beliefs"（YouTube）——把貝氏更新畫成面積比例的影片，跟本章「後驗＝真陽性佔全部陽性的比例」是同一個直覺的視覺版（2026-06，未驗證連結）。
 - 下一章 ch06：把這條公式從「算一次」升級成「一筆一筆證據連續更新」的世界觀，並正式用貝氏解蒙提霍爾——你會看到後驗怎麼變成下一次的先驗。

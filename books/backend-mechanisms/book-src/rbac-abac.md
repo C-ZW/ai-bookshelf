@@ -14,7 +14,7 @@ RBAC（role-based access control，角色式存取控制）的核心動作，是
 
 RBAC 不是某家廠商的發明，而是一個被反覆形式化、最後寫進國家標準的模型。它在 1992 年由 David Ferraiolo 與 Rick Kuhn 形式化；2000 年，這個模型與 Sandhu 等人 1996 年的框架整併成統一的 NIST RBAC 模型；2004 年 2 月 11 日成為美國國家標準 **ANSI/INCITS 359-2004**，2012 年修訂為 359-2012（並於 2022 年重新確認）。標準把 RBAC 拆成四個堆疊的元件，理解它們就理解了 RBAC 的全貌。
 
-最底層是 **Core RBAC**：使用者、角色、權限，加上兩組指派關係（user-role assignment、permission-role assignment），以及一個常被忽略的元素——**session（工作階段）**。session 是這裡第一個非顯然的細節：標準裡使用者不是「擁有」角色就自動帶著全部權限走，而是在一次 session 裡**啟用（activate）**他被指派角色的一個子集。這讓最小權限原則（least privilege）有了落腳處——一個同時是 `developer` 和 `db-admin` 的人，做日常開發時可以只啟用 `developer`，需要動資料庫時才啟用 `db-admin`，把高權限的曝險窗口收到最小。很多輕量 RBAC 實作直接跳過 session、把「指派」當「生效」，這在功能上能跑，但丟掉的正是這個收斂曝險的能力。
+最底層是 **Core RBAC**：使用者、角色、權限，加上兩組指派關係（user-role assignment、permission-role assignment），以及一個常被忽略的元素——**session（工作階段）**。session 是這裡第一個非顯然的細節：標準裡使用者不是「擁有」角色就自動帶著全部權限走，而是在一次 session 裡**啟用**（activate）他被指派角色的一個子集。這讓最小權限原則（least privilege）有了落腳處——一個同時是 `developer` 和 `db-admin` 的人，做日常開發時可以只啟用 `developer`，需要動資料庫時才啟用 `db-admin`，把高權限的曝險窗口收到最小。很多輕量 RBAC 實作直接跳過 session、把「指派」當「生效」，這在功能上能跑，但丟掉的正是這個收斂曝險的能力。
 
 往上是 **Hierarchical RBAC**：角色之間可以繼承。`senior-engineer` 繼承 `engineer` 的全部權限再加幾條，你不必把基層權限在每個資深角色裡重抄一遍。這對應真實組織的層級結構，省掉大量重複。
 
@@ -84,7 +84,7 @@ XACML 那套笨重的 XML 語言今天已大多被更輕的工具取代。**OPA�
 | ABAC | 對任意屬性求值 policy | 任意維度、細粒度、規則集中可改 | 「誰能做 X」難枚舉、規則難窮舉測試、難解釋 deny |
 | ReBAC | 主體與資源之間的關係圖 | 關係主導場景的天然表達 | 需維護關係圖，查詢變圖遍歷 |
 
-最後那一行——**ReBAC（relationship-based access control）**——值得單獨點出，因為有一大類授權其實兩種主流模型都表達不好：權限由**關係**定義。「文件擁有者的同團隊成員可讀」「資料夾的編輯者，對其下所有子文件都是編輯者」——這些既不是角色（不是全域的身分類別），也不容易拆成獨立屬性（它是主體與資源之間、可能多層傳遞的連結）。Google 在 2019 年 USENIX ATC 發表的 **Zanzibar** 論文（Google 內部給 Drive、YouTube、Cloud 等幾乎所有產品授權的系統）把這條路推成了顯學：把授權建模成一張**關係元組（relationship tuple）**的圖——`doc:readme#viewer@user:8472`、`group:eng#member@user:8472`——授權判斷變成「從這個使用者出發，沿著關係邊，能不能走到這個資源的這個權限」的圖可達性查詢。受它啟發的開源實作（如 CNCF 的 OpenFGA）讓這條路普及到 Google 以外。ReBAC 在協作、檔案共享、社交圖這類「權限天生是關係」的領域，比硬塞 RBAC 或 ABAC 都乾淨——但代價是你得維護那張關係圖的一致性，而原本一次屬性比較的判斷，現在可能變成一趟圖遍歷。
+最後那一行——**ReBAC**（relationship-based access control）——值得單獨點出，因為有一大類授權其實兩種主流模型都表達不好：權限由**關係**定義。「文件擁有者的同團隊成員可讀」「資料夾的編輯者，對其下所有子文件都是編輯者」——這些既不是角色（不是全域的身分類別），也不容易拆成獨立屬性（它是主體與資源之間、可能多層傳遞的連結）。Google 在 2019 年 USENIX ATC 發表的 **Zanzibar** 論文（Google 內部給 Drive、YouTube、Cloud 等幾乎所有產品授權的系統）把這條路推成了顯學：把授權建模成一張**關係元組**（relationship tuple）的圖——`doc:readme#viewer@user:8472`、`group:eng#member@user:8472`——授權判斷變成「從這個使用者出發，沿著關係邊，能不能走到這個資源的這個權限」的圖可達性查詢。受它啟發的開源實作（如 CNCF 的 OpenFGA）讓這條路普及到 Google 以外。ReBAC 在協作、檔案共享、社交圖這類「權限天生是關係」的領域，比硬塞 RBAC 或 ABAC 都乾淨——但代價是你得維護那張關係圖的一致性，而原本一次屬性比較的判斷，現在可能變成一趟圖遍歷。
 
 ## 一個能讓你選錯的判準，與一個會反咬的習慣
 

@@ -44,7 +44,7 @@ self-attention（本章）：
    「X 的每個位置回頭看 X 自己（包含自己）」
 ```
 
-具體說，self-attention 拿同一批 token 的向量 X，用三個學來的投影矩陣 W_Q、W_K、W_V，**從同一個 X 算出 Q、K、V 三套**（landscape §2 §3.2.3 原文：encoder self-attention 的 Q/K/V 同源自前一層）。於是序列裡每個 token 都有三個身分同時在身上：
+具體說，self-attention 拿同一批 token 的向量 X，用三個學來的投影矩陣 W_Q、W_K、W_V，**從同一個 X 算出 Q、K、V 三套**（原始論文 §3.2.3 原文：encoder self-attention 的 Q/K/V 同源自前一層）。於是序列裡每個 token 都有三個身分同時在身上：
 
 - 當 **query** 時，它在問：「我（這個位置）該看序列裡的誰？」
 - 當 **key** 時，它在被別人衡量：「別的位置在找的東西，像不像我？」
@@ -313,7 +313,7 @@ query:it        2.0     1.0    0.0
 ## 延伸閱讀
 
 - **Vaswani et al. 2017「Attention Is All You Need」§3.2.3 與 Table 1**（arXiv 1706.03762，https://arxiv.org/abs/1706.03762 ）：本章兩個硬核心的原始出處。§3.2.3 講三種注意力裡 encoder self-attention 的 Q/K/V 同源、每個位置關注所有位置；Table 1 用一張表把 self-attention（O(n²·d)、循序 O(1)、路徑 O(1)）和 RNN（O(n·d²)、循序 O(n)、路徑 O(n)）並排——直接讀那張表，你會看懂「為什麼付 O(n²) 是划算的交易」。
-- **Jay Alammar「The Illustrated Transformer」**（https://jalammar.github.io/illustrated-transformer/ ）：脊椎那句「the animal didn't cross the street because it...」的視覺化普及來源（landscape §8：例子出自 Google 2017 部落格、經此文流傳，**非原論文**）。看它把 self-attention 的 QKᵀ 矩陣畫成熱圖，和本章的 3×3 對照——it 那一行在 animal 上最亮，就是本章手算的那一列。
+- **Jay Alammar「The Illustrated Transformer」**（https://jalammar.github.io/illustrated-transformer/ ）：脊椎那句「the animal didn't cross the street because it...」的視覺化普及來源（例子出自 Google 2017-08 部落格、經此文流傳，**非原論文**）。看它把 self-attention 的 QKᵀ 矩陣畫成熱圖，和本章的 3×3 對照——it 那一行在 animal 上最亮，就是本章手算的那一列。
 - **APXML「Computational Complexity of Self-Attention」**（https://apxml.com/courses/foundations-transformers-architecture/chapter-6-advanced-architectural-variants-analysis/self-attention-complexity ）：把 O(n²·d) 的時間與 O(n²) 的空間拆解得很清楚（QKᵀ 是 n×d 乘 d×n、結果 n×n），本章複雜度論證的對照讀物。讀它確認「n×n 矩陣」就是平方複雜度的唯一來源。
 - **《從後端到 AI Infra》ch03（一張建不了索引的表 / 推論物理）**：本章講「為什麼數學上是 n×n」，那本講「這張 n×n 在推論時的記憶體與頻寬成本（HBM 裡多大、怎麼被反覆讀）」。想知道 O(n²) 在真實硬體上怎麼變成牆，去那本；想知道為什麼相似度查找建不了索引，本書 ch14 接著講原理。
 - **《矩陣是動詞》ch06（矩陣乘法即批量內積）、ch15（內積即相似度）**：QKᵀ 為什麼是「每個 query 對每個 key 的內積一次算完」、為什麼結果形狀是 n×n，運算直覺在那兩章。本章把它們當工具直接用，不重推。

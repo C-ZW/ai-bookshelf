@@ -127,6 +127,8 @@
 
 **這張圖在後面每一章都會出現，每次指出「這一章現在動的是哪條線，是敏化在推 wanting 往上、還是 allostasis 在拉 liking 往下、還是兩條都在動」。記住這張圖，它是整本書的指南針。**
 
+![誘因敏化：想要（Wanting）與喜歡（Liking）的分岔曲線](figures/fig04-wanting-vs-liking.png)
+
 ---
 
 ## Worked Example：一個假想時間軸的逐期歸位
@@ -295,7 +297,7 @@
 
 ## 延伸閱讀
 
-以下資料優先以 landscape 驗證過的為準。
+以下資料優先收錄主要綜述與經典文獻。
 
 - **Berridge & Robinson 2016「Liking, Wanting, and the Incentive-Sensitization Theory of Addiction」**（*American Psychologist*）：這是理解本章最直接的入門綜述。貝里奇本人寫的，把 wanting/liking 分離、誘因顯著性、味覺反應實驗、以及成癮中的兩條曲線分岔，用非技術性的語言整合在一起。PDF 可在密西根大學貝里奇實驗室的網站上公開取得。
 
@@ -305,6 +307,6 @@
 
 - **Berridge 2007「The Debate Over Dopamine's Role in Reward: The Case for Incentive Salience」**（*Psychopharmacology* 191:391–431）：標題直接反映了本章的核心爭論。貝里奇在這篇 41 頁的綜述裡，對「DA 是什麼」的各種競爭解釋做了系統性的評估，並為誘因顯著性框架辯護。同時也誠實標示了辯論仍在進行中的部分。對於想深入了解「為什麼說 DA 是誘因顯著性而不是快感」的讀者，這篇是起點（未驗證：免費取得版本請搜尋作者網頁）。
 
-- **Schultz 2016「Dopamine Reward Prediction-Error Coding」**（*Dialogues in Clinical Neuroscience*）：本書 ch03 的核心依據，在 landscape 裡已驗證。如果你讀完本章想複習「DA 報的是 RPE 而不是快感本身」的實驗背景，從這篇的前三節開始是最快的路。PMC 上可以免費取得（PMC4826767）。
+- **Schultz 2016「Dopamine Reward Prediction-Error Coding」**（*Dialogues in Clinical Neuroscience*）：本書 ch03 的核心依據。如果你讀完本章想複習「DA 報的是 RPE 而不是快感本身」的實驗背景，從這篇的前三節開始是最快的路。PMC 上可以免費取得（PMC4826767）。
 
 - **Berridge 實驗室官網「Neuroscience of Liking and Wanting」**（sites.lsa.umich.edu/berridge-lab）：提供大量公開 PDF，含本章所有核心論文。如果你想直接讀原始資料，從這裡下載比搜尋引擎快。

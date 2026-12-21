@@ -10,24 +10,22 @@
 
 本章要拆清楚兩件事：第一，這套「對齊」的方法到底怎麼運作；第二——也是更反直覺的——**為什麼這種對安全的執著，最後反而養出了 coding 與 agentic 任務上的好口碑**。
 
-## 以什麼著稱：coding/agentic 可靠度，與對齊·可解釋性的研究底（截至 2026-06）
+## 以什麼著稱：coding/agentic 可靠度，與對齊·可解釋性的研究底（截至 2026-12）
 
 先講「是什麼」，標好日期戳，再回頭問「為什麼」。
 
-截至 2026-06，Anthropic 的 Claude 系列以兩組東西著稱，要分開講，因為它們屬於不同層次：
+截至 2026-12，Anthropic 的 Claude 系列以兩組東西著稱，要分開講，因為它們屬於不同層次：
 
 - **🟡 reputation 層（最招牌的口碑）**：**coding 與 agentic 任務的可靠度**。具體的旗艦產品面是 **Claude Code**（在終端機裡把寫程式的工作整段委派給模型）與 computer-use（讓模型操作電腦）。口碑集中在「**長程多步驟的自主性**」（long-horizon multi-step autonomy）與「**指令遵循**」（instruction-following）——也就是：給它一個橫跨很多步、要它自己規劃、用工具、檢查自己成果的髒任務，它跑得相對穩。
-- **✅ 研究底層（可被引用的硬事實）**：**Constitutional AI / RLAIF**（Bai et al., 2022-12，arXiv:2212.08073），以及一條真實的**可解釋性（interpretability）研究線**——被形容為「**模型的神經科學**」。
+- **✅ 研究底層（可被引用的硬事實）**：**Constitutional AI / RLAIF**（Bai et al., 2022-12，arXiv:2212.08073），以及一條真實的**可解釋性（interpretability）研究線**——被形容為「**模型的神經科學**」（一路推進到開源 `circuit-tracer` 與 Jacobian Lens）。
 
-當前的模型版本，要分清楚「已穩定出貨」與「非常新、還在變動」：
+在模型版本線上，2026 年下半年 **Claude 5 / 5.5 / 5.2 系列全面取代了 4.x**：
 
-- ✅ **Claude Opus 4.8**（2026-05-28 發表）——定位在複雜推理、長程 agentic coding、高自主性工作的頂層。
-- ✅ **Claude Sonnet 4.6**（2026-02-17）——coding 接近 Opus，但指令遵循與工具可靠度更好；✅ **Claude Haiku 4.5**（2025-10-15）——最快、最便宜的一層。
-- 🟡 **Claude Fable 5 ＋ Claude Mythos 5**（2026-06-09 發表，號稱「Mythos-class」、Anthropic 至今最強）。Fable 5 是帶安全護欄的公開版；Mythos 5 是同一個模型、拆掉部分護欄、限制給 **Project Glasswing**（先是資安專業人士，後續才開放給部分生物研究者）。
+- ✅ **Claude 5 → 5.5 主力階梯**：Sonnet 5（2026-06 底）、Opus 5（2026-07 底）、Fable 5.1（2026-09-01）之後，Anthropic 在秋初依序換代成 **Claude Opus 5.5**（2026-09-22）、**Claude Sonnet 5.5**（2026-09-28）與 **Claude Haiku 5.5**（2026-10-07）。
+- ✅ **當前頂峰 — Claude Fable 5.2 與 Mythos 5.2（2026-11-09）**：提供 **1M 上下文窗口**與 **128K 最大輸出**。Fable 是帶安全護欄、面向一般市場的最高階公開版；Mythos 則是同血統但解開部分高危護欄、只供授權審查機構使用的受限版。
+- ✅ **2026-06 Fable 5 / Mythos 5 緊急出口管制事件與制度化收束**：回顧這條線之所以震撼產業，是因為它在 2026 年中上演過一次極具代表性的治理衝擊。Fable 5 與 Mythos 5 於 **2026-06-09** 發表後短短三天，美國政府於 **2026-06-12** 因網安護欄越獄（cyber-safeguard jailbreak）疑慮下達**緊急出口管制指令**，迫使 Anthropic 在全球緊急下架兩者。直到 **2026-06-26** 才針對經審查的美國機構解除 Mythos 5 管制、**2026-06-30** 解除 Fable 5 全球限制，並於 **2026-07-01** 重啟全球部署。事件過後，訂閱配額定為永久規則：**Pro 方案對 Fable 僅能使用用量點數（usage credits）；Max / Ultra 方案則設有最高 50% 週額度上限**。原本的限定測試 **Project Glasswing** 也在 **2026-10** 整併制度化為三級 **Cyber Verification Program（CVP：Defense / Red Team / Specialized Access）**，並同步推出平行的 **Life Sciences Verification Program** 管理 Mythos 的生醫存取。
 
-> ⚠️ Fable 5／Mythos 5 是**非常新**的事實（2026-06）。而且 Fable 5 在 **2026-06-23 從 Pro/Max/Team/Enterprise 訂閱方案中被下架**、改成用量計費——官方說法是**容量限制（capacity constraints），不是安全事件**。這條會很快變動，本書只記一筆、標清楚日期戳，不押它的長期狀態（這個「容量晃動」本身也是本章影子的一部分，後面成因拆解會接回來）。
-
-> ⚠️ 截至 2026-06，Claude **以 coding/agentic 可靠度著稱**——不等於「最強的 coding 模型」。至於 benchmark 名次，每幾個月就洗一次牌（見 ch04），而 SWE-bench 這種 agentic coding 榜也會被污染（contamination）與過擬合。「以…著稱」是穩定的，「名次」是會過期的。OpenAI 同樣有 agentic coding 的招牌（見 ch05），這不是單一冠軍的故事。
+> ⚠️ 截至 2026-12，Claude **以 coding/agentic 可靠度著稱**——不等於「最強的 coding 模型」。至於 benchmark 名次，每幾個月就洗一次牌（見 ch04），而 SWE-bench Verified 甚至在 2026-02 因洩漏與測試瑕疵而退役，改由 SWE-bench Pro 與 Terminal-Bench v4.1 等接手。「以…著稱」是穩定的，「名次」是會過期的。OpenAI（GPT-6 家族）同樣有 agentic coding 的招牌（見 ch05），這不是單一冠軍的故事。
 
 ## 招牌方法：Constitutional AI 的「給憲法→自我批評→自我修正」迴路
 
@@ -100,25 +98,27 @@ Anthropic 的第二個研究招牌，要單獨講，因為它是一種**罕見�
 
 為什麼非得做到這一步？因為前面那套 RLHF／Constitutional AI 能塑形的，終究只是模型的**表面行為**——回覆禮不禮貌、拒不拒絕有害請求。但它**測不出模型內部有沒有作弊**：模型可能學會了 reward hacking（鑽獎勵機制的漏洞拿高分，而非真的做對），或是偽裝對齊——表面上順從、討好（sycophancy），骨子裡卻在隱蔽地欺瞞。你只看輸出，分不出「真的對齊」和「學會了演得像對齊」。而當你要把一個模型放進**長程 agent 任務**（讓它自己跑幾十步、用工具、改檔案），這個分不出來就致命了：你最怕的正是它「表面聽話、暗地亂來」。要排除這種風險，光看行為不夠，你被逼著必須**打開黑箱、看模型內部到底在想什麼**——這就是把「安全」當第一性原則時，邏輯上必然推導出來的下一步。可解釋性不是錦上添花的學術興趣，是「要對長程自主的模型有信心」這個需求，逼出來的科學投入。下面兩個里程碑，就是這條投入路上的成果。
 
-兩個可被引用的里程碑（✅）：
+可被引用的研究里程碑（✅）：
 
 - **稀疏自編碼器 / 單義性（sparse autoencoders / monosemanticity，2024）**——Templeton et al. 2024 從 Claude 3 Sonnet 裡，用一種叫「字典學習」的技巧，把混在一起的神經元活化，拆解成一個個**可解讀的「特徵」（feature）**（例如某個特徵專門對「金門大橋」有反應）。這解決的是「模型內部一個神經元同時管很多無關概念（多義性）」這個讓人看不懂的問題。
-- **電路追蹤 / 歸因圖（circuit tracing / attribution graphs，約 2025-03）**——再進一步，不只找出「有哪些特徵」，而是追蹤**這些特徵之間怎麼連、資訊怎麼一步步流過模型**，畫出類似電路圖的東西。
+- **電路追蹤與開源工具 `circuit-tracer`（2025–2026）**——再進一步，不只找出「有哪些特徵」，而是透過跨層轉換器（cross-layer transcoders）與歸因圖（attribution graphs）追蹤**資訊怎麼一步步流過模型**，畫出類似電路圖的東西，並把 **`circuit-tracer`** 開源給社群檢驗。
+- **Emotion Concepts、Jacobian Lens 與 NLAs（2026）**——2026 年這條線直接逼近「偵測隱蔽心理與未說出口的動機」：4 月的 **Emotion Concepts**、7 月 Gurnee et al. 的 **Jacobian Lens / Global Workspace**（探討模型內部的容量受限廣播工作區，作為捕捉「無聲推理（silent reasoning）」與未口頭說出的對齊偽裝的工具），以及年底的 **Natural Language Autoencoders（NLAs）**。這正是前面講的那條邏輯的延續——既然要放模型跑長程 agent，就必須有工具去盯著黑箱內部有沒有「表面順從、暗地跑偏」。
 
 對你來說，這件事有一個非常貼切的橋接：**這就是對黑箱系統做 observability**。你維運過你沒法逐行讀懂的系統——你不會因為讀不懂就放棄，你會插探針、加 trace、拉 metrics，從外部行為反推內部狀態（你那條自建 FluentBit pipeline 做的就是這件事）。可解釋性研究是同一種精神，只是被戳的對象是一個幾千億參數、誰也沒寫過原始碼的神經網路。為什麼這算「研究文化品味」（五變數第四格）而不是隨便哪家都會做的事？因為它**短期內幾乎不直接賺錢**——它不會讓下一版模型在 benchmark 上多幾分。願意長期養一支「看不懂就想辦法看懂」的團隊，本身就是一種價值取向上的押注，而這種押注**最難被抄走**：你可以下載別人的開放權重，但你抄不走一個累積多年的研究品味與團隊。
 
 > ⚠️ 一個誠實的但書（接回 ch19）：可解釋性還很早期，目前能看懂的是模型內部極小一塊，遠不是「已經能完整讀懂模型」。而且「安全」與「可解釋性」也可能被任何一家當成行銷話術——本書的態度是講方法、講取捨，不替任何一家的安全敘事背書。
 
-## 算力·基礎設施：刻意的 multi-cloud（不自研晶片、也不主要靠 Nvidia）
+## 算力·基礎設施：從雙雲避開 Nvidia，演變成「三柱務實租算力」
 
-講完研究與方法，補上算力這格，因為它的形狀很特別、也直接連到本章的影子。
+講完研究與方法，補上算力這格，因為它的形狀在 2026 年出現了戲劇性的務實轉彎，也直接連到本章的影子。
 
-截至 2026-06，Anthropic 是一家**刻意 multi-cloud 的前沿實驗室**，而且它押注的主力，**既不是自研晶片、也不是主要靠 Nvidia GPU**：
+截至 2026-12，Anthropic 依然是**不自研晶片、不自建超大園區的 multi-cloud 實驗室**，但它原本「主要靠 AWS Trainium ＋ Google TPU、避開 Nvidia 擁擠賽道」的姿態，在 2026 年中面對 Claude 與 Claude Code 的爆發性算力飢渴時，演變成了更務實的「**三柱並用（雙雲自研晶片＋向對手租 Nvidia 叢集）**」：
 
-- ✅ **AWS 是主力**。**Project Rainier**（AWS，印第安納州）約 50 萬顆 **Trainium2** 晶片；Anthropic 使用超過 **100 萬顆 Trainium2**；擴大後的合約規模達到「最多 **5GW** 的 Trainium 算力」＋ 十年期 **1,000 億美元**的 AWS 承諾。
-- ✅ **同時也用 Google TPU**（2025-10 的合約，規模達「最多 100 萬顆 TPU」、2026 進入多 GW 等級）。
+- ✅ **AWS Trainium 仍是主力**：Project Rainier 持續擴張，**Trainium3** 在 2026 年放量規模化，搭載 SRAM 加速快速解碼的 **Trainium3SR** 也於 re:Invent 2026 亮相。
+- ✅ **3.5 GW Google TPU / Broadcom 三方大單（2026-04）**：Anthropic 與 Google、Broadcom 簽下 **約 3.5 GW** 下一代 Google TPU 產能的三方協議（覆蓋 2027–2031 年），鎖定中長期 TPU 供給。
+- ✅ **向競爭對手 xAI 租用 Colossus 1（2026 年中–2029 年中）**：最具產業戲劇性的一筆——為了緩解 Claude／Claude Code 的即時容量瓶頸，Anthropic 在 2026 年中與對手 **xAI / SpaceX** 簽訂多年期租約（至 2029 年中），在孟菲斯 **Colossus 1** 園區租用 **超過 220,000 顆 Nvidia GPU（約 300 MW）**！
 
-把這兩條放在一起，Anthropic 的算力身份就清楚了：它**橫跨 AWS Trainium ＋ Google TPU**。對照前兩章——OpenAI 深綁 Azure（ch05）、Google 自研 TPU 垂直整合（ch06）——Anthropic 走的是第三條路：**不自己做晶片（不像 Google），也不把賭注主要押在 Nvidia 那條最擁擠的路上，而是綁在兩家雲廠商的自研／加速晶片上**。這背後是一種風險分散的品味（不被單一供應商鎖死），但代價是：它沒有 Google 那種「模型工程師和晶片工程師同桌設計」的最底層垂直整合紅利——它的晶片，終究是 AWS 和 Google 設計的，不是它自己的。
+把這三條放在一起，Anthropic 的算力性格就非常立體了：它不像 Google 自研 TPU 垂直整合（ch06），也不像 xAI 自建百萬顆等級園區（ch10）——當需求爆炸、現有雙雲供應商的擴張速度追不上時，它甚至願意直接向競爭對手租借超過 22 萬顆 Nvidia GPU 來救火。這背後是一種高度務實的風險與供給調度品味（不被單一雲或單一晶片卡死），但代價同樣沒變：它始終沒有 Google 那種「模型工程師和晶片工程師同桌設計」的最底層垂直整合紅利——而且在尖峰需求來臨時，它必須向外部市場（甚至對手）買單救容量。
 
 ## 成因拆解
 
@@ -128,27 +128,27 @@ Anthropic 的第二個研究招牌，要單獨講，因為它是一種**罕見�
 |---|---|---|
 | 資料 | — | 資料配比不是 Anthropic 招牌差異點，本章不記為主因（資料的跨家全貌見 ch18）。 |
 | 後訓練·對齊 | ✓ **主因** | **Constitutional AI / RLAIF：照憲法「自我批評→自我修正」，把對齊變成可規模化（省人工標註）的工程；這套「照規範自評」的訓練取向，外溢成 coding/agentic 的指令遵循與長程可靠度。這是本章那條被講透的因果鏈。** |
-| 算力·基礎設施 | △ 次因 | 刻意 multi-cloud（AWS Trainium >100 萬顆＋Google TPU），風險分散；但它是「能訓練、能服務」的必要條件，不是「為什麼這家擅長對齊/coding」的源頭。 |
+| 算力·基礎設施 | △ 次因 | AWS Trainium（主力，Trainium3/3SR）＋ Google TPU/Broadcom 3.5 GW 合約（2026-04）＋ 向對手 xAI 租用 Colossus 1 逾 22 萬顆 Nvidia GPU（~300 MW，至 2029）；務實分散供給瓶頸，但仍是「能訓練、能服務」的必要條件，非「為什麼這家擅長對齊/coding」的源頭。 |
 | 研究文化·品味 | ✓ **主因** | 把安全/對齊當第一性原則的價值取向；願意長期養一支短期不賺錢的可解釋性團隊（「模型的神經科學」：SAE/單義性 2024、電路追蹤 2025）。最難被抄走的一格，也是「為什麼是這家先這樣養」的根。 |
 | 產品取向 | △ 次因 | 取向明顯偏**開發者**：Claude Code、computer-use 把外溢出來的 agentic 能力收成開發者面的產品；產品形狀放大了 coding 口碑，但口碑的根在前兩格。 |
 
-一句話收束：**Claude 強在 coding/agentic 可靠度與對齊·可解釋性的研究底，因為〔研究文化·品味（安全為第一性、可解釋性執念）＋後訓練·對齊（Constitutional AI 的自我修正迴路外溢成 agentic 能力）〕兩格主導；算力（multi-cloud）與產品取向（偏開發者）是次因。影子是——安全取向的速度/開放代價，以及相對對手的規模/算力天花板與容量晃動。**
+一句話收束：**Claude 強在 coding/agentic 可靠度與對齊·可解釋性的研究底，因為〔研究文化·品味（安全為第一性、可解釋性執念）＋後訓練·對齊（Constitutional AI 的自我修正迴路外溢成 agentic 能力）〕兩格主導；算力（Trainium＋TPU＋租用 Colossus 1）與產品取向（偏開發者）是次因。影子是——安全與監管的開放／配額代價、相對對手的算力自主性天花板，以及預訓練資料訴訟（*Bartz v. Anthropic*）的現實反差。**
 
 ### (b) 影子
 
-同一組讓它強的選擇，也讓它暴露在對應的弱點上：
+同一組讓它強的選擇，也讓它暴露在對應的弱點與現實張力上：
 
-- **安全取向的速度與開放代價。** 凡事先過安全與對齊這一關，意味著**多一道工序、慢一點出手**；對齊得越緊，模型有時也越容易「過度拒絕」（該答的也婉拒），這是把安全擺第一的結構性副作用。更明顯的是**開放性的代價**：Anthropic 的前沿模型是封閉權重的——你下載不到、改不了、不能 on-prem 自己跑（開源 vs 閉源的兩種世界觀見 ch13）。而最強的 Mythos 5 甚至**刻意限制存取**（只給 Project Glasswing 的資安專業人士、後續部分生物研究者）——這正是「把安全擺第一」最直接的開放代價：能力越強，它越**不**讓你自由取用。
-- **規模與算力相對對手的天花板。** 比起 Google（自研 TPU 垂直整合）、OpenAI（Azure＋Stargate 5,000 億）、xAI（自建 Colossus）、Meta（自有大量 GPU），Anthropic **不擁有自己的晶片、也沒有自己的超大自建叢集**——它的算力是租來的（AWS Trainium ＋ Google TPU）。這是一種風險分散，但也意味著它在「能堆多大、堆多快」這條軸上，結構性地受制於雲廠商的供給與排期，缺少 Google 那種最底層的協同設計紅利。
-- **容量晃動（capacity wobble）。** 這個影子在 2026-06 就具體應驗了：最新的 **Fable 5 在 2026-06-23 從訂閱方案被下架**、改成用量計費，官方理由是**容量限制、不是安全事件**。一家算力靠租、又把資源大量投在安全與可解釋性研究上的實驗室，在「最新最強模型的供給穩定度」上，會比手握自研晶片或超大自建叢集的對手更吃緊。**把錢和算力投向安全的同一個選擇，也讓它在尖峰供給上更容易捉襟見肘。**
+- **安全取向的速度、管制與開放代價。** 凡事先過安全與對齊這一關，意味著**多一道工序、慢一點出手**；對齊得越緊，模型有時也越容易「過度拒絕」（該答的也婉拒）。更明顯的是**開放性與存取受限的代價**：Anthropic 的前沿模型是封閉權重的（開源 vs 閉源見 ch13）；而強到一定程度後，連合法使用者也無法無限制取用——**2026-06-12 至 06-30 的 Fable 5 / Mythos 5 美國緊急出口管制全面停擺**、**2026-07-01 重啟後的配額緊縮**（Pro 僅限用量點數、Max/Ultra 限制最高 50% 週額度），以及 **2026-10 上路的 CVP 三級審查與生醫驗證計畫**，都說明了一件事：把能力與高危安全邊界推到極限，換來的不是更自由的使用體驗，而是**更嚴密的監管審查、資格分級與配額閘門**。
+- **規模與算力自主性的天花板。** 比起 Google（自研 TPU 垂直整合）、OpenAI（Azure＋Stargate 德州 Abilene 832 MW）、xAI（自建 Colossus）、Meta（$135B–$145B capex 自建吉瓦叢集），Anthropic **不擁有自己的晶片、也沒有自建超大型園區**。即便 2026-04 簽下 3.5 GW Google TPU/Broadcom 長約，面對 Claude / Claude Code 的短期供給壓力，它仍不得不在 2026 年中跑去向競爭對手 xAI 租用 Colossus 1 超過 22 萬顆 Nvidia GPU（約 300 MW）。這固然證明了調度靈活，卻也反襯出它在算力供給排程上結構性地受制於外部合作夥伴（甚至對手）。
+- **「安全第一」品牌背後的資料影子（*Bartz v. Anthropic*）。** 安全與對齊的形象，不代表預訓練資料管道就完全乾淨。在著作權集體訴訟 ***Bartz v. Anthropic*** 中，法院於 **2026-07-20** 核准了高達 **15 億美元**的和解案（涵蓋約 482,460 部作品），原因是早年下載使用了盜版影子圖書館（LibGen／PiLiMi）的檔案並須銷毀盜版複本——即使裁決同時保留了「對**合法取得**書籍進行訓練屬於合理使用」的區分（資料暗河與各大版權官司全貌見 ch18）。這提醒我們：在預訓練資料的取得階段，以對齊著稱的實驗室同樣背負過產業共有的原罪。
 
 ### (c) 何時不成立
 
-這個「強項」在以下情況會被打臉，提醒你這是**截至 2026-06 的快照、不是定律**：
+這個「強項」在以下情況會被打臉，提醒你這是**截至 2026-12 的快照、不是定律**：
 
-- **換任務軸**：「coding/agentic 可靠度」是 reputation，不是全能冠軍。截至 2026-06，OpenAI 同樣以 agentic coding 著稱、超長上下文掛在 Google、低成本開放權重掛在 DeepSeek——「誰最強」要分任務，沒有單一冠軍（ch04 已立此規矩）。把「以 coding 著稱」偷換成「coding 最強」就踩線了。
-- **被便宜化／開放權重夾擊**：當 DeepSeek、Qwen 等用開放權重＋極低價格逼近「夠用」的 agentic 品質時，Anthropic「強但封閉且不便宜」的位置會被擠壓——這跟 ch05 OpenAI 面對的下方夾擊是同一種結構性壓力。
-- **被時間推翻**：點版本號、排行榜名次每幾個月洗牌；本章所有版本（Opus 4.8、Fable 5/Mythos 5）與容量晃動（Fable 5 在 2026-06-23 下架）都是 2026-06 的切片，尤其 Fable 5/Mythos 5 是**非常新、極易過期**的事實，三個月後就該重掃。
+- **換任務軸**：「coding/agentic 可靠度」是 reputation，不是全能冠軍。截至 2026-12，OpenAI（GPT-6 家族）同樣以 agentic coding 著稱、長上下文與原生多模態掛在 Google（Gemini 4）、低成本開放權重掛在 DeepSeek 與 Qwen——「誰最強」要分任務，沒有單一冠軍（ch04 已立此規矩）。把「以 coding 著稱」偷換成「coding 最強」就踩線了。
+- **被便宜化／開放權重夾擊**：當 DeepSeek（V4/V4.1）、Qwen（Qwen4）、Mistral（Large 4）與 Meta（Muse Glimmer / Spark Open）用開放權重＋極低價格逼近「夠用」的 agentic 品質時，Anthropic「強但封閉、不便宜且頂層有配額限制」的位置會被擠壓——這跟 ch05 OpenAI 面對的下方夾擊是同一種結構性壓力。
+- **被時間推翻**：點版本號、排行榜名次每幾個月洗牌；本章所有版本（Opus/Sonnet/Haiku 5.5、Fable 5.2 / Mythos 5.2）、6 月出口管制與 7 月配額規則、CVP 分級與 Colossus 1 租約都是 2026-12 的切片，三個月後就該重掃。
 
 ## 紙上推演
 
@@ -183,14 +183,14 @@ Anthropic 的第二個研究招牌，要單獨講，因為它是一種**罕見�
 1. **為什麼**「把安全當第一性原則」反而會外溢成「coding/agentic 好用」？把那條因果鏈（安全所需能力 ↔ agent 所需能力的重疊）講一遍，並說清楚這個強項是「副產品」還是「直接瞄準的靶」。
 2. Constitutional AI 的「給憲法→自我批評→自我修正」迴路，**如果**拿掉「憲法」這份明文規範，會變回什麼？（提示：對回你做 lint/CI 之前的人工 code review）為什麼說 RLAIF 的真正意義是「把人的角色從逐條標註上移到寫憲法」？
 3. 為什麼說「可解釋性研究」要歸到五變數的**研究文化·品味**這格，而不是產品取向？判準是什麼？（提示：這個投入短期賺不賺錢）為什麼這格「最難被抄走」？
-4. Anthropic 的算力走「刻意 multi-cloud（AWS Trainium＋Google TPU）」這條路，和 Google 自研 TPU 垂直整合（ch06）相比，**少了**什麼紅利？**如果不這樣**、改成自研晶片或自建超大叢集，它的影子會怎麼變？
-5. 「容量晃動」（Fable 5 在 2026-06-23 被下架）這個影子，為什麼和「把資源大量投向安全與可解釋性、算力又靠租」這組選擇是同一件事的兩面？
+4. Anthropic 的算力在 2026 下半年演變成「AWS Trainium ＋ Google TPU/Broadcom 3.5 GW ＋ 向對手 xAI 租用 Colossus 1 逾 22 萬顆 Nvidia GPU」的三柱布局。這跟 Google 自研 TPU 垂直整合（ch06）相比，**少了**什麼紅利？為什麼逼到要去跟對手租叢集？
+5. 從 2026-06 Fable 5 / Mythos 5 因緊急出口管制下架、到 7 月重啟後的 Pro 用量點數／Max 50% 週限額與 10 月的 CVP 三級審查——這個影子說明了「把高危能力與安全邊界推到極限」會帶來什麼樣的使用代價？
 6. 你用 CI 把關程式碼，和 Anthropic 用一個「裁判模型」照憲法把關回答，最關鍵的差別在哪？為什麼這個差別意味著「對齊不是一勞永逸的」？
-7. **如果不**用「截至 2026-06／以…著稱」的句式，而直接寫「Claude 是最強的 coding 模型」，會出什麼問題？OpenAI 同樣以 agentic coding 著稱這件事，為什麼正好說明「以…著稱＋日期戳」的講法更站得住？
+7. **如果不**用「截至 2026-12／以…著稱」的句式，而直接寫「Claude 是最強的 coding 模型」，會出什麼問題？OpenAI（GPT-6 家族）同樣以 agentic coding 著稱這件事，為什麼正好說明「以…著稱＋日期戳」的講法更站得住？
 
 ## 延伸閱讀
 
 - **Bai et al., "Constitutional AI: Harmlessness from AI Feedback"（Anthropic，2022-12，arXiv:2212.08073）** — https://arxiv.org/pdf/2212.08073 ——本章招牌方法的第一手來源。讀 abstract 與「SL-CAI（自我批評→自我修正）」「RL-CAI/RLAIF」兩段，把「給憲法讓模型自評」的迴路建立起來（對齊方法的跨家譜系見 ch15）。
-- **Templeton et al., "Scaling Monosemanticity"（Anthropic，2024，從 Claude 3 Sonnet 抽特徵）** — https://transformer-circuits.pub/ ——「模型的神經科學」的代表作。讀它怎麼用稀疏自編碼器把混在一起的神經元拆成可解讀的「特徵」，建立「對黑箱做 observability」的直覺（可解釋性的跨家全貌見 ch19）。
-- **Anthropic, circuit tracing / attribution graphs（約 2025）** — https://transformer-circuits.pub/2025/july-update/index.html ——可解釋性的下一步：不只找特徵，而是追蹤資訊怎麼流過模型、畫出電路圖。讀它對「我們連自己造的東西都看不全懂」這件事的誠實面對（接 ch19）。
-- **Wikipedia, "Claude (language model)"（持續更新）** — https://en.wikipedia.org/wiki/Claude_(language_model) ——版本與時間線的彙整對照（Opus 4.8、Sonnet 4.6、Fable 5/Mythos 5 等）。當作日期戳的對照，但記得這類條目每幾個月就過期，Fable 5/Mythos 5 是 ⚠️ 非常新、極易變動。
+- **Templeton et al., "Scaling Monosemanticity"（Anthropic，2024，從 Claude 3 Sonnet 抽特徵）** — https://transformer-circuits.pub/ ——「模型的神經科學」的代表作。讀它怎麼用稀疏自編碼器把混在一起的神經元拆成可解讀的「特徵」，建立「對黑箱做 observability」的直覺（可解釋性的跨家全貌與 SAE vs 線性探針爭議見 ch19）。
+- **Anthropic, circuit tracing / `circuit-tracer` / Jacobian Lens（transformer-circuits.pub，2025–2026）** — https://transformer-circuits.pub/2025/july-update/index.html ——可解釋性的下一步：從歸因圖與開源 `circuit-tracer`，一路延伸到 2026 年的 Emotion Concepts、Jacobian Lens / Global Workspace 與 NLAs。讀它對「我們連自己造的東西都看不全懂」這件事的誠實面對（接 ch19）。
+- **Wikipedia, "Claude (language model)"（持續更新）** — https://en.wikipedia.org/wiki/Claude_(language_model) ——版本與時間線的彙整對照（Claude 5 / 5.5、Fable 5.2 / Mythos 5.2、6 月出口管制與 CVP 脈絡等）。當作日期戳的對照，但記得這類條目每幾個月就過期，Fable / Mythos 存取規則是 ⚠️ 持續變動。

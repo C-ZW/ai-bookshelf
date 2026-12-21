@@ -1,4 +1,4 @@
-# 成本與延遲優化：從 $152,250/月壓到 $18,000/月的工程帳本
+# 第 8 章：成本與延遲優化：從 $152,250/月壓到 $18,000/月的工程帳本
 
 `OrderOps` 上線後的第一張帳單往往會讓工程團隊震驚：日工單量 `50,000` 筆／天（`1,500,000` 筆／月，以 30 天計），若全部交給預設工作層 Claude Sonnet 5.5 處理且不開快取，每筆工單歷經 5 回合、累計消耗 `42,000` 輸入 tokens 與 `1,750` 輸出 tokens，單筆成本高達 `$0.1015`，每月帳單就是 `$152,250`。這章拆解五大降本槓桿與四大延遲優化手法，並用可驗算的工程帳本，在所列假設下將模型 token 費用估算壓至約 `$14,789.55/月`；至於能否達成完整的 `≤ $18,000` 月成本目標（單筆 `≤ $0.012`、降幅 `≥ 88.18%`；若僅達 88% 仍為 `$18,270/月`）與分流 `p95 ≤ 2.5` 秒、多步工具處置 `p95 ≤ 18` 秒兩項延遲 SLO，仍須納入摘要、升級、重試與平行護欄等額外成本，並以實際工作負載與端到端量測驗證。
 
@@ -63,7 +63,7 @@ API 回應的 `usage` 物件會明確區分三類輸入：`input_tokens`（未�
 
 ### 2. OrderOps 五階段降本瀑布帳本（Worked Example）
 
-以下帳本以 `running-examples.md` 基準數字計算（`1,500,000` 筆／月，5m TTL 假設可快取前綴的 token 讀取占比為 90%、冷寫入 10%，實效讀取倍率為 `0.9 × read_mult + 0.1 × 1.25`，即 Haiku `0.215`、Sonnet/Opus `0.170`；中間值不捨入，金額採十進位四捨五入）：
+以下帳本以 `OrderOps` 基準數字計算（`1,500,000` 筆／月，5m TTL 假設可快取前綴的 token 讀取占比為 90%、冷寫入 10%，實效讀取倍率為 `0.9 × read_mult + 0.1 × 1.25`，即 Haiku `0.215`、Sonnet/Opus `0.170`；中間值不捨入，金額採十進位四捨五入）：
 
 ```text
 OrderOps 5 階段降本瀑布帳本（1,500,000 筆/月）
@@ -91,7 +91,7 @@ Stage 3: 工具分組精簡（5×3,600 = 18,000 cached）+ 回傳裁剪（7,000 
   - 加權單筆: $0.0181062 -> 月成本: $27,159.30（累積降幅 82.2%）
 
 Stage 4: Batch API 50% 折扣（假設佔成本加權 30% 之工作負載轉入 Batch，整體倍率 0.85）
-  - 加權單筆: $0.01539027 -> 月成本: $23,085.41（累積降幅 84.8%）
+  - 加權單筆: $0.01539027 -> 月成本: $23,085.41（精確值 $23,085.405，四捨五入至分；累積降幅 84.8%）
 
 Stage 5（待實測驗證情境）: 結構化輸出精簡（平均回合 5 -> 3.5，輸出 1,750 -> 1,050）
   - 輸入: 13,500 cached（3.5×3,600=12,600 + 900 對話前綴）+ 4,500 uncached；輸出: 1,050
@@ -103,6 +103,10 @@ Stage 5（待實測驗證情境）: 結構化輸出精簡（平均回合 5 -> 3.
     inference_geo="us"（1.1×）為 $16,268.51/月，單改 1h TTL 為 $16,028.85/月，
     兩者並用為 $17,631.74/月。
 ```
+
+![OrderOps 五階段降本瀑布圖](figures/fig08-cost-waterfall.png)
+
+![Prompt Caching 命中率與輸入成本降幅](figures/fig08-cache-hit-cost.png)
 
 ### 3. 延遲拆解、計費帳本 Schema 與四大優化手法
 
@@ -151,7 +155,7 @@ CREATE INDEX idx_ledger_tenant_time ON ticket_cost_ledger (tenant_id, created_at
 
 ## 動手做
 
-完整可執行範例位於 [examples/ts/ch08/index.ts](examples/ts/ch08/index.ts) 與 [examples/py/ch08/main.py](examples/py/ch08/main.py)（兩份範例在本地驗證路由邏輯、工具分組與 Stage 5 瀑布計算，不直接呼叫 Claude API；若工具分組涵蓋 MCP，須區分應用程式作為 MCP client 使用 Streamable HTTP，與 Claude Messages API 透過 `mcp_servers`／`mcp_toolset` 代呼叫遠端工具的 Connector，並明定工具授權、租戶憑證與資料出境邊界）。以下節錄核心的 Model Router：
+完整可執行範例位於 [examples/ts/ch08/index.ts](../examples/ts/ch08/index.ts) 與 [examples/py/ch08/main.py](../examples/py/ch08/main.py)（兩份範例在本地驗證路由邏輯、工具分組與 Stage 5 瀑布計算，不直接呼叫 Claude API；若工具分組涵蓋 MCP，須區分應用程式作為 MCP client 使用 Streamable HTTP，與 Claude Messages API 透過 `mcp_servers`／`mcp_toolset` 代呼叫遠端工具的 Connector，並明定工具授權、租戶憑證與資料出境邊界）。以下節錄核心的 Model Router：
 
 ```typescript
 export function routeTicket(ticket: OrderOpsTicket): RoutingDecision {

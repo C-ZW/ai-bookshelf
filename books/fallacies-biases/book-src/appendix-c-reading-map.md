@@ -149,7 +149,7 @@
 
 ## 經典偏誤複製狀態總表
 
-彙整 ch17 與 ch19 及 landscape §5，去重，附複製狀態標籤與時點。引用任一條必帶狀態標籤與時點 (2026-06)，必 hedge，必區分「未複製/縮水/調節」與「確定不存在/造假」。
+彙整 ch17 與 ch19，去重，附複製狀態標籤與時點。引用任一條都應帶狀態標籤與時點 (2026-06)，保留餘地，並嚴格區分「未複製/縮水/調節」與「確定不存在/造假」。
 
 ```text
 偏誤／效應                      複製狀態         說明（2026-06）
@@ -188,7 +188,7 @@ Dunning–Kruger（極端版）        ⚠️ 大半是統計假象  Nuhfer 2016
                                                  ch19
 行為者—觀察者不對稱              ⚠️ 修正後趨零     Malle 2006（173 研究）整合分析；ch15
 ─────────────────────────────────────────────────────────────────────────────
-★ 站穩  ⚠️ 縮水/調節/翻案  → 全部引用必標 (2026-06)、必 hedge、
+★ 站穩  ⚠️ 縮水/調節/翻案  → 全部引用必標 (2026-06)、保留餘地，
                               必區分「縮水/調節」與「確定造假/不存在」
 ```
 
@@ -207,7 +207,7 @@ Dunning–Kruger（極端版）        ⚠️ 大半是統計假象  Nuhfer 2016
 
 - **Tversky & Kahneman, "Judgment under Uncertainty: Heuristics and Biases", _Science_ 185:1124–1131（1974）** — 服務 ch02/ch03/ch04。三大捷思（可得性、代表性、錨定）的綱領論文，讀引言那段「高度經濟且通常有效，但導致系統性且可預測的錯誤」。公開 PDF：https://www.science.org/doi/10.1126/science.185.4157.1124
 - **Tversky & Kahneman, "Availability: A Heuristic for Judging Frequency and Probability", _Cognitive Psychology_ 5:207–232（1973）** — 服務 ch03。可得性捷思的原始出處；讀字母題與「想像難易度」實驗，看機制怎麼被分離出來。
-- **Lichtenstein et al. (1978), "Judged Frequency of Lethal Events"** — 服務 ch03。死因頻率高低估的經典資料；⚠️ 1978 年數字，引用必 hedge。
+- **Lichtenstein et al. (1978), "Judged Frequency of Lethal Events"** — 服務 ch03。死因頻率高低估的經典資料；⚠️ 1978 年數字，不宜當成恆定常數。
 - **Buehler, Griffin & Ross, "Exploring the 'Planning Fallacy'"（_JPSP_, 1994）** — 服務 ch04。規劃謬誤最有名的實證（學生論文組）；讀「實際比最壞情況還慢」那段，對工程師有切膚之痛。
 - **Gigerenzer & Todd 等，《Simple Heuristics That Make Us Smart》（1999）** — 服務 ch02。捷思「在對的環境甚至更準」（less-is-more）的代表作；「偏誤＝人很笨」最有力的反駁。
 - **"Bounded Rationality"，_Stanford Encyclopedia of Philosophy_**（plato.stanford.edu/entries/bounded-rationality/） — 服務 ch02。賽門的有限理性與滿意化（satisficing）的精確梳理。
@@ -215,7 +215,7 @@ Dunning–Kruger（極端版）        ⚠️ 大半是統計假象  Nuhfer 2016
 ### 邏輯謬誤
 
 - **Internet Encyclopedia of Philosophy, "Validity and Soundness"**（iep.utm.edu/val-snd/） — 服務 ch06。有效性與健全性最乾淨的權威定義；讀「有效論證可以有假前提」那段。
-- **Internet Encyclopedia of Philosophy, "Fallacies"**（iep.utm.edu/fallacy/） — 服務 ch06/ch07/ch08。查 "argument from fallacy"（訴諸謬誤）條目，對應 landscape T10；查假兩難、滑坡、乞題的學術定義。
+- **Internet Encyclopedia of Philosophy, "Fallacies"**（iep.utm.edu/fallacy/） — 服務 ch06/ch07/ch08。查 "argument from fallacy"（訴諸謬誤）條目；查假兩難、滑坡、乞題的學術定義。
 - **Wikipedia, "Wason selection task"**（en.wikipedia.org/wiki/Wason_selection_task） — 服務 ch05。四卡片任務的標準陳述與具體脈絡版促進效應整理；讀 "abstract version" 與 "content effects" 兩段。
 - **Wikipedia, "Enthymeme"**（en.wikipedia.org/wiki/Enthymeme） — 服務 ch06。省略三段論與隱藏前提的標準說明；Part IV 重建論證的基礎。
 - **Walton, D., _Slippery Slope Arguments_（牛津，1992）** — 服務 ch08。「滑坡何時是謬誤、何時是正當論證」的專書討論；「合理後果推估 vs 謬誤滑坡」的分界在這裡。

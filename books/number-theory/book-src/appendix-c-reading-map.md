@@ -94,7 +94,7 @@
    先定義「質數」（ch01）；讀歐幾里得 IX.20 的建構式論證——不是反
    證法、N 不必是質數、30031=59×509 反例（ch03）；再看「無窮」與
    「稀疏」如何並存、沙漠可任意長但質數永不用完（ch05）。
-   三章讀完，你可以對另一個工程師講清楚歐幾里得的美在哪、以及 T1
+   三章讀完，你可以對另一個工程師講清楚歐幾里得的美在哪、以及
    「建構式 vs 反證法」的區別。
 
 路徑 E：想感受「細節裡的謎」（Part IV 全覽）
@@ -170,7 +170,7 @@ FTA（算術基本定理）唯一分解被      ch02 埋伏筆          《這�
 
 ### 質數基礎與無窮性
 
-- **Keith Conrad, "The Infinitude of the Primes"**（kconrad.math.uconn.edu/blurbs/ugradnumthy/infinitudeofprimes.pdf）—— 服務 ch03。大學講義，專門澄清「建構式 vs 反證法」的混淆，並收錄多個質數無窮的不同證明（含歐拉倒數和發散的路子）；讀第一節即可看清本章的核心區別（T1）。
+- **Keith Conrad, "The Infinitude of the Primes"**（kconrad.math.uconn.edu/blurbs/ugradnumthy/infinitudeofprimes.pdf）—— 服務 ch03。大學講義，專門澄清「建構式 vs 反證法」的混淆，並收錄多個質數無窮的不同證明（含歐拉倒數和發散的路子）；讀第一節即可看清本章的核心區別。
 
 - **Keith Conrad, "The Fundamental Theorem of Arithmetic"**（kconrad.math.uconn.edu 的 expository notes）—— 服務 ch02。存在性與唯一性分開證、VII.30 引理怎麼撐住唯一性，寫得乾淨；想看比本章更完整的推導讀這份。
 

@@ -82,7 +82,7 @@ ch09 提過一個更狠的特例：**置換不變（permutation invariant）**�
 
 「self-attention 是集合運算」不是我事後安的帽子。2019 年有一篇論文就是衝著「用 attention 處理**集合輸入**」去設計的：
 
-**Lee et al. 2019「Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks」（arXiv 1810.00825，ICML 2019，照 landscape §5）。** 它要解的問題是「輸入是一個集合、輸出是這個集合的某個函數」——比如給一堆點，估計它們的聚類中心；給一堆數，算它們的某個統計量。這類問題的鐵律就是上一節那條：**輸出不准依賴元素的順序**。Set Transformer 的貢獻是把 attention 拆成兩種積木（2026-06 查證）：
+**Lee et al. 2019「Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks」（arXiv 1810.00825，ICML 2019）。** 它要解的問題是「輸入是一個集合、輸出是這個集合的某個函數」——比如給一堆點，估計它們的聚類中心；給一堆數，算它們的某個統計量。這類問題的鐵律就是上一節那條：**輸出不准依賴元素的順序**。Set Transformer 的貢獻是把 attention 拆成兩種積木（2026-06 查證）：
 
 - **SAB（Set Attention Block）= self-attention，是置換等變的**——n 個元素進、n 個元素出，互相 attend，重排輸入就重排輸出。這正是我們上一節證的東西，他們把它當成「讓集合元素彼此交互」的零件。
 - **PMA（Pooling by Multi-head Attention）= 置換不變的池化**——用一組學來的「seed 向量」當 query，去 attend 那 n 個元素，把它們**聚合**成固定數量的輸出。這一步把「等變」收成「不變」（呼應上一節 `sum`/聚合那條線）。
@@ -166,7 +166,7 @@ it 節點按這組邊權重聚合三個鄰居送來的訊息（value）：
 
 **通用近似（universal approximation）。** 在足夠的頭數、維度與深度下，Transformer 可以任意精度逼近一大類「序列到序列」的連續函數（這是「通用近似器」這個說法的內容）。直覺上的關鍵其實正是本章主題的反面：**裸 attention 是置換等變的、表達力受對稱性所限**，所以要逼近一般（非置換等變的）序列函數，你**必須**靠位置編碼把對稱性打破、再靠 FFN 提供逐位置的非線性。換句話說，attention 負責「混合資訊」、位置編碼負責「分辨位置」、FFN 負責「逐點變換」，三者合起來才通用——**單靠 attention 不夠**（這條伏筆下一節的秩坍縮會收）。嚴謹度標示：通用近似定理的精確敘述與證明本書不展開（直覺帶過，指向延伸閱讀）；你只要抓住「為什麼需要這三件事湊齊」這個結構直覺。
 
-**圖靈完備（Turing complete）。** 更猛的一個結果：**Pérez et al.「Attention is Turing-Complete」（JMLR 2021，照 landscape；2026-06 查證 JMLR v22）** 證明 Transformer 可以模擬任意圖靈機——也就是說，原則上它能算「任何可計算的東西」。但這個宣稱的前提**極不現實**，必須講清楚，否則就是把定理當口號：
+**圖靈完備（Turing complete）。** 更猛的一個結果：**Pérez et al.「Attention is Turing-Complete」（JMLR 2021；2026-06 查證 JMLR v22）** 證明 Transformer 可以模擬任意圖靈機——也就是說，原則上它能算「任何可計算的東西」。但這個宣稱的前提**極不現實**，必須講清楚，否則就是把定理當口號：
 
 ```text
   「Attention is Turing-Complete」的前提（Pérez et al. 2021，2026-06 查證）
@@ -179,7 +179,7 @@ it 節點按這組邊權重聚合三個鄰居送來的訊息（value）：
   (4) 先把輸入完整讀一遍、且允許足夠多步的自迴歸解碼（等於給它無界的「工作帶」）
 ```
 
-最該記住的是 **(1)**：圖靈機的威力來自它有一條**無限長的紙帶**；一個真實的 Transformer 跑在有限位元的硬體上、context 也有限，它其實是一台（雖然巨大的）**有限狀態機**，嚴格說**不**圖靈完備。所以這個定理的正確讀法不是「LLM 什麼都能算」，而是「attention＋自迴歸這套架構在計算上沒有原理性的天花板——天花板是精度與長度這些工程資源，不是機制本身」。這是個漂亮、但需要小心引用的結果（landscape 提醒：明寫前提）。
+最該記住的是 **(1)**：圖靈機的威力來自它有一條**無限長的紙帶**；一個真實的 Transformer 跑在有限位元的硬體上、context 也有限，它其實是一台（雖然巨大的）**有限狀態機**，嚴格說**不**圖靈完備。所以這個定理的正確讀法不是「LLM 什麼都能算」，而是「attention＋自迴歸這套架構在計算上沒有原理性的天花板——天花板是精度與長度這些工程資源，不是機制本身」。這是個漂亮、但需要小心引用的結果（務必看清前提）。
 
 > **這裡反直覺在哪**：你大概以為「看不見順序」是個弱點——一個連 dog bites man 和 man bites dog 都分不出的機制（ch09），能強到哪去？但表達力的結論反過來說：attention 的力量恰恰來自它「先把所有東西平等地當集合對待」這個極簡的對稱起點，**威力是靠後面外加的零件（位置、FFN、深度）一層層解放出來的**。極簡的集合運算 + 補上的零件 = 通用甚至（理想化下）圖靈完備。這跟全書的主旋律一致：三步骨架本身極小，撐起整個時代靠的是怎麼把它組裝起來。
 
@@ -187,7 +187,7 @@ it 節點按這組邊權重聚合三個鄰居送來的訊息（value）：
 
 上一節說「單靠 attention 不夠、要靠 FFN 與深度」。ch13 也賣過一個關子：純堆 attention 會**秩坍縮**，殘差與 FFN 是解藥。現在用「集合運算」這副鏡片，正好把這個現象看穿——它其實是訊息傳遞的一個已知毛病。
 
-**Dong et al. 2021「Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth」（arXiv 2103.03404，ICML 2021 oral，照 landscape §5；2026-06 查證）** 的結果：把**純** self-attention（拿掉殘差、拿掉 MLP）一層層往上堆，輸出會**雙指數速度**地坍縮到**秩 1**——也就是所有 token 的輸出向量收斂成幾乎一模一樣的同一個向量。論文把這個傾向叫「token uniformity（token 趨同）」（2026-06 查證）。
+**Dong et al. 2021「Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth」（arXiv 2103.03404，ICML 2021 oral，2026-06 查證）** 的結果：把**純** self-attention（拿掉殘差、拿掉 MLP）一層層往上堆，輸出會**雙指數速度**地坍縮到**秩 1**——也就是所有 token 的輸出向量收斂成幾乎一模一樣的同一個向量。論文把這個傾向叫「token uniformity（token 趨同）」（2026-06 查證）。
 
 為什麼？用訊息傳遞的直覺一秒就懂：**每一層 attention 都是「每個節點把鄰居的向量加權平均進自己」——平均是一個平滑操作。** 你對一鍋資料反覆做加權平均，它會越來越平、差異越來越小，最後糊成一團。一次平均把差異抹掉一點，兩次抹掉更多，層層複合下來，所有 token 就被「平均」到同一個點。圖神經網路那邊早就給這個毛病起了名字——**over-smoothing（過度平滑）**：GNN 堆太多層，節點特徵會收斂成同一個值、失去區分度（2026-06 查證，self-attention 也被分析為一種低通濾波器，層數越多越只剩低頻、抹掉高頻細節）。**秩坍縮和 over-smoothing 是同一件事的兩個名字**——一個從矩陣的秩看，一個從圖上節點趨同看，都是「反覆加權平均把東西抹平」的後果。這又是「attention＝訊息傳遞」這個對應的紅利：GNN 踩過的坑，attention 一模一樣會踩。
 
@@ -212,7 +212,7 @@ softmax 的分母是「對所有 key 的 exp 分數求和」。這意味著各�
   競爭       分母耦合所有位置      全域檢索：贏家漲、其餘必須讓位（本節重點）
 ```
 
-那能不能換掉它？能，而且這是個活躍的研究方向，但要誠實標時點。**Apple 2024「Theory, Analysis, and Best Practices for Sigmoid Self-Attention」（arXiv 2409.04431，ICLR 2025，照 landscape；2026-06 查證）** 把 softmax 換成**逐位置獨立的 sigmoid**（每個位置自己過一個 sigmoid，分母不再耦合所有位置——**放棄了競爭性**）。結果：sigmoid attention 的 Transformer **仍是通用近似器**，且他們的 FlashSigmoid 核在 H100 上比 FlashAttention-2 推論快約 17%（2026-06 查證）。其他替代品（ReLU/Softplus 注意力等）也有人試。
+那能不能換掉它？能，而且這是個活躍的研究方向，但要誠實標時點。**Apple 2024「Theory, Analysis, and Best Practices for Sigmoid Self-Attention」（arXiv 2409.04431，ICLR 2025，2026-06 查證）** 把 softmax 換成**逐位置獨立的 sigmoid**（每個位置自己過一個 sigmoid，分母不再耦合所有位置——**放棄了競爭性**）。結果：sigmoid attention 的 Transformer **仍是通用近似器**，且他們的 FlashSigmoid 核在 H100 上比 FlashAttention-2 推論快約 17%（2026-06 查證）。其他替代品（ReLU/Softplus 注意力等）也有人試。
 
 但這裡是取捨的核心：放棄競爭性換來了什麼、損失了什麼？
 
@@ -227,7 +227,7 @@ softmax 的分母是「對所有 key 的 exp 分數求和」。這意味著各�
               （ch15）              token 級精確回憶會吃虧
 ```
 
-⚠️（2026-06）替代品這塊演變很快，但實證的共識是：**softmax 在「全域競爭/精確檢索」上仍然領先，多數混合模型即使引入別的層也保留 softmax 注意力**（landscape §5、§7，標時點）。所以本書的立場：softmax 不是唯一可能、也不是天上掉下來的神諭，它是「合法分布 + soft-argmax + 競爭」這三條性質的一個特別好用的組合；換掉它的代價，通常是丟掉其中某一條（最常丟的是競爭性）。哪個更好，2026-06 未定論，這條線一路通往 ch22 的架構之爭。
+⚠️（2026-06）替代品這塊演變很快，但實證的共識是：**softmax 在「全域競爭/精確檢索」上仍然領先，多數混合模型即使引入別的層也保留 softmax 注意力**（2026-06 觀察）。所以本書的立場：softmax 不是唯一可能、也不是天上掉下來的神諭，它是「合法分布 + soft-argmax + 競爭」這三條性質的一個特別好用的組合；換掉它的代價，通常是丟掉其中某一條（最常丟的是競爭性）。哪個更好，2026-06 未定論，這條線一路通往 ch22 的架構之爭。
 
 ## 故障模式與直覺陷阱
 

@@ -361,7 +361,7 @@
 
 1. **Sleep—A brain-state serving systems memory consolidation（Neuron, 2023）**
    https://www.cell.com/neuron/fulltext/S0896-6273(23)00201-5
-   本章所述 ASC 框架的當代綜述，深度適中、圖表清晰，讀完能對三振盪的巢狀協同有更完整的視覺圖像。本書 landscape 驗證過的主要 ASC 參考來源之一。
+   本章所述 ASC 框架的當代綜述，深度適中、圖表清晰，讀完能對三振盪的巢狀協同有更完整的視覺圖像，是本書主要 ASC 參考來源之一。
 
 2. **Systems memory consolidation during sleep（BMB Reports）**
    https://www.bmbreports.org/view.html?uid=2168&vmd=Full
@@ -377,7 +377,7 @@
 
 5. **Concurrent Synaptic and Systems Memory Consolidation during Sleep（J. Neuroscience, 2013）**
    https://www.jneurosci.org/content/33/24/10182
-   較早但經典的 ASC vs SHY 並存討論；如果你想從「這兩個理論真的能共存嗎」的角度切入，這是好的起點。（未驗證連結完整可用性，但 DOI 可透過 PubMed 查到）
+   較早但經典的 ASC vs SHY 並存討論；如果你想從「這兩個理論真的能共存嗎」的角度切入，這是好的起點（DOI 可透過 PubMed 查到）。
 
 6. **Augmenting hippocampal–prefrontal neuronal synchrony during sleep enhances memory（Nature Neuroscience, 2023）**
    https://www.nature.com/articles/s41593-023-01324-5

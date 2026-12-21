@@ -47,7 +47,7 @@ Pod 是 Kubernetes 排程與部署的最小單位。它包一個或多個容器�
 
 這就是 Service 解的問題，而它解的方式比表面上精巧得多。
 
-Service 給「一組會變動的 Pod」一個**穩定的虛擬 IP（ClusterIP）**和一個 DNS 名。前端只認這個固定地址，完全不需要知道後面到底是哪三個、IP 是多少、剛剛換過沒。但這裡有個必須看清的機制問題：**這個虛擬 IP 後面沒有任何一個真實的行程在監聽。** 它不是一個 proxy 伺服器，沒有一台機器叫這個 IP。那流量怎麼到得了真正的 Pod？
+Service 給「一組會變動的 Pod」一個**穩定的虛擬 IP**（ClusterIP）和一個 DNS 名。前端只認這個固定地址，完全不需要知道後面到底是哪三個、IP 是多少、剛剛換過沒。但這裡有個必須看清的機制問題：**這個虛擬 IP 後面沒有任何一個真實的行程在監聽。** 它不是一個 proxy 伺服器，沒有一台機器叫這個 IP。那流量怎麼到得了真正的 Pod？
 
 關鍵在兩層。第一層是**誰算出「現在哪些 Pod 該收流量」**。Service 用一個 label selector（比如 `app=checkout`）來動態框定它的後端。一個叫 EndpointSlice controller 的 controller 跑著它自己的調和迴圈：持續觀察「哪些 Pod 匹配這個 selector **且目前是 ready 的**」，把這份名單維護成一組 **EndpointSlice** 物件（這是較新的機制，取代了早年那個會在端點數一多就拖垮 API server 的單一 Endpoints 物件；EndpointSlice 自 1.21 起為 stable，而 kube-proxy 在更早的 1.19 就已預設改讀它）。注意「且目前是 ready 的」——一個 Pod 的 readiness probe 失敗時，它的 IP 會被**從 EndpointSlice 移除**，Service 就不再把流量送給它（probe 的設定語意與健康檢查機制見〈health check：liveness 與 readiness〉，這裡只需知道「readiness 決定一個 Pod 在不在 Service 的派送名單上」）。
 

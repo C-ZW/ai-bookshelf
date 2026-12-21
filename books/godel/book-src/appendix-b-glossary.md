@@ -169,8 +169,8 @@
 
 **證明論序數（proof-theoretic ordinal）**：形式理論 F 的邏輯強度對應的那個序數，代表「要擔保 F 一致需要多強的外部超限歸納」；PA 的是 ε₀。（ch15）
 
-**PRA（原始遞迴算術, Primitive Recursive Arithmetic）**：根岑 1936 一致性證明的基底——把「到 ε₀ 的無量詞超限歸納」加在 PRA 上，就足夠證 PA 一致；PRA 本身是比 PA 弱的算術系統，被認為是比 PA 更「有限性」的。（ch15）
+**PRA（原始遞迴算術，Primitive Recursive Arithmetic）**：根岑 1936 一致性證明的基底——把「到 ε₀ 的無量詞超限歸納」加在 PRA 上，就足夠證 PA 一致；PRA 本身是比 PA 弱的算術系統，被認為是比 PA 更「有限性」的。（ch15）
 
-**真理溢出證明（truth exceeds provability）**：本書的中央張力——任何夠強又一致的形式系統，都說得出一個自己無法判定的真句子。G 在 ℕ 中為真（⑤身份：語意），卻在 F 中不可證（⑤身份：語法）——這個裂縫就是不完備定理的核心。（ch07、ch16）
+**真理溢出證明（truth exceeds provability）**：本書的中央張力——任何夠強又一致的形式系統，都說得出一個自己無法判定的真句子。G 在 ℕ 中為真（④身份：語意），卻在 F 中不可證（⑤身份：語法）——這個裂縫就是不完備定理的核心。（ch07、ch16）
 
 **希爾伯特四根柱子的結算（Hilbert's four pillars）**：完備（被第一定理 ch07 拆）、一致性自證（被第二定理 ch08 拆）、可判定 Entscheidungsproblem（被 Church/Turing 1936 拆，ch09/ch10）、有限性自證（被第二定理兼根岑的代價釘死，ch08/ch15）。（ch16）

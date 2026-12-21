@@ -2,7 +2,7 @@
 
 > **這份地圖在做什麼**：把全書 22 章各自「## 延伸閱讀」推薦過的資源，去重、分類、排成三條路——**往抽象走、往數值走、往應用走**。每條只放一句話，告訴你它為什麼值得讀、該看哪一段、它接的是本書哪一章。最後給「如果只看三樣」的精選，和書架上四本鄰書的銜接點。
 >
-> **收錄原則**：只放 `landscape-2026-06` 或各章已實際引用、且確認存在的連結。沒把握的標「（未驗證）」並請你自己查一眼再點。所有連結 2026-06 驗證；線代是接近永恆的數學，連結壞掉的機率低，但網站搬家總會發生——若某條打不開，用標題去搜尋多半找得到。
+> **收錄原則**：只放各章已實際引用、且確認存在的連結。沒把握的標「（未驗證）」並請你自己查一眼再點。所有連結 2026-06 驗證；線代是接近永恆的數學，連結壞掉的機率低，但網站搬家總會發生——若某條打不開，用標題去搜尋多半找得到。
 
 ---
 
@@ -85,7 +85,7 @@
 
 - **Kurt Bryan & Tanya Leise，《The $25,000,000,000 Eigenvector: The Linear Algebra Behind Google》，SIAM Review 48(3)（2006）**。接 ch21。**標題就是 PageRank 那一章的驚嘆點**——把 PageRank 完全當成一個特徵向量問題從線代角度講透（隨機矩陣、Perron–Frobenius、阻尼 0.85、power iteration），深度恰好接本書、又補了嚴格細節。想把 ch21 每一步釘死，這是最佳單篇。<https://epubs.siam.org/doi/10.1137/050623280>
 
-- **Sergey Brin & Larry Page，《The Anatomy of a Large-Scale Hypertextual Web Search Engine》（WWW7, 1998）**。接 ch21。PageRank 的原始論文，第 2.1 節定義 PageRank 與隨機衝浪者模型、給出阻尼係數。「十億帝國的地基」原文，篇幅不長、工程味很重。landscape 驗證過的 upenn 講義鏡像：<https://www2.math.upenn.edu/~kazdan/210/210F08/LectureNotes/Google/Brin-Page.html>　（ch21 另引用了 Stanford infolab 鏡像 <http://infolab.stanford.edu/~backrub/google.html>，內容相同但 2026-06 取回逾時、**未驗證**，建議用上面 upenn 鏡像。）
+- **Sergey Brin & Larry Page，《The Anatomy of a Large-Scale Hypertextual Web Search Engine》（WWW7, 1998）**。接 ch21。PageRank 的原始論文，第 2.1 節定義 PageRank 與隨機衝浪者模型、給出阻尼係數。「十億帝國的地基」原文，篇幅不長、工程味很重。upenn 講義鏡像：<https://www2.math.upenn.edu/~kazdan/210/210F08/LectureNotes/Google/Brin-Page.html>
 
 - **David C. Lay 等，《Linear Algebra and Its Applications》**（Pearson）。**經典的應用導向教科書**，亦採用 Strang 的「四大子空間」呈現，例子多、偏工程。**⚠️ 版次未釘死**：常見最新為第 5/6 版，但本書查證時未取回單一權威頁面確認確切年份與版次；引用或購買前請以實際取得的 Pearson 頁面為準，**不要憑記憶寫死版次年份**。
 
