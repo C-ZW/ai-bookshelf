@@ -1,0 +1,78 @@
+{
+  "family": "anthropic",
+  "status": "complete",
+  "claims": [
+    {
+      "claim": "RCBD 數值例：SS_Total = 1,040、SS_Treatment = 72、SS_Block = 960、SS_Error = 8（自由度 11、2、3、6）",
+      "verdict": "correct",
+      "reasoning": "我從表格重新計算。處置平均：A 為 188/4 = 47，B 為 200/4 = 50，C 為 212/4 = 53。區集平均依序為 38、46、54、62，總平均為 50。各列相對總平均的離差平方和為 458 + 62 + 62 + 458 = 1040。SS_Treatment = 4×(9+0+9) = 72；SS_Block = 3×(144+16+16+144) = 960。逐格殘差 Y − 處置平均 − 區集平均 + 50 依序為 −1, 1, 0, 1, −1, 0, 0, 1, −1, 0, −1, 1，平方和為 8，與 1040 − 72 − 960 一致。自由度 11、2、3、6 也都正確。",
+      "correct_value": "SS_Total = 1040，SS_Trt = 72，SS_Block = 960，SS_E = 8"
+    },
+    {
+      "claim": "當成 CRD 分析：誤差均方約 107.56，F 約 0.335；用 RCBD 分析：F = 27.0，誤差均方縮小約 80.7 倍",
+      "verdict": "correct",
+      "reasoning": "CRD 的誤差平方和為 968，自由度 9，均方為 968/9 ≈ 107.56，F = 36/107.56 ≈ 0.335。RCBD 的誤差均方為 8/6 ≈ 1.333，F = 36/1.333 = 27.0。107.56/1.333 ≈ 80.7。F(2,6) 在 0.05 水準的臨界值約 5.14，所以 F = 27 屬顯著，F = 0.335 遠未達顯著，與文中說法一致。",
+      "correct_value": "MS_E(CRD) ≈ 107.56，F ≈ 0.335；MS_E(RCBD) ≈ 1.33，F = 27.0；比值 ≈ 80.7"
+    },
+    {
+      "claim": "拉丁方陣誤差自由度為 (k−1)(k−2)，k = 5 時為 12；希臘拉丁方陣為 (k−1)(k−3)，k = 4 時為 3",
+      "verdict": "correct",
+      "reasoning": "拉丁方陣：總自由度 k²−1，扣掉處置、列、行各 k−1，得 (k−1)(k+1−3) = (k−1)(k−2)。k = 5 時為 4×3 = 12；k = 2 時為 0；k = 3 時為 2。希臘拉丁方陣多扣一個 k−1，得 (k−1)(k−3)，k = 4 時為 3，k = 3 時為 0。",
+      "correct_value": "(k−1)(k−2)；(k−1)(k−3)；數值皆正確"
+    },
+    {
+      "claim": "文中 4×4 希臘拉丁方陣：處置與駕駛在每列、每行各恰出現一次，16 種配對也各恰出現一次",
+      "verdict": "correct",
+      "reasoning": "我逐列逐行檢查。拉丁字母各列依序為 ABCD、BADC、CDAB、DCBA，各行也都是 A–D 的排列。駕駛各列為甲乙丙丁、丙丁甲乙、丁丙乙甲、乙甲丁丙，各行依序為甲丙丁乙、乙丁丙甲、丙甲乙丁、丁乙甲丙。配對方面，A 配到甲丁乙丙，B 配到乙丙甲丁，C 配到丙乙丁甲，D 配到丁甲丙乙，全部正交。",
+      "correct_value": "方陣有效且正交"
+    },
+    {
+      "claim": "交叉設計與平行分組的人數比 N_cross/N_parallel = (1/2)·σ_e²/(σ_b²+σ_e²)；σ_b² = 75、σ_e² = 25 時為 1/8，160 人對應約 20 人",
+      "verdict": "correct",
+      "reasoning": "平行設計的變異數為 4σ²/N_p，交叉設計為 2σ_e²/N_c。令兩者相等，得 N_c/N_p = 2σ_e²/(4σ²) = (1/2)(σ_e²/σ²)。代入數值得 (1/2)(25/100) = 1/8，160/8 = 20。前提是文中已明列的假設：無殘留效應、誤差不相關、兩順序組平衡。",
+      "correct_value": "1/8；約 20 人（在所述簡化假設下）"
+    },
+    {
+      "claim": "經過五個半衰期，殘留濃度為 (1/2)^5 ≈ 3.1%，約 96.9% 已清除",
+      "verdict": "correct",
+      "reasoning": "(1/2)^5 = 1/32 = 3.125%，所以已清除約 96.875%。這裡假設一階排除動力學。",
+      "correct_value": "≈ 3.1% 殘留，≈ 96.9% 清除"
+    },
+    {
+      "claim": "σ² 放大十倍，依 n ≈ 16σ²/δ² 所需樣本數也放大十倍",
+      "verdict": "correct",
+      "reasoning": "依基準公式，n 與 σ² 成正比。δ 不變時，σ² 變成 10 倍，n 也變成 10 倍。",
+      "correct_value": "樣本數變為 10 倍"
+    },
+    {
+      "claim": "裂區設計中，同一主區內副區處置相減會消去 b_j、主區效應與 w_ij；跨主區比較則同時承受 w 與 s 兩層誤差",
+      "verdict": "correct",
+      "reasoning": "依文中模型，Y_ij1 − Y_ij2 只剩副區效應差、交互作用差與 s_ij1 − s_ij2，所以變異數為 2σ_s²。主區平均之差則含 w_ij，主區數又少，自由度跟著少。推導與模型一致。不過「通常 σ_w² 遠大於 σ_s²」只是常見經驗，沒有普遍保證。",
+      "correct_value": "推導正確；σ_w² ≫ σ_s² 應寫成「常見但非必然」"
+    },
+    {
+      "claim": "Fisher 於 1919 年進入洛桑試驗站，並把此架構「正式定名」為 Randomized Complete Block Design (RCBD)",
+      "verdict": "imprecise",
+      "reasoning": "這是歷史主張，基準資料與 source-evidence 都沒有提供相關證據，閉卷無法判定。「RCBD」這個完整英文名稱是否由 Fisher 本人正式命名，需要外部史料查證。",
+      "correct_value": "建議改為「Fisher 發展了隨機區集（randomized blocks）設計，後世稱為 RCBD」，並附史料來源"
+    },
+    {
+      "claim": "Euler 於 1782 年提出三十六軍官問題；Tarry 於 1900 年窮舉證明 k = 6 的希臘拉丁方陣不存在；k = 2 亦不存在",
+      "verdict": "imprecise",
+      "reasoning": "k = 2 不存在可以直接推得：2 階拉丁方陣只有兩種，正交配對無法讓 4 種組合各出現一次。年份與人名屬於歷史細節，提供的證據裡沒有，閉卷無法確認。",
+      "correct_value": "k = 2 不存在的部分正確；1782、1900、Tarry 需外部史料查證"
+    },
+    {
+      "claim": "Box、Hunter 與 Hunter 於 1978 年在 Statistics for Experimenters 中提出「Block what you can, randomize what you cannot」",
+      "verdict": "imprecise",
+      "reasoning": "書名、年份與格言出處都沒有出現在基準資料或 source-evidence 裡，無法在提供的證據內判定。",
+      "correct_value": "需外部史料查證出處與年份"
+    },
+    {
+      "claim": "1986 年 Guyatt、Sackett 等人在 NEJM 發表論文，推動 N-of-1 隨機對照試驗",
+      "verdict": "imprecise",
+      "reasoning": "這是歷史引用，基準資料與 source-evidence 中沒有這篇文獻的資訊，無法驗證。",
+      "correct_value": "需外部史料查證期刊、年份與作者"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "family": "anthropic",
+  "status": "complete",
+  "claims": [
+    {
+      "claim": "1951 年，Box 與 Wilson 在《皇家統計學會會刊 B 輯》發表 On the Experimental Attainment of Optimum Conditions，提出反應曲面法",
+      "verdict": "correct",
+      "reasoning": "基準資料記載 Box & Wilson 的反應曲面法發表於 1951 年，與章節年份一致。期刊名稱與論文標題不在基準資料內，這裡沒有另行查證，只確認年份。",
+      "correct_value": "1951 年（年份由基準資料支持）"
+    },
+    {
+      "claim": "1940 年代末，Box 與 Wilson 在 ICI 染料部門工作，反應數小時到數天就能測出產率",
+      "verdict": "imprecise",
+      "reasoning": "基準資料只有 1951 年這個發表年份，沒有 ICI 染料部門、1940 年代末或回饋時間的資料，source-evidence 也是空的，閉卷無法判定。",
+      "correct_value": "需要外部史料查證；能確認的只有 1951 年發表 RSM"
+    },
+    {
+      "claim": "7 個因子不跑 2^7 = 128 次全因子，改用 2^{7-4} = 8 次 Resolution III 部分因子設計，試驗次數縮減 16 倍",
+      "verdict": "correct",
+      "reasoning": "2^7 = 128，2^3 = 8，128/8 = 16，與基準資料一致。",
+      "correct_value": "128 對 8 次，縮減 16 倍"
+    },
+    {
+      "claim": "對稱拋物面山頂兩端都是 72%，兩水準算出的主效應是 0，看不到中間 190°C 處 80% 的高點",
+      "verdict": "correct",
+      "reasoning": "主效應 = 高水準平均 − 低水準平均 = 72 − 72 = 0。純二次項在 ±1 兩端的值相同，所以兩水準設計無法偵測二次項。",
+      "correct_value": "主效應 0，二次曲率被遮蔽"
+    },
+    {
+      "claim": "3^k 全因子：3^3 = 27、3^4 = 81、3^5 = 243 次",
+      "verdict": "correct",
+      "reasoning": "直接計算：27、81、243。",
+      "correct_value": "27、81、243"
+    },
+    {
+      "claim": "最陡上升方向滿足 Δx_j/Δx_i = b_j/b_i（固定步長 r 時，用內積與夾角推導）",
+      "verdict": "correct",
+      "reasoning": "Δŷ = b·Δx = ‖b‖r cosθ。θ = 0 時最大，所以 Δx = c·b（c > 0），各軸相除就得到 b_j/b_i。",
+      "correct_value": "Δx ∝ b"
+    },
+    {
+      "claim": "ŷ = 62 + 3x1 + 1.5x2；溫度每升 1 個編碼單位（+10°C），時間增加 0.5 個編碼單位（+5 分鐘）；試驗為 2^2 因子點加 4 個中心點，共 8 次",
+      "verdict": "correct",
+      "reasoning": "1.5/3.0 = 0.5，0.5 × 10 分鐘 = 5 分鐘；4 + 4 = 8。表格各步座標 (k, 0.5k) 換算成 150 + 10k °C、60 + 5k 分鐘，全部一致。",
+      "correct_value": "每步 +10°C、+5 分鐘"
+    },
+    {
+      "claim": "整段爬坡只花了 5 次試驗，就跨越了原先試驗區域的四倍距離",
+      "verdict": "imprecise",
+      "reasoning": "原試驗區在 x1 方向是 −1 到 +1（寬 2 個編碼單位，140–160°C）。第 5 步在 x1 = 5，離中心的歐氏距離約為 √(25 + 6.25) ≈ 5.59。依參考尺度不同，結果可以是約 2.5 倍（以區域寬度計）、5 倍（以半寬計）或約 4 倍（以角點半徑 √2 計），「四倍」沒有說明基準。",
+      "correct_value": "可寫成「推進到 x1 = 5（+50°C），約為原區域半寬的 5 倍」，或註明所用的尺度"
+    },
+    {
+      "claim": "若溫度的 1 個編碼單位改為 5°C，b1 會減半，上升路徑的角度也會改變",
+      "verdict": "correct",
+      "reasoning": "b1 = 每個編碼單位的斜率 = s1 × 物理斜率，s1 減半時 b1 減半。物理空間的步長是 ΔT ∝ s1·b1 ∝ s1²，所以物理方向確實會改變。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "駐點 x_s = −½B⁻¹b；B 的非對角元素為 b_ij/2；梯度為 b + 2Bx；特徵值全負是極大值、全正是極小值、有正有負是鞍點、接近零是山脊",
+      "verdict": "correct",
+      "reasoning": "ŷ = b0 + xᵀb + xᵀBx，B 對稱，所以 ∇ = b + 2Bx，令其為 0 即得結果。非對角元素取 b_ij/2，才能讓 xᵀBx 還原出 b_ij·x_i·x_j。特徵值的分類標準無誤。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "二階模型參數數 p = 1 + 2k + k(k−1)/2 = (k+1)(k+2)/2，k = 3 時 p = 10；3^3 的 27 次試驗有超過一半花在雜項上",
+      "verdict": "correct",
+      "reasoning": "展開：(k² + 3k + 2)/2 = 1 + 2k + (k² − k)/2，代數相等。k = 3 時 p = 10；(27 − 10)/27 ≈ 63%，大於一半。",
+      "correct_value": "p = 10"
+    },
+    {
+      "claim": "旋轉性 CCD 的軸向距離 a = n_f^{1/4}，k = 2 時 a ≈ 1.414，k = 3 時 a ≈ 1.682；面心 CCD 取 a = 1，只用三個水準",
+      "verdict": "correct",
+      "reasoning": "4^{1/4} = √2 ≈ 1.414，8^{1/4} ≈ 1.682。k = 2 時角點距中心 √2，與軸向點同在一個圓上。a = 1 時各因子只取 −1、0、+1。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "Box 與 Wilson 在 1951 年的論文就提出 CCD；Box 與 Behnken 1960 年在 Technometrics 發表 BBD；Scheffé 1958 年在 JRSS B 發表 Experiments with Mixtures；Kiefer 等人在 1950 年代末奠定最佳設計理論",
+      "verdict": "imprecise",
+      "reasoning": "這些年份、期刊、標題與人物都不在基準資料內（基準只有 RSM 1951），source-evidence 是空的，閉卷無法驗證。",
+      "correct_value": "需要外部史料逐項查證"
+    },
+    {
+      "claim": "k = 3 的 BBD：12 個邊中點加 3 個中心點，共 15 次；k = 2 時邊中點就是軸向點，無法估計 x1x2",
+      "verdict": "correct",
+      "reasoning": "立方體有 12 條邊，12 + 3 = 15。k = 2 時邊中點是 (±1, 0) 與 (0, ±1)，x1x2 在每一點都是 0，該欄全為零，交互項無法估計。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "比較表：CCD 為 13 / 20 / 30 / 32（k = 5 採半部分）；BBD 為 15 / 27 / 46；p 為 6 / 10 / 15 / 21；32 對 243 次，成本壓低超過七倍",
+      "verdict": "correct",
+      "reasoning": "CCD：4 + 4 + 5 = 13；8 + 6 + 6 = 20；16 + 8 + 6 = 30；16 + 10 + 6 = 32。BBD：k = 4 為 24 + 3 = 27，k = 5 為 40 + 6 = 46。p 由公式算出 6、10、15、21。243/32 ≈ 7.6。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "單純形格子點 {q, m} 點數為 C(q+m−1, m)，{3, 2} 有 6 點",
+      "verdict": "correct",
+      "reasoning": "C(4, 2) = 6，即 3 個頂點加 3 個邊中點。",
+      "correct_value": "6"
+    },
+    {
+      "claim": "Scheffé 正規化：x_i² = x_i − Σ_{j≠i} x_i x_j，β_i* = β0 + β_i + β_ii，β_ij* = β_ij − β_ii − β_jj，參數數為 q + C(q, 2)",
+      "verdict": "correct",
+      "reasoning": "由 x_i = 1 − Σ_{j≠i} x_j 乘上 x_i 得證。β_ii·x_i² 產生 +β_ii·x_i 與每個 x_i·x_j 的 −β_ii；x_i·x_j 項同時從 i 與 j 的平方項各得一個負項，所以是 β_ij − β_ii − β_jj。截距透過 Σx_i = 1 併入一次項。q = 3 時有 6 個參數。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "五五對半時 ŷ = 0.5β_i* + 0.5β_j* + 0.25β_ij*",
+      "verdict": "correct",
+      "reasoning": "代入 x_i = x_j = 0.5，交叉項 0.5 × 0.5 = 0.25。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "Cov(β̂) = σ²(XᵀX)⁻¹，信賴橢球體積 ∝ det(XᵀX)^{−1/2}，所以 D-optimal 最大化 det(XᵀX)；一階模型下 D-optimal 會把點全放在頂點",
+      "verdict": "correct",
+      "reasoning": "橢球體積正比於 det(Cov)^{1/2}，再用 det(A⁻¹) = 1/det(A)。一階模型的 det(XᵀX) 在點全落於 ±1 頂點時最大。",
+      "correct_value": "成立"
+    },
+    {
+      "claim": "初期探索只花約四分之一的預算",
+      "verdict": "imprecise",
+      "reasoning": "章內沒有推導，基準資料也沒有這個比例，屬於沒有依據的經驗數字。",
+      "correct_value": "應改為定性說法，例如「先用少部分預算」，或補上出處"
+    }
+  ]
+}

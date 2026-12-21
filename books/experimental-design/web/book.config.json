@@ -1,0 +1,66 @@
+{
+  "id": "expdes",
+  "title": "干預的藝術",
+  "subtitle": "實驗的本質、設計譜系與跨產業地圖",
+  "footer": "內容基準 2026-12",
+  "output": "index.html",
+  "ui_lang": "zh-TW",
+  "inline_images": true,
+  "math": true,
+  "groups": [
+    {
+      "title": "開始",
+      "files": [
+        "../book-src/README.md"
+      ]
+    },
+    {
+      "title": "Part I — 實驗的本質",
+      "files": [
+        "../book-src/ch01-the-missing-page.md",
+        "../book-src/ch02-signal-noise-and-cost.md",
+        "../book-src/ch03-validity-two-axes.md"
+      ]
+    },
+    {
+      "title": "Part II — 古典實驗設計",
+      "files": [
+        "../book-src/ch04-control-blinding-randomization.md",
+        "../book-src/ch05-blocking-latin-crossover.md",
+        "../book-src/ch06-factorial-and-taguchi.md",
+        "../book-src/ch07-rsm-and-sequential-design.md"
+      ]
+    },
+    {
+      "title": "Part III — 線上與動態實驗",
+      "files": [
+        "../book-src/ch08-ab-testing-and-cuped.md",
+        "../book-src/ch09-peeking-sequential-bandits.md",
+        "../book-src/ch10-interference-and-networks.md"
+      ]
+    },
+    {
+      "title": "Part IV — 倫理、政策與量測紅線",
+      "files": [
+        "../book-src/ch11-clinical-trials-and-ethics.md",
+        "../book-src/ch12-quasi-and-natural-experiments.md",
+        "../book-src/ch13-dark-side-of-measurement.md"
+      ]
+    },
+    {
+      "title": "Part V — 跨產業全景與心智地圖",
+      "files": [
+        "../book-src/ch14-engineering-and-ai-eval.md",
+        "../book-src/ch15-six-industries-atlas.md",
+        "../book-src/ch16-designers-decision-map.md"
+      ]
+    },
+    {
+      "title": "附錄",
+      "files": [
+        "../book-src/appendix-a-catalog.md",
+        "../book-src/appendix-b-glossary.md"
+      ]
+    }
+  ]
+}

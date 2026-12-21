@@ -1,0 +1,72 @@
+{
+  "family": "anthropic",
+  "status": "complete",
+  "claims": [
+    {
+      "claim": "1747 年 Lind 在船上對 12 名壞血病船員分 6 組試驗",
+      "verdict": "correct",
+      "reasoning": "與基準資料一致：1747 年，12 人分 6 組，每組 2 人。",
+      "correct_value": "1747 年；12 人分 6 組（每組 2 人）"
+    },
+    {
+      "claim": "1948 年 MRC 對 107 名肺結核病患展開隨機對照試驗（55 人接受鏈黴素加臥床、52 人僅臥床）",
+      "verdict": "correct",
+      "reasoning": "與基準資料一致：55 + 52 = 107。",
+      "correct_value": "1948 年；107 人（55 vs 52）"
+    },
+    {
+      "claim": "三倍法則：ln(0.05) ≈ −2.996 ≈ −3，零事件下單尾 95% 信賴上界 p_max ≈ 3/n；若改為雙尾 95%，上界約 3.69/n",
+      "verdict": "correct",
+      "reasoning": "設 (1−p)^n = 0.05，則 n·ln(1−p) = ln 0.05 = −2.9957。p 很小時 ln(1−p) ≈ −p，所以 p ≈ 2.996/n ≈ 3/n。雙尾 95% 時單邊取 0.025，−ln 0.025 = 3.689，所以上界約 3.69/n。兩者都正確。",
+      "correct_value": "p_max ≈ 3/n（單尾 95%）；約 3.69/n（雙尾 95% 上限）"
+    },
+    {
+      "claim": "n = 1,000 且零事件時，上界為 0.3%；真實發生率為 0.01% 時，約需 30,000 人才有 95% 機率至少撞見一例",
+      "verdict": "correct",
+      "reasoning": "3/1000 = 0.3%。要讓 1 − (0.9999)^n ≥ 0.95，需 n ≥ ln 0.05 / ln 0.9999 ≈ 29,956，約 30,000 人。驗證：0.997^1000 ≈ e^(−3.0045) ≈ 0.0496，約 5%，與原文一致。",
+      "correct_value": "0.3%；約 30,000 人（精確約 29,956）"
+    },
+    {
+      "claim": "ITT = c·τ_C；c 等於兩組實際服藥率之差。對照組服藥率 0%、治療組 60%，τ_C = 10 個百分點時，ITT = 6 個百分點",
+      "verdict": "correct",
+      "reasoning": "在單調性與排除限制成立時，ITT = c·τ_C。c = 0.6 − 0 = 0.6，ITT = 0.6 × 10 = 6 個百分點。推導與數值都正確。",
+      "correct_value": "6 個百分點"
+    },
+    {
+      "claim": "共享對照組的最佳配置為 n_0 = √k·n_t，N_shared = (n/2)(√k + 1)²；k = 4 時總數 4.5n，比 8n 少 43.75%，對照組由 4n 減為 1.5n，少 62.5%",
+      "verdict": "correct",
+      "reasoning": "限制條件為 1/n_t + 1/n_0 為定值，求 k·n_t + n_0 最小。用拉格朗日法得 n_0/n_t = √k。代入 1/n_t + 1/(√k·n_t) = 2/n，得 n_t = (n/2)(1 + 1/√k)。總數 (k + √k)·n_t = (n/2)(√k + 1)²。k = 4 時：n_t = 0.75n，n_0 = 1.5n，總數 4.5n。(8 − 4.5)/8 = 43.75%；(4 − 1.5)/4 = 62.5%。全部吻合。",
+      "correct_value": "4.5n；−43.75%；對照組 1.5n（−62.5%）"
+    },
+    {
+      "claim": "CDP（1980 NEJM）：整體 clofibrate 20.0% vs 安慰劑 20.9%（p = 0.55）；clofibrate 組順從者 15.0% vs 不順從者 24.6%；安慰劑組順從者 15.1% vs 不順從者 28.3%",
+      "verdict": "imprecise",
+      "reasoning": "基準資料與 source-evidence 都沒有提供 CDP 的數據，閉卷無法查證。這些數字只用來說明「健康順從者效應」，在論證上自洽：安慰劑組內也出現同方向的大差距。但數值本身需要對照原始文獻確認。",
+      "correct_value": "需對照 Coronary Drug Project Research Group, NEJM 1980 原文核實各組死亡率與 p 值"
+    },
+    {
+      "claim": "CAST（1989）：用藥組 730 人中 56 人死亡（7.7%），安慰劑組 725 人中 22 人死亡（3.0%），相對風險 2.5 倍；心律不整死亡與非致命心臟驟停為 4.5% vs 1.2%（3.6 倍）",
+      "verdict": "imprecise",
+      "reasoning": "算術自洽：56/730 = 7.67%，22/725 = 3.03%，比值 ≈ 2.53；4.5/1.2 = 3.75，但用原始計數算可能更接近 3.6，因四捨五入有落差。不過提供的證據中沒有 CAST 的原始計數，無法確認。",
+      "correct_value": "需對照 CAST Investigators, NEJM 1989 初步報告核實各組人數、死亡數與相對風險"
+    },
+    {
+      "claim": "RECOVERY dexamethasone 分析：2,104 名用藥組 vs 4,321 名標準照護組，28 天死亡率 22.9% vs 25.7%（率比 0.83）；侵入性呼吸器病患 29.3% vs 41.4%（率比 0.64）",
+      "verdict": "imprecise",
+      "reasoning": "基準資料與 source-evidence 都沒有提供 RECOVERY 的數據，無法閉卷判定。年齡調整後率比不能直接用粗死亡率相除驗算。",
+      "correct_value": "需對照 RECOVERY Collaborative Group, NEJM 2021 原文核實"
+    },
+    {
+      "claim": "VE-BASKET（Hyman 等，2015 NEJM）：122 位 BRAF V600 突變非黑色素瘤病患；非小細胞肺癌反應率 42%，組織球增生症 43%；後續促成 FDA 核准用於 Erdheim-Chester 病",
+      "verdict": "imprecise",
+      "reasoning": "提供的證據中沒有此試驗的資料，人數、反應率與 FDA 核准的因果時序都無法查證。",
+      "correct_value": "需對照 Hyman et al., NEJM 2015 與 FDA 核准紀錄核實"
+    },
+    {
+      "claim": "紐倫堡法典 1947、赫爾辛基宣言 1964、貝爾蒙特報告 1979、Freedman 1987 年於 NEJM 提出臨床均勢",
+      "verdict": "imprecise",
+      "reasoning": "這些年份與出處都不在基準資料或 source-evidence 中，無法閉卷判定。另外，貝爾蒙特報告的完成日期與公告日期可能不同，用單一年份表述需要再確認。",
+      "correct_value": "需對照外部史料核實各文件年份；貝爾蒙特報告宜註明是完成年還是《聯邦公報》公告年"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "experimental-design",
+  "id": "expdes",
+  "title": "干預的藝術：實驗的本質、設計譜系與跨產業地圖",
+  "form": "narrative",
+  "lang": "zh-TW",
+  "reader_register": "general",
+  "mode": "full",
+  "chapters": {
+    "ch01": "packaged",
+    "ch02": "packaged",
+    "ch03": "packaged",
+    "ch04": "packaged",
+    "ch05": "packaged",
+    "ch06": "packaged",
+    "ch07": "packaged",
+    "ch08": "packaged",
+    "ch09": "packaged",
+    "ch10": "packaged",
+    "ch11": "packaged",
+    "ch12": "packaged",
+    "ch13": "packaged",
+    "ch14": "packaged",
+    "ch15": "packaged",
+    "ch16": "packaged"
+  },
+  "gates": {
+    "p0_5_preflight": "pass",
+    "p3": "pass",
+    "p4_r1": "fixed_all_16",
+    "p4_r2": "openai_0_incorrect_after_ch15_fix_anthropic_cli_exit3",
+    "p5": "pass",
+    "p4_r2_full": "0_fail_all_8_single_family_incorrect_fixed"
+  },
+  "outline_approved": {
+    "date": "2026-12-17",
+    "chapters": [
+      "ch01",
+      "ch02",
+      "ch03",
+      "ch04",
+      "ch05",
+      "ch06",
+      "ch07",
+      "ch08",
+      "ch09",
+      "ch10",
+      "ch11",
+      "ch12",
+      "ch13",
+      "ch14",
+      "ch15",
+      "ch16"
+    ]
+  }
+}

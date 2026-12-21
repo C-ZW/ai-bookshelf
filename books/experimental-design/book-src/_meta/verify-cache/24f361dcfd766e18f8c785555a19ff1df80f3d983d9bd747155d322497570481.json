@@ -1,0 +1,102 @@
+{
+  "family": "anthropic",
+  "status": "complete",
+  "claims": [
+    {
+      "claim": "史諾表格：南華克與沃克斯豪爾 40,046 戶、1,263 死，每萬戶 315.4；蘭貝斯 26,107 戶、98 死，每萬戶 37.5；倫敦其餘地區 256,423 戶、1,422 死，每萬戶 55.5",
+      "verdict": "correct",
+      "reasoning": "依表內數字重算：1263/40046×10000 = 315.39，約 315.4；98/26107×10000 = 37.54，約 37.5；1422/256423×10000 = 55.46，約 55.5。三個比率都與表內戶數及死亡數一致。",
+      "correct_value": "315.4、37.5、55.5（每萬戶）"
+    },
+    {
+      "claim": "下游汙水組的每萬戶死亡率（315.4）約為上游淨水組（37.5）的 8.4 倍",
+      "verdict": "correct",
+      "reasoning": "315.4/37.5 = 8.41。若用未四捨五入的比率，315.39/37.54 = 8.40。",
+      "correct_value": "約 8.4 倍"
+    },
+    {
+      "claim": "史諾 1855 年原著表格將三列分別印為 315、37 與 59，第三列與表內戶數、死亡數的直接比值 55.5 不符",
+      "verdict": "imprecise",
+      "reasoning": "55.5 的重算本身正確。但原著實際印的數值（尤其第三列印 59）需要核對原始史料；source-evidence 是空的，基準資料也沒有記錄，閉卷無法確認。",
+      "correct_value": "重算值 55.5 正確；原著印 315／37／59 一事需引用史料核實"
+    },
+    {
+      "claim": "1854 年寬街霍亂短短十天內奪走超過五百條人命；史諾追查的是兩家公司供水區七週內的死亡數；蘭貝斯於 1852 年遷移取水口",
+      "verdict": "imprecise",
+      "reasoning": "基準資料只確認 1854 年與兩家供水公司。死亡人數、十天、七週與 1852 年這些細節，在提供的證據中都找不到支持。",
+      "correct_value": "需外部史料核實；可改成較保留的說法，或補上出處"
+    },
+    {
+      "claim": "新澤西州最低工資從 4.25 美元調升至 5.05 美元，漲幅接近 19%",
+      "verdict": "correct",
+      "reasoning": "(5.05−4.25)/4.25 = 0.80/4.25 = 18.8%，與「接近 19%」相符。兩個工資數值本身不在基準資料內，這裡只確認算術。",
+      "correct_value": "約 18.8%"
+    },
+    {
+      "claim": "Card & Krueger DiD：NJ 從 20.44 升到 21.03（+0.59），PA 從 23.33 降到 21.17（−2.16），DiD = +2.75（原論文報告 +2.76）",
+      "verdict": "correct",
+      "reasoning": "21.03−20.44 = 0.59；21.17−23.33 = −2.16；0.59−(−2.16) = 2.75，算術一致。基準資料確認此研究為 1994 年的 NJ vs PA DiD 代表作。FTE 原始均值與 +2.76 的報告值無法從證據核對，但章節已說明 2.75 與 2.76 的差異來自四捨五入。",
+      "correct_value": "以四捨五入均值計算為 +2.75；原文 +2.76 有待史料確認"
+    },
+    {
+      "claim": "Card & Krueger 研究涵蓋 410 家速食店；Card 於 2021 年獲諾貝爾獎，與 Angrist、Imbens 共享",
+      "verdict": "imprecise",
+      "reasoning": "基準資料與 source-evidence 都沒有提供樣本店數或獲獎資訊，閉卷無法判定。",
+      "correct_value": "需外部史料核實"
+    },
+    {
+      "claim": "DiD 四步代數拆解：在平行趨勢假設下，τ_DiD = ATT",
+      "verdict": "correct",
+      "reasoning": "在第一個括號中加減 E[Y(0)|T,after]，得到 ATT +（處置組 Y(0) 的時間變化 − 對照組 Y(0) 的時間變化）。平行趨勢假設讓後兩項相等並對消，所以推導成立。",
+      "correct_value": "τ_DiD = ATT（在平行趨勢下）"
+    },
+    {
+      "claim": "Sharp RDD：在兩個潛在結果條件期望於 c 處連續時，左右極限差識別 E[Y(1)−Y(0)|X=c]",
+      "verdict": "correct",
+      "reasoning": "門檻右側觀測到的是 Y(1)，左側是 Y(0)。兩者在 c 處都連續時，右極限等於 E[Y(1)|X=c]，左極限等於 E[Y(0)|X=c]，相減就是門檻處的平均處置效應。Fuzzy RDD 以結果跳躍除以處置機率跳躍的描述也正確。",
+      "correct_value": "τ_RDD = E[Y(1)−Y(0)|X=c]"
+    },
+    {
+      "claim": "Wald 估計量在工具獨立性、排除限制、單調性與非零第一階段下識別 LATE；分母等於順從者比例",
+      "verdict": "correct",
+      "reasoning": "沒有逆反者時，E[D|Z=1]−E[D|Z=0] = P(Complier)。有排除限制時，永遠接受者與永不接受者對分子的貢獻為零，分子 = LATE × P(Complier)。兩者相除得到 LATE。",
+      "correct_value": "τ_IV = E[Y(1)−Y(0)|Complier]"
+    },
+    {
+      "claim": "折價券例：開通率 35% vs 15%，第一階段 0.20；ITT 40 元，LATE = 40/0.20 = 200 元",
+      "verdict": "correct",
+      "reasoning": "0.35−0.15 = 0.20；40/0.20 = 200。",
+      "correct_value": "200 元"
+    },
+    {
+      "claim": "弱工具：分母為 0.01 時，分子的微小偏誤會被放大 100 倍",
+      "verdict": "correct",
+      "reasoning": "1/0.01 = 100。",
+      "correct_value": "100 倍"
+    },
+    {
+      "claim": "合成控制：候選池 38 州，演算法選出科羅拉多、康乃狄克、蒙大拿、內華達、猶他 5 州，其餘 33 州權重為零",
+      "verdict": "imprecise",
+      "reasoning": "內部算術一致：38−5 = 33。但候選池大小與所選州名都不在提供的證據中，無法閉卷確認。",
+      "correct_value": "數字內部一致（38−5 = 33）；州名與池大小需引用 Abadie, Diamond & Hainmueller (2010) 核實"
+    },
+    {
+      "claim": "加州第 99 號提案於 1988 年 11 月通過，每包加徵 25 美分；到 2000 年人均年香菸銷量比合成加州少約 26 包",
+      "verdict": "imprecise",
+      "reasoning": "基準資料沒有任何相關項目，source-evidence 也是空的，無法判定。",
+      "correct_value": "需外部史料核實"
+    },
+    {
+      "claim": "合成控制估計式：Ŷ_1t(0) = Σ w_j Y_jt，w_j ≥ 0 且 Σw_j = 1；τ̂_1t = Y_1t − Ŷ_1t(0)（t > T_0）",
+      "verdict": "correct",
+      "reasoning": "這是標準的凸組合反事實與處置效應定義。章節對「凸包內只做內插、不做外推」的說明，與非負且總和為 1 的約束一致。",
+      "correct_value": "同章節所述"
+    },
+    {
+      "claim": "Thistlethwaite & Campbell 1960 年提出 RDD；Wright 1928 年以 IV 估計亞麻籽油供需；Imbens & Angrist 1994 年提出 LATE；Angrist 1990 年使用越戰徵兵樂透（1970–1972 梯次）；Abadie & Gardeazabal 2003 年、Abadie 等人 2010 年提出並完善合成控制法",
+      "verdict": "imprecise",
+      "reasoning": "以上年份與人物都不在基準資料或 source-evidence 中。閉卷查核不能取代外部史料查證。",
+      "correct_value": "需外部史料逐項核實"
+    }
+  ]
+}

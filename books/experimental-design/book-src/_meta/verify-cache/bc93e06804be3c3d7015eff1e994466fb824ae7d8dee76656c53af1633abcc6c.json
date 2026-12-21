@@ -1,0 +1,78 @@
+{
+  "family": "anthropic",
+  "status": "complete",
+  "claims": [
+    {
+      "claim": "全因子設計估計主效應的變異數為 4σ²/N；在等量分配下，OFAT 的變異數為 2(k+1)σ²/N，兩者比例為 (k+1)/2（k=2 時 1.5 倍，k=7 時 4 倍）。",
+      "verdict": "correct",
+      "reasoning": "在 2^k 設計中，高、低水準各有 N/2 次試驗，所以兩個平均值的變異數各為 2σ²/N，相減後為 4σ²/N。OFAT 有 k+1 個條件，每個條件分到 N/(k+1) 次；兩組平均值相減的變異數為 2σ²(k+1)/N。兩者相除得 (k+1)/2：k=2 時為 1.5，k=7 時為 4。章節也正確註明，這個比較的前提是沒有交互作用。",
+      "correct_value": "(k+1)/2；k=2 時為 1.5，k=7 時為 4"
+    },
+    {
+      "claim": "化工範例中 E_A=+13.0、E_B=+12.0、E_AB=+11.0；E_A 的 +13 是低催化劑時 +2 與高催化劑時 +24 的平均。",
+      "verdict": "correct",
+      "reasoning": "E_A = (62+85)/2 − (60+61)/2 = 73.5 − 60.5 = 13。E_B = (61+85)/2 − (60+62)/2 = 73 − 61 = 12。E_AB = (85+60)/2 − (62+61)/2 = 72.5 − 61.5 = 11。另外，85−61 = 24，62−60 = 2，(2+24)/2 = 13。OFAT 用加法外推得到 60+2+1 = 63，也與章節一致。",
+      "correct_value": "E_A=13，E_B=12，E_AB=11"
+    },
+    {
+      "claim": "2^7 全因子的 127 個效應對照中，有 99 個（約 78%）屬於三階到七階交互作用。",
+      "verdict": "correct",
+      "reasoning": "各階數量為 7+21+35+35+21+7+1 = 127。三階以上為 35+35+21+7+1 = 99，99/127 ≈ 77.95%。",
+      "correct_value": "99/127 ≈ 78%"
+    },
+    {
+      "claim": "2^{7-4} 只需 8 次試驗，比 2^7 = 128 次縮減 16 倍。",
+      "verdict": "correct",
+      "reasoning": "2^3 = 8，128/8 = 16，與基準資料一致。",
+      "correct_value": "8 次，縮減 16 倍"
+    },
+    {
+      "claim": "生成元 D=AB、E=AC、F=BC、G=ABC 給出 A 的二階混疊鏈 A = BD = CE = FG。",
+      "verdict": "correct",
+      "reasoning": "由 I=ABD=ACE=BCF=ABCG 展開完整的定義對照子群，長度為 3 的字共有 ABD、ACE、BCF、CDG、BEG、AFG、DEF。其中含 A 的是 ABD、ACE、AFG，與 A 相乘分別得到 BD、CE、FG。最短字長為 3，所以是 Resolution III。",
+      "correct_value": "A = BD = CE = FG（加上高階項）；Resolution III"
+    },
+    {
+      "claim": "2^{7-4} 設計表的 8 列正負號設定（D=AB、E=AC、F=BC、G=ABC）。",
+      "verdict": "correct",
+      "reasoning": "依各列的 A、B、C 逐列相乘重算 D、E、F、G，8 列全部與表中數值一致。",
+      "correct_value": "表列數值無誤"
+    },
+    {
+      "claim": "解析度表：2^{4-1}（8 次）與 2^{7-3}（16 次）可達 Resolution IV，2^{5-1}（16 次）可達 Resolution V；對 Resolution III 做全折疊並補跑 8 次後，16 次可升級為 Resolution IV。",
+      "verdict": "correct",
+      "reasoning": "I=ABCD 的字長為 4，I=ABCDE 的字長為 5。將所有正負號反轉的全折疊會消去所有奇數長度的字，因此 Resolution III 升為 Resolution IV，總次數 16，即 2^{7-3}。",
+      "correct_value": "與章節一致"
+    },
+    {
+      "claim": "期望二次損失 E[k(y−T)²] = k[σ² + (μ−T)²]。",
+      "verdict": "correct",
+      "reasoning": "將 y−T 拆成 (y−μ)+(μ−T) 後平方展開。因為 E[y−μ] = 0，交叉項消失，剩下 σ² + (μ−T)²。",
+      "correct_value": "k[σ² + (μ−T)²]"
+    },
+    {
+      "claim": "田口的 L_8(2^7) 正交表與 2^{7-4} Resolution III 部分因子設計同構。",
+      "verdict": "correct",
+      "reasoning": "L_8(2^7) 是 8 列、7 欄的飽和二水準正交表，其欄位就是 2^3 的 7 個對照欄。重新編碼水準、調整欄序與列序後，與 D=AB、E=AC、F=BC、G=ABC 的設計等價。",
+      "correct_value": "同構成立"
+    },
+    {
+      "claim": "Finney 於 1945 年在《Annals of Eugenics》發表〈The Fractional Replication of Factorial Arrangements〉；Box 與 Hunter 於 1961 年在《Technometrics》發表兩篇論文並提出解析度；Yates 於 1937 年發表《The Design and Analysis of Factorial Experiments》；Fisher 有 1926 年的論文與 1935 年的《實驗設計》。",
+      "verdict": "imprecise",
+      "reasoning": "基準資料與 source-evidence 都沒有這些年份、刊名與篇名的證據。閉卷無法確認，須另查原始出版資料。（另外，Yates 是 1931 年才到洛桑；章節用「後來加入」帶過，也沒有提供證據。）",
+      "correct_value": "須以原始出版資料查證後再定稿"
+    },
+    {
+      "claim": "1953 年伊奈製陶隧道窯案例：田口用 L_8 測試七個配方因子，把石灰含量從 1% 提高到 5%，大幅降低收縮差異與不良率。",
+      "verdict": "imprecise",
+      "reasoning": "這是具體的歷史與數值細節（1953 年、七個因子、1%→5%），但材料中沒有任何證據支持；章節本身也只說「文獻記載」，沒有附出處。",
+      "correct_value": "保留「品質工程文獻常引述」的限定說法，並補上具體出處；否則應刪去精確數值"
+    },
+    {
+      "claim": "化工業的實驗設計者在 1951 年走出反應曲面與序貫探索這一步。",
+      "verdict": "correct",
+      "reasoning": "基準資料記載 Box & Wilson 反應曲面法於 1951 年發表，與此一致。",
+      "correct_value": "1951（Box & Wilson）"
+    }
+  ]
+}
