@@ -7,7 +7,7 @@
 <title>矩陣是動詞 — 閱讀器</title>
 <style>
 :root{
-  --fs:17.5px;
+  --fs:18px;
   --lh:1.82;
   --ls:0.015em;
   --ps:0.85;
@@ -29,8 +29,6 @@ html,body{height:100%;margin:0}
 body{
   overflow:hidden;
   font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
 }
 
 /* Editorial Themes */
@@ -296,7 +294,7 @@ body[data-font="sans"] .prose{font-family:var(--sans)}
 }
 .prose li{margin:0.25em 0;position:relative}
 .prose ul,.prose ol{padding-left:1.5em;margin:0 0 0.9em}
-.prose strong{color:var(--fg-strong);font-weight:600}
+.prose strong{color:var(--fg-strong);font-weight:700}
 
 /* Paragraph Bookmark Margin Dot */
 .para-bm{
@@ -795,9 +793,9 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function lsRawGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsRawSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
-/* Global shared editorial defaults (V5: crisp 17.5px PingFang TC, 760px measure, clean Semibold accents) */
-var GLOBAL_PREFS_KEY='bookshelf:reader:prefs:v5';
-var DEF={theme:'paper',font:'sans',fs:17.5,lh:1.82,ls:0.015,ps:0.85,pw:760,pinned:false};
+/* Global shared editorial defaults (V6: 18px PingFang TC, native font smoothing, 700 bold) */
+var GLOBAL_PREFS_KEY='bookshelf:reader:prefs:v6';
+var DEF={theme:'paper',font:'sans',fs:18,lh:1.82,ls:0.015,ps:0.85,pw:760,pinned:false};
 var storedGlobal=lsGet(GLOBAL_PREFS_KEY,null);
 if(!storedGlobal){
   storedGlobal=Object.assign({},DEF);
