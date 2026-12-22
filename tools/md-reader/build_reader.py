@@ -147,7 +147,15 @@ def build(config_path, registry_path=ROOT / "books.json", output_override=None):
         elif has_prose_images(chapter["md"]):
             raise ValueError("Book has images; set inline_images=true for offline delivery")
     brand = '<div class="brand">' + html.escape(cfg["title"]) + '<br><span style="font-weight:400;font-size:12px;color:var(--muted)">' + html.escape(cfg.get("subtitle", "")) + '</span></div>'
-    values = dict(BOOK_DATA=script_json(dict(chapters=chapters)), TITLE_HTML=html.escape(cfg["title"]), ID_JSON=script_json(cfg["id"]), TITLE_JSON=script_json(cfg["title"]), BRAND_JSON=script_json(brand), SHELF_HREF=html.escape(os.path.relpath(shelf, output.parent)), FOOTER_HTML=html.escape(cfg.get("footer", "")), MATH_HEAD=math_head, MATH_SCRIPTS=math_scripts)
+    cat_colors = {c["name"]: c["color"] for c in registry.get("categories", []) if isinstance(c, dict) and c.get("name") and c.get("color")}
+    accent = "#9c581c"
+    for entry in registry.get("books", []):
+        if entry.get("id") == cfg["id"]:
+            cats = entry.get("categories") or ([entry["category"]] if entry.get("category") else [])
+            if cats and cats[0] in cat_colors:
+                accent = cat_colors[cats[0]]
+            break
+    values = dict(BOOK_DATA=script_json(dict(chapters=chapters)), TITLE_HTML=html.escape(cfg["title"]), ID_JSON=script_json(cfg["id"]), TITLE_JSON=script_json(cfg["title"]), BRAND_JSON=script_json(brand), SHELF_HREF=html.escape(os.path.relpath(shelf, output.parent)), FOOTER_HTML=html.escape(cfg.get("footer", "")), ACCENT_COLOR=html.escape(accent), MATH_HEAD=math_head, MATH_SCRIPTS=math_scripts)
     template = (HERE / "templates/reader.html").read_text(encoding="utf-8")
     result = re.sub(r"@@([A-Z_]+)@@", lambda m: values[m[1]], template)
     atomic_write(output, result)

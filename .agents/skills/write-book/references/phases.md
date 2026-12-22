@@ -333,8 +333,10 @@ phase for now; extending it needs a form-appropriate notion of "transfer".)
   pure-Unicode book). If `books/<slug>/build_figures.py` exists, re-run it
   before building the reader and confirm every prose image embeds as
   `data:image/`.
-- **Order:** register in the book registry → build shelf → build reader
-  (`build_reader.py <config.json>`) → open both.
+- **Order:** register in the book registry (include `"categories": ["Primary", ...]`
+  matching existing taxonomy entries in `books.json` or adding a new category with a
+  muted accent color so the shelf and reader pick up the book's theme color) → build
+  shelf → build reader (`build_reader.py <config.json>`) → open both.
 - **Smoke:** load the built reader headless; no console 404s/errors.
 - **Render check:** screenshot one text-heavy boxed diagram through the built
   reader in headless Chrome (`--force-device-scale-factor=2`,
